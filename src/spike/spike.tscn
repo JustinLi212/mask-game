@@ -1,23 +1,22 @@
 [gd_scene format=3 uid="uid://ce71m12qse6o8"]
 
-[ext_resource type="Texture2D" uid="uid://d0ege05xe8hqc" path="res://art/SpikeTEMP.png" id="1_7621e"]
-[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/spike/spike.gd" id="1_q46rq"]
+[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/spike/hitbox_component.gd" id="1_q46rq"]
+[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="2_q46rq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hgsd"]
-size = Vector2(30, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_58cis"]
+atlas = ExtResource("2_q46rq")
+region = Rect2(160, 0, 80, 80)
 
 [node name="Spike" type="Node2D" unique_id=33286673]
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=188057521]
 script = ExtResource("1_q46rq")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1873878288]
+[node name="Sprite2D" type="Sprite2D" parent="HitboxComponent" unique_id=1873878288]
 texture_filter = 1
-position = Vector2(0, -16)
-texture = ExtResource("1_7621e")
+texture = SubResource("AtlasTexture_58cis")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=188057521]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HitboxComponent" unique_id=751068746]
+polygon = PackedVector2Array(7, 18, -4, -6, -14, 18, -21, -2, -29, 18, -37, 24, -39, 34, -34, 40, 37, 40, 40, 32.9, 35, 24, 27, 21, 16.599998, 0.099998474)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1956558830]
-position = Vector2(0, -8)
-shape = SubResource("RectangleShape2D_3hgsd")
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="HitboxComponent" to="HitboxComponent" method="_on_area_entered"]

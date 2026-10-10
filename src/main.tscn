@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="2_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/timer/countdown_timer.tscn" id="4_3cfgd"]
-[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/draw_texture.gd" id="5_fyndt"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/texture_rect.gd" id="5_fyndt"]
 
 [node name="Main" type="Node2D" unique_id=156285059]
 script = ExtResource("1_fyndt")
@@ -89,16 +89,10 @@ text = "goal"
 [node name="Spikes" type="Node2D" parent="RevealPhase" unique_id=870336369]
 
 [node name="Spike" parent="RevealPhase/Spikes" unique_id=33286673 instance=ExtResource("3_5q4o7")]
-position = Vector2(411, 419)
-
-[node name="Spike2" parent="RevealPhase/Spikes" unique_id=1160068434 instance=ExtResource("3_5q4o7")]
-position = Vector2(442, 419)
+position = Vector2(436, 379)
 
 [node name="Spike3" parent="RevealPhase/Spikes" unique_id=60184945 instance=ExtResource("3_5q4o7")]
-position = Vector2(811, 167)
-
-[node name="Spike4" parent="RevealPhase/Spikes" unique_id=1176908990 instance=ExtResource("3_5q4o7")]
-position = Vector2(842, 167)
+position = Vector2(786, 126)
 
 [node name="DrawPhase" type="CanvasLayer" parent="." unique_id=547875431]
 

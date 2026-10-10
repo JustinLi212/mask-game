@@ -4,7 +4,7 @@ extends Node2D
 var completion_callback: Callable
 
 @onready var timer: Timer = $Timer
-@onready var countdown_label: Label = $CanvasLayer/Panel/CountdownLabel
+@onready var countdown_label: Label = $CanvasLayer/Panel/MarginContainer/CountdownLabel
 
 func _ready() -> void:
 	timer.one_shot = true
