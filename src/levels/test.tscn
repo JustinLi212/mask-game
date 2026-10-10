@@ -107,9 +107,9 @@ sources/0 = SubResource("TileSetAtlasSource_1oidb")
 [node name="Test" type="Node2D" unique_id=893022476]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
-offset_left = -20.0
-offset_top = -34.0
-offset_right = 1633.0
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 1618.0
 offset_bottom = 931.0
 texture = ExtResource("1_1oidb")
 stretch_mode = 1
