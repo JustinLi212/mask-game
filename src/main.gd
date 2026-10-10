@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var countdown_timer: Node2D = $CountdownTimer
+@onready var countdown_timer: CountdownTimer = $CountdownTimer
 @onready var reveal_phase = $RevealPhase
 @onready var draw_phase: CanvasLayer = $DrawPhase
 

@@ -1,8 +1,10 @@
+class_name CountdownTimer
 extends Node2D
+
+var completion_callback: Callable
 
 @onready var timer: Timer = $Timer
 @onready var countdown_label: Label = $CanvasLayer/Panel/CountdownLabel
-var completion_callback: Callable
 
 func _ready() -> void:
 	timer.one_shot = true
