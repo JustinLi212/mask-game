@@ -22,6 +22,7 @@ func _on_gui_input(event):
 	if event is InputEventMouseMotion and drawing:
 		var draw_pos: Vector2 = last_draw_pos
 		for pixel in Geometry2D.bresenham_line(draw_pos, event.position):
+			@warning_ignore("integer_division")	# can it not do that
 			var rect = Rect2(
 					pixel.x - brush_size / 2, 
 					pixel.y - brush_size / 2, 

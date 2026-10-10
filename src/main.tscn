@@ -90,16 +90,10 @@ text = "goal"
 [node name="Spikes" type="Node2D" parent="RevealPhase" unique_id=870336369]
 
 [node name="Spike" parent="RevealPhase/Spikes" unique_id=33286673 instance=ExtResource("3_5q4o7")]
-position = Vector2(411, 419)
-
-[node name="Spike2" parent="RevealPhase/Spikes" unique_id=1160068434 instance=ExtResource("3_5q4o7")]
-position = Vector2(442, 419)
+position = Vector2(436, 379)
 
 [node name="Spike3" parent="RevealPhase/Spikes" unique_id=60184945 instance=ExtResource("3_5q4o7")]
-position = Vector2(811, 167)
-
-[node name="Spike4" parent="RevealPhase/Spikes" unique_id=1176908990 instance=ExtResource("3_5q4o7")]
-position = Vector2(842, 167)
+position = Vector2(786, 126)
 
 [node name="Goal" parent="." unique_id=1702234125 instance=ExtResource("5_rlaii")]
 position = Vector2(1011, 152)

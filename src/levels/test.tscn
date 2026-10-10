@@ -2,107 +2,82 @@
 
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="1_1oidb"]
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_hd15c"]
+[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_kxofx"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="3_yir0g"]
-[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/draw_texture.gd" id="4_58cis"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/texture_rect.gd" id="4_58cis"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1oidb"]
 texture = ExtResource("1_hd15c")
-0:0/size_in_atlas = Vector2i(5, 5)
+texture_region_size = Vector2i(80, 80)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-0:5/size_in_atlas = Vector2i(5, 5)
-0:5/0 = 0
-0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-0:10/size_in_atlas = Vector2i(5, 5)
-0:10/0 = 0
-0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-15:15/size_in_atlas = Vector2i(5, 5)
-15:15/0 = 0
-15:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-5:10/size_in_atlas = Vector2i(5, 5)
-5:10/0 = 0
-5:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-10:10/size_in_atlas = Vector2i(5, 5)
-10:10/0 = 0
-10:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-0:15/size_in_atlas = Vector2i(5, 5)
-0:15/0 = 0
-0:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-0:20/size_in_atlas = Vector2i(5, 5)
-0:20/0 = 0
-0:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-5:20/size_in_atlas = Vector2i(5, 5)
-5:20/0 = 0
-5:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-5:15/size_in_atlas = Vector2i(5, 5)
-5:15/0 = 0
-5:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-10:15/size_in_atlas = Vector2i(5, 5)
-10:15/0 = 0
-10:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-10:20/size_in_atlas = Vector2i(5, 5)
-10:20/0 = 0
-10:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-5:5/size_in_atlas = Vector2i(5, 5)
-5:5/0 = 0
-5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-10:5/size_in_atlas = Vector2i(5, 5)
-10:5/0 = 0
-10:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-20:15/size_in_atlas = Vector2i(5, 5)
-20:15/0 = 0
-20:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-25:15/size_in_atlas = Vector2i(5, 5)
-25:15/0 = 0
-25:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-15:20/size_in_atlas = Vector2i(5, 5)
-15:20/0 = 0
-15:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-20:20/size_in_atlas = Vector2i(5, 5)
-20:20/0 = 0
-20:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-25:20/size_in_atlas = Vector2i(5, 5)
-25:20/0 = 0
-25:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-20:10/size_in_atlas = Vector2i(5, 5)
-20:10/0 = 0
-20:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-20:5/size_in_atlas = Vector2i(5, 5)
-20:5/0 = 0
-20:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-20:0/size_in_atlas = Vector2i(5, 5)
-20:0/0 = 0
-20:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-25:0/size_in_atlas = Vector2i(5, 5)
-25:0/0 = 0
-25:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-25:5/size_in_atlas = Vector2i(5, 5)
-25:5/0 = 0
-25:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-25:10/size_in_atlas = Vector2i(5, 5)
-25:10/0 = 0
-25:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-10:0/size_in_atlas = Vector2i(5, 5)
-10:0/0 = 0
-30:0/size_in_atlas = Vector2i(5, 5)
-30:0/0 = 0
-30:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-35:0/size_in_atlas = Vector2i(5, 5)
-35:0/0 = 0
-35:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-30:5/size_in_atlas = Vector2i(5, 5)
-30:5/0 = 0
-30:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-35:5/size_in_atlas = Vector2i(5, 5)
-35:5/0 = 0
-35:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-35:20/size_in_atlas = Vector2i(5, 5)
-35:20/0 = 0
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+7:4/0 = 0
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_kxofx"]
+resource_name = "hazards"
+scenes/1/scene = ExtResource("3_kxofx")
 
 [sub_resource type="TileSet" id="TileSet_yf5fn"]
 tile_size = Vector2i(80, 80)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_1oidb")
+sources/2 = SubResource("TileSetScenesCollectionSource_kxofx")
 
 [node name="Test" type="Node2D" unique_id=893022476]
 
@@ -115,11 +90,11 @@ texture = ExtResource("1_1oidb")
 stretch_mode = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1873779861]
-tile_map_data = PackedByteArray("AAAAAAoAAAAAAAoAAAABAAoAAAAFAAoAAAACAAoAAAAFAAoAAAADAAoAAAAFAAoAAAAEAAoAAAAFAAoAAAAFAAoAAAAFAAoAAAAGAAoAAAAFAAoAAAAHAAoAAAAFAAoAAAAIAAoAAAAFAAoAAAAJAAoAAAAFAAoAAAAKAAoAAAAFAAoAAAALAAoAAAAFAAoAAAAMAAoAAAAFAAoAAAANAAoAAAAFAAoAAAAQAAoAAAAeAAAAAAARAAoAAAAjAAAAAAASAAoAAAAFAAoAAAATAAoAAAAKAAoAAAAAAAsAAAAAAA8AAAATAAsAAAAKAA8AAAABAAsAAAAFAA8AAAACAAsAAAAFAA8AAAADAAsAAAAFAA8AAAAEAAsAAAAFAA8AAAAFAAsAAAAFAA8AAAAGAAsAAAAFAA8AAAAHAAsAAAAFAA8AAAAIAAsAAAAFAA8AAAAJAAsAAAAFAA8AAAAKAAsAAAAFAA8AAAALAAsAAAAFAA8AAAAMAAsAAAAFAA8AAAANAAsAAAAFAA8AAAAOAAsAAAAFAA8AAAAPAAsAAAAFAA8AAAAQAAsAAAAFAA8AAAARAAsAAAAFAA8AAAASAAsAAAAFAA8AAAAOAAoAAAAFAAoAAAAPAAoAAAAFAAoAAAAQAAYAAAAAAAoAAAARAAYAAAAKAAoAAAAQAAcAAAAAAA8AAAAQAAgAAAAAAA8AAAARAAcAAAAKAA8AAAARAAgAAAAKAA8AAAARAAkAAAAKAA8AAAAQAAkAAAAAAA8AAAAPAAkAAAAAAAAAAAAPAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAMAAIAAAAAAAUAAAANAAIAAAAFAAUAAAAOAAIAAAAFAAUAAAAPAAIAAAAFAAUAAAAQAAIAAAAFAAUAAAARAAIAAAAKAAUAAAAPAAEAAAAjABQAAAAMAAYAAAAKAAUAAAALAAYAAAAAAAUAAAAEAAYAAAAAAAUAAAAFAAYAAAAFAAUAAAAGAAYAAAAFAAUAAAAHAAYAAAAFAAUAAAAIAAYAAAAKAAUAAAAGAAUAAAAKAAAAAAAFAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAACAAQAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAIAAAABAAoAAAABAAIAAAACAAoAAAABAAIAAAADAAoAAAABAAIAAAAEAAoAAAABAAIAAAAFAAoAAAABAAIAAAAGAAoAAAABAAIAAAAHAAoAAAABAAIAAAAIAAoAAAABAAIAAAAJAAoAAAABAAIAAAAKAAoAAAABAAIAAAALAAoAAAABAAIAAAAMAAoAAAABAAIAAAANAAoAAAABAAIAAAAQAAoAAAAGAAAAAAARAAoAAAAHAAAAAAASAAoAAAABAAIAAAATAAoAAAACAAIAAAAAAAsAAAAAAAQAAAATAAsAAAACAAQAAAABAAsAAAABAAQAAAACAAsAAAABAAQAAAADAAsAAAABAAQAAAAEAAsAAAABAAQAAAAFAAsAAAABAAQAAAAGAAsAAAABAAQAAAAHAAsAAAABAAQAAAAIAAsAAAABAAQAAAAJAAsAAAABAAQAAAAKAAsAAAABAAQAAAALAAsAAAABAAQAAAAMAAsAAAABAAQAAAANAAsAAAABAAQAAAAOAAsAAAABAAQAAAAPAAsAAAABAAQAAAAQAAsAAAABAAQAAAARAAsAAAABAAQAAAASAAsAAAABAAQAAAAOAAoAAAABAAIAAAAPAAoAAAABAAIAAAAQAAYAAAAAAAIAAAARAAYAAAACAAIAAAAQAAcAAAAAAAMAAAAQAAgAAAAAAAMAAAARAAcAAAACAAMAAAARAAgAAAACAAMAAAARAAkAAAACAAMAAAAQAAkAAAAAAAMAAAAPAAkAAAAAAAAAAAAPAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAMAAIAAAAAAAEAAAANAAIAAAABAAEAAAAOAAIAAAABAAEAAAAPAAIAAAABAAEAAAAQAAIAAAABAAEAAAARAAIAAAACAAEAAAAPAAEAAAAHAAQAAAAMAAYAAAACAAEAAAALAAYAAAAAAAEAAAAEAAYAAAAAAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAAHAAYAAAABAAEAAAAIAAYAAAACAAEAAAAGAAUAAgAAAAAAAQAFAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAACAAQAAAAAAAAAAAAIAAkAAgAAAAAAAQA=")
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_yir0g")]
-position = Vector2(187, 664)
+position = Vector2(959, 772)
 scale = Vector2(0.7, 0.7)
 
 [node name="DrawPhase" type="CanvasLayer" parent="." unique_id=104851799]

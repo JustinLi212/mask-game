@@ -14,7 +14,7 @@ func _ready() -> void:
 	update_ui()
 
 
-func start_platformer_phase():
+func start_platformer_phase() -> void:
 	print("Started platformer phase")
 
 func update_ui() -> void:
