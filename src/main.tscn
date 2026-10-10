@@ -5,10 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="2_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/timer/countdown_timer.tscn" id="4_3cfgd"]
-[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/texture_rect.gd" id="5_fyndt"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/draw_texture.gd" id="5_fyndt"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/goal/goal.tscn" id="5_rlaii"]
 [ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/fragile_floor/fragile_floor.tscn" id="6_5mrjc"]
+[ext_resource type="Texture2D" uid="uid://vwjkm045q7vc" path="res://art/circle.svg" id="8_mgm53"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/pause_menu/pause_menu.tscn" id="9_kf8lf"]
+[ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="9_uewes"]
 
 [node name="Main" type="Node2D" unique_id=156285059]
 script = ExtResource("1_fyndt")
@@ -105,9 +107,80 @@ grow_vertical = 2
 scale = Vector2(1, 0.99895555)
 script = ExtResource("5_fyndt")
 
+[node name="ColorOptions" type="MarginContainer" parent="DrawPhase" unique_id=779200307]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_right = 210.0
+grow_vertical = 0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DrawPhase/ColorOptions" unique_id=496395580]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BlackButton" type="TextureButton" parent="DrawPhase/ColorOptions/HBoxContainer" unique_id=462555677]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = ExtResource("8_mgm53")
+texture_pressed = ExtResource("8_mgm53")
+texture_hover = ExtResource("8_mgm53")
+texture_click_mask = ExtResource("9_uewes")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ColorOptions/HBoxContainer/BlackButton" unique_id=1620801728]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "1"
+horizontal_alignment = 1
+
+[node name="RedButton" type="TextureButton" parent="DrawPhase/ColorOptions/HBoxContainer" unique_id=99945906]
+self_modulate = Color(1, 0, 0, 1)
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = ExtResource("8_mgm53")
+texture_pressed = ExtResource("8_mgm53")
+texture_hover = ExtResource("8_mgm53")
+texture_click_mask = ExtResource("9_uewes")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ColorOptions/HBoxContainer/RedButton" unique_id=583852869]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "2"
+horizontal_alignment = 1
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=1350818903]
 
 [node name="PauseMenu" parent="UI" unique_id=2018733302 instance=ExtResource("9_kf8lf")]
+visible = false
 
 [node name="CountdownTimer" parent="UI" unique_id=279986493 instance=ExtResource("4_3cfgd")]
 
@@ -140,3 +213,5 @@ text = "Deaths: 0"
 horizontal_alignment = 1
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
+[connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlackButton" to="DrawPhase/DrawTexture" method="_on_black_button_pressed"]
+[connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/RedButton" to="DrawPhase/DrawTexture" method="_on_red_button_pressed"]

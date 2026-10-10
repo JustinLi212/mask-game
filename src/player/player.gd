@@ -19,6 +19,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		if jumps_left == MAX_JUMPS:
+			jumps_left = MAX_JUMPS - 1
 	else:
 		jumps_left = MAX_JUMPS
 
