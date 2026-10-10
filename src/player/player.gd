@@ -5,6 +5,7 @@ extends CharacterBody2D
 const SPEED = 250.0
 const JUMP_VELOCITY = -400.0
 const MAX_JUMPS = 2
+const FRICTION = 2000
 
 var jumps_left = MAX_JUMPS
 
@@ -29,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, FRICTION * _get_tile_friction() * delta)
 
 	move_and_slide()
 
@@ -43,3 +44,21 @@ func _on_died() -> void:
 	print("Player died")
 	GameManager.death_counter += 1
 	get_tree().reload_current_scene.call_deferred()
+
+func _get_tile_friction() -> float:
+	# Get tilemap
+	var tilemap: TileMapLayer = get_tree().get_first_node_in_group("tilemap")
+	if not tilemap:
+		print("Tilemap not found")
+		return 1
+	
+	# Get tile data under player
+	var player_local_pos = tilemap.to_local(global_position)
+	var tile := tilemap.local_to_map(player_local_pos) + Vector2i(0, 1)
+	var data: TileData = tilemap.get_cell_tile_data(tile)
+	
+	if data:
+		return data.get_custom_data("friction")
+	return 1
+	
+	
