@@ -25,6 +25,14 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 
+[file_customization]
+
+folder_colors={
+"res://art/": "red",
+"res://autoload/": "yellow",
+"res://src/": "green"
+}
+
 [global_group]
 
 player=""

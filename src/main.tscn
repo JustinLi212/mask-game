@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="2_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/timer/countdown_timer.tscn" id="4_3cfgd"]
-[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/texture_rect.gd" id="5_fyndt"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/draw_texture.gd" id="5_fyndt"]
 
 [node name="Main" type="Node2D" unique_id=156285059]
 script = ExtResource("1_fyndt")
