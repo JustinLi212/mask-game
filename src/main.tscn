@@ -87,7 +87,7 @@ position = Vector2(436, 379)
 position = Vector2(786, 126)
 
 [node name="Goal" parent="RevealPhase" unique_id=1702234125 instance=ExtResource("5_rlaii")]
-position = Vector2(855, 609)
+position = Vector2(1012, 127)
 
 [node name="DrawPhase" type="CanvasLayer" parent="." unique_id=547875431]
 
