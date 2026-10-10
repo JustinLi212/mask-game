@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bwojuqo3d1fru"]
+
+[ext_resource type="Texture2D" uid="uid://d0ege05xe8hqc" path="res://art/SpikeTEMP.png" id="1_srtrw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="Goal" type="Node2D" unique_id=1702234125]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=566818219]
+texture = ExtResource("1_srtrw")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1112002329]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1370191567]
+shape = SubResource("RectangleShape2D_g4v7s")
