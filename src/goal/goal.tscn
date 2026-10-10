@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwojuqo3d1fru"]
 
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_srtrw"]
+[ext_resource type="Script" uid="uid://bjlqrxie23yio" path="res://src/goal/goal.gd" id="1_tv7sl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tv7sl"]
 atlas = ExtResource("1_srtrw")
@@ -16,6 +17,7 @@ texture = SubResource("AtlasTexture_tv7sl")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1112002329]
 scale = Vector2(4.0034323, 4.0002713)
+script = ExtResource("1_tv7sl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1370191567]
 shape = SubResource("RectangleShape2D_g4v7s")

@@ -78,15 +78,6 @@ scale = Vector2(0.2505586, 1.1475146)
 position = Vector2(1032, 549)
 scale = Vector2(0.2505586, 2.0971837)
 
-[node name="Label" type="Label" parent="RevealPhase" unique_id=24039722]
-offset_left = 977.0
-offset_top = 116.0
-offset_right = 1042.0
-offset_bottom = 161.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
-text = "goal"
-
 [node name="Spikes" type="Node2D" parent="RevealPhase" unique_id=870336369]
 
 [node name="Spike" parent="RevealPhase/Spikes" unique_id=33286673 instance=ExtResource("3_5q4o7")]
@@ -95,7 +86,7 @@ position = Vector2(436, 379)
 [node name="Spike3" parent="RevealPhase/Spikes" unique_id=60184945 instance=ExtResource("3_5q4o7")]
 position = Vector2(786, 126)
 
-[node name="Goal" parent="." unique_id=1702234125 instance=ExtResource("5_rlaii")]
+[node name="Goal" parent="RevealPhase" unique_id=1702234125 instance=ExtResource("5_rlaii")]
 position = Vector2(855, 609)
 
 [node name="DrawPhase" type="CanvasLayer" parent="." unique_id=547875431]
