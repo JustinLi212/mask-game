@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dffybdr88ls8y" path="res://src/wall.tscn" id="1_gh0ne"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="2_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_5q4o7"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/timer/timer.tscn" id="4_3cfgd"]
 
 [node name="Main" type="Node2D" unique_id=156285059]
 
@@ -103,3 +104,5 @@ position = Vector2(411, 419)
 
 [node name="Spike2" parent="." unique_id=1160068434 instance=ExtResource("3_5q4o7")]
 position = Vector2(442, 419)
+
+[node name="Timer" parent="." unique_id=279986493 instance=ExtResource("4_3cfgd")]
