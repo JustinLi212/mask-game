@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/timer/countdown_timer.tscn" id="4_3cfgd"]
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/texture_rect.gd" id="5_fyndt"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/goal/goal.tscn" id="5_rlaii"]
+[ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/fragile_floor/fragile_floor.tscn" id="6_5mrjc"]
 
 [node name="Main" type="Node2D" unique_id=156285059]
 script = ExtResource("1_fyndt")
@@ -88,6 +89,9 @@ position = Vector2(786, 126)
 
 [node name="Goal" parent="RevealPhase" unique_id=1702234125 instance=ExtResource("5_rlaii")]
 position = Vector2(1012, 127)
+
+[node name="FragileFloor" parent="RevealPhase" unique_id=1116287158 instance=ExtResource("6_5mrjc")]
+position = Vector2(109, 532)
 
 [node name="DrawPhase" type="CanvasLayer" parent="." unique_id=547875431]
 
