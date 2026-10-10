@@ -49,7 +49,6 @@ func _get_tile_friction() -> float:
 	# Get tilemap
 	var tilemap: TileMapLayer = get_tree().get_first_node_in_group("tilemap")
 	if not tilemap:
-		print("Tilemap not found")
 		return 1
 	
 	# Get tile data under player
