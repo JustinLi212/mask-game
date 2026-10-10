@@ -2,30 +2,96 @@
 
 [ext_resource type="PackedScene" uid="uid://dffybdr88ls8y" path="res://src/wall.tscn" id="1_gh0ne"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="2_5q4o7"]
-[ext_resource type="PackedScene" uid="uid://b4no53f2dpanq" path="res://src/flashlight/flashlight.tscn" id="3_5q4o7"]
-
-[sub_resource type="Gradient" id="Gradient_gh0ne"]
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2h45r"]
-gradient = SubResource("Gradient_gh0ne")
 
 [node name="Main" type="Node2D" unique_id=156285059]
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1244752664]
-color = Color(0.3106173, 0.31061706, 0.3106171, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1121894432]
-position = Vector2(640, 359.99997)
-scale = Vector2(20, 11.249999)
-texture = SubResource("GradientTexture2D_2h45r")
-
-[node name="Wall" parent="." unique_id=488769051 instance=ExtResource("1_gh0ne")]
-position = Vector2(480, 545)
-scale = Vector2(5.635057, 0.8578925)
+[node name="ColorRect" type="ColorRect" parent="." unique_id=796313655]
+offset_right = 1280.0
+offset_bottom = 720.0
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("2_5q4o7")]
-position = Vector2(524, 259)
+position = Vector2(726, 612)
+scale = Vector2(0.5, 0.5)
 
-[node name="Flashlight" parent="." unique_id=1466483862 instance=ExtResource("3_5q4o7")]
-position = Vector2(512.00006, 358)
+[node name="Walls" type="Node2D" parent="." unique_id=845341108]
+position = Vector2(459, 264)
+scale = Vector2(0.6054499, 0.5968894)
+
+[node name="Wall" parent="Walls" unique_id=488769051 instance=ExtResource("1_gh0ne")]
+position = Vector2(105.70648, 665.11487)
+scale = Vector2(11.175655, 0.28206974)
+
+[node name="Wall4" parent="Walls" unique_id=472829003 instance=ExtResource("1_gh0ne")]
+position = Vector2(859, 544)
+scale = Vector2(1.0025111, -0.27826837)
+
+[node name="Wall8" parent="Walls" unique_id=1202597557 instance=ExtResource("1_gh0ne")]
+position = Vector2(1120, 673)
+scale = Vector2(1.3292906, -0.27826837)
+
+[node name="Wall9" parent="Walls" unique_id=1796404082 instance=ExtResource("1_gh0ne")]
+position = Vector2(621.0258, 306.58948)
+scale = Vector2(0.84452844, 0.82468486)
+
+[node name="Wall13" parent="Walls" unique_id=1687623509 instance=ExtResource("1_gh0ne")]
+position = Vector2(-335.2878, -75.39084)
+scale = Vector2(0.84452844, 0.82468486)
+
+[node name="Wall14" parent="Walls" unique_id=508813674 instance=ExtResource("1_gh0ne")]
+position = Vector2(-592.94745, 110.573265)
+scale = Vector2(0.84452844, 0.82468486)
+
+[node name="Wall12" parent="Walls" unique_id=1042334166 instance=ExtResource("1_gh0ne")]
+position = Vector2(419.52274, -204.39297)
+scale = Vector2(6.9890165, 0.81542593)
+
+[node name="Wall10" parent="Walls" unique_id=1372069727 instance=ExtResource("1_gh0ne")]
+position = Vector2(-41.29158, 313.2909)
+scale = Vector2(4.7648506, 0.83314323)
+
+[node name="Wall5" parent="Walls" unique_id=558942305 instance=ExtResource("1_gh0ne")]
+position = Vector2(973, 428)
+scale = Vector2(1.0025111, -0.27826837)
+
+[node name="Wall2" parent="Walls" unique_id=220629417 instance=ExtResource("1_gh0ne")]
+position = Vector2(807, 606)
+scale = Vector2(0.2505586, 1.1475146)
+
+[node name="Wall6" parent="Walls" unique_id=562145440 instance=ExtResource("1_gh0ne")]
+position = Vector2(1210.6699, 209.41904)
+scale = Vector2(0.2505586, 7.548265)
+
+[node name="Wall3" parent="Walls" unique_id=1013923373 instance=ExtResource("1_gh0ne")]
+position = Vector2(917, 484)
+scale = Vector2(0.2505586, 1.1475146)
+
+[node name="Wall7" parent="Walls" unique_id=308852943 instance=ExtResource("1_gh0ne")]
+position = Vector2(1032, 549)
+scale = Vector2(0.2505586, 2.0971837)
+
+[node name="Label" type="Label" parent="." unique_id=24039722]
+offset_left = 926.0
+offset_top = 51.0
+offset_right = 991.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "goal"
+
+[node name="Label2" type="Label" parent="." unique_id=1744681633]
+offset_left = 678.0
+offset_top = 61.0
+offset_right = 743.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "spike"
+
+[node name="Label3" type="Label" parent="." unique_id=1202670224]
+offset_left = 386.0
+offset_top = 365.0
+offset_right = 467.0
+offset_bottom = 410.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "spike"
