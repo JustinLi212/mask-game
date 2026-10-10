@@ -1,16 +1,20 @@
 [gd_scene format=4 uid="uid://cifyaqaxhxf1d"]
 
-[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="1_1oidb"]
-[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_hd15c"]
-[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_kxofx"]
-[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="3_yir0g"]
-[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/texture_rect.gd" id="4_58cis"]
+[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="1_ghtb1"]
+[ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/main.gd" id="1_juu1d"]
+[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="2_bn18y"]
+[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_tyup7"]
+[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="4_ou3gi"]
+[ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/goal/goal.tscn" id="5_bn18y"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/draw_texture.gd" id="5_juu1d"]
+[ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/pause_menu/pause_menu.tscn" id="8_ipgu1"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/timer/countdown_timer.tscn" id="9_bsnmq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1oidb"]
-texture = ExtResource("1_hd15c")
+texture = ExtResource("2_bn18y")
 texture_region_size = Vector2i(80, 80)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
@@ -117,9 +121,13 @@ texture_region_size = Vector2i(80, 80)
 7:4/0 = 0
 7:4/0/custom_data_0 = 1.0
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_tyup7"]
+resource_name = "goal"
+scenes/1/scene = ExtResource("5_bn18y")
+
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_kxofx"]
 resource_name = "hazards"
-scenes/1/scene = ExtResource("3_kxofx")
+scenes/1/scene = ExtResource("3_tyup7")
 
 [sub_resource type="TileSet" id="TileSet_yf5fn"]
 tile_size = Vector2i(80, 80)
@@ -130,69 +138,20 @@ custom_data_layer_0/name = "friction"
 custom_data_layer_0/type = 3
 sources/0 = SubResource("TileSetAtlasSource_1oidb")
 sources/2 = SubResource("TileSetScenesCollectionSource_kxofx")
-
-[sub_resource type="Curve2D" id="Curve2D_kxofx"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 3, 2, 0, 0, 0, 0, 401, -2)
-}
-point_count = 2
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hgsd"]
-size = Vector2(240, 80)
-
-[sub_resource type="Animation" id="Animation_sk5o0"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-
-[sub_resource type="Animation" id="Animation_ra2am"]
-resource_name = "platform_move"
-length = 2.0
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(-2, -2),
-"update": 0,
-"values": [0.0, 1.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_bcewt"]
-_data = {
-&"RESET": SubResource("Animation_sk5o0"),
-&"platform_move": SubResource("Animation_ra2am")
-}
+sources/1 = SubResource("TileSetScenesCollectionSource_tyup7")
 
 [node name="Test" type="Node2D" unique_id=893022476]
+script = ExtResource("1_juu1d")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
 offset_left = -9.0
 offset_top = -23.0
 offset_right = 1618.0
 offset_bottom = 931.0
-texture = ExtResource("1_1oidb")
+texture = ExtResource("1_ghtb1")
 stretch_mode = 1
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1873779861 groups=["tilemap"]]
-tile_map_data = PackedByteArray("AAAAAAoAAAAAAAIAAAABAAoAAAABAAIAAAACAAoAAAABAAIAAAADAAoAAAABAAIAAAAEAAoAAAABAAIAAAAFAAoAAAABAAIAAAAGAAoAAAABAAIAAAAHAAoAAAABAAIAAAAIAAoAAAABAAIAAAAJAAoAAAABAAIAAAAKAAoAAAABAAIAAAALAAoAAAABAAIAAAAMAAoAAAABAAIAAAANAAoAAAABAAIAAAAQAAoAAAAGAAAAAAARAAoAAAAHAAAAAAASAAoAAAABAAIAAAATAAoAAAACAAIAAAAAAAsAAAAAAAQAAAATAAsAAAACAAQAAAABAAsAAAABAAQAAAACAAsAAAABAAQAAAADAAsAAAABAAQAAAAEAAsAAAABAAQAAAAFAAsAAAABAAQAAAAGAAsAAAABAAQAAAAHAAsAAAABAAQAAAAIAAsAAAABAAQAAAAJAAsAAAABAAQAAAAKAAsAAAABAAQAAAALAAsAAAABAAQAAAAMAAsAAAABAAQAAAANAAsAAAABAAQAAAAOAAsAAAABAAQAAAAPAAsAAAABAAQAAAAQAAsAAAABAAQAAAARAAsAAAABAAQAAAASAAsAAAABAAQAAAAOAAoAAAABAAIAAAAPAAoAAAABAAIAAAAQAAYAAAAAAAIAAAARAAYAAAACAAIAAAAQAAcAAAAAAAMAAAAQAAgAAAAAAAMAAAARAAcAAAACAAMAAAARAAgAAAACAAMAAAARAAkAAAACAAMAAAAQAAkAAAAAAAMAAAAPAAkAAAAAAAAAAAAPAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAMAAIAAAAAAAEAAAANAAIAAAABAAEAAAAOAAIAAAABAAEAAAAPAAIAAAABAAEAAAAQAAIAAAABAAEAAAARAAIAAAACAAEAAAAPAAEAAAAHAAQAAAAMAAYAAAACAAEAAAALAAYAAAAAAAEAAAAEAAYAAAAAAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAAHAAYAAAABAAEAAAAIAAYAAAACAAEAAAAGAAUAAgAAAAAAAQAFAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAACAAQAAAAAAAAAAAAIAAkAAgAAAAAAAQABAAgAAAAAAAEAAQACAAgAAAABAAEAAQADAAgAAAACAAEAAQA=")
-tile_set = SubResource("TileSet_yf5fn")
-
-[node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_yir0g")]
+[node name="Player" parent="." unique_id=1530872731 instance=ExtResource("4_ou3gi")]
 position = Vector2(959, 772)
 scale = Vector2(0.7, 0.7)
 
@@ -205,39 +164,52 @@ anchor_right = 1.0
 anchor_bottom = 0.99999994
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("4_58cis")
+script = ExtResource("5_juu1d")
 metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
 position = Vector2(800, 450)
 zoom = Vector2(0.8, 0.8)
 
-[node name="MovingPlatform" type="Node2D" parent="." unique_id=79079607]
-position = Vector2(964, 382)
+[node name="RevealPhase" type="Node2D" parent="." unique_id=1458175613]
 
-[node name="Path2D" type="Path2D" parent="MovingPlatform" unique_id=1238967143]
-curve = SubResource("Curve2D_kxofx")
+[node name="TileMapLayer" type="TileMapLayer" parent="RevealPhase" unique_id=1873779861 groups=["tilemap"]]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAIAAAABAAoAAAABAAIAAAACAAoAAAABAAIAAAADAAoAAAABAAIAAAAEAAoAAAABAAIAAAAFAAoAAAABAAIAAAAGAAoAAAABAAIAAAAHAAoAAAABAAIAAAAIAAoAAAABAAIAAAAJAAoAAAABAAIAAAAKAAoAAAABAAIAAAALAAoAAAABAAIAAAAMAAoAAAABAAIAAAANAAoAAAABAAIAAAAQAAoAAAAGAAAAAAARAAoAAAAHAAAAAAASAAoAAAABAAIAAAATAAoAAAACAAIAAAAAAAsAAAAAAAQAAAATAAsAAAACAAQAAAABAAsAAAABAAQAAAACAAsAAAABAAQAAAADAAsAAAABAAQAAAAEAAsAAAABAAQAAAAFAAsAAAABAAQAAAAGAAsAAAABAAQAAAAHAAsAAAABAAQAAAAIAAsAAAABAAQAAAAJAAsAAAABAAQAAAAKAAsAAAABAAQAAAALAAsAAAABAAQAAAAMAAsAAAABAAQAAAANAAsAAAABAAQAAAAOAAsAAAABAAQAAAAPAAsAAAABAAQAAAAQAAsAAAABAAQAAAARAAsAAAABAAQAAAASAAsAAAABAAQAAAAOAAoAAAABAAIAAAAPAAoAAAABAAIAAAAQAAYAAAAAAAIAAAARAAYAAAACAAIAAAAQAAcAAAAAAAMAAAAQAAgAAAAAAAMAAAARAAcAAAACAAMAAAARAAgAAAACAAMAAAARAAkAAAACAAMAAAAQAAkAAAAAAAMAAAAPAAkAAAAAAAAAAAAPAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAMAAIAAAAAAAEAAAANAAIAAAABAAEAAAAOAAIAAAABAAEAAAAPAAIAAAABAAEAAAAQAAIAAAABAAEAAAARAAIAAAACAAEAAAAPAAEAAQAAAAAAAQAMAAYAAAACAAEAAAALAAYAAAAAAAEAAAAEAAYAAAAAAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAAHAAYAAAABAAEAAAAIAAYAAAACAAEAAAAGAAUAAgAAAAAAAQAFAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAACAAQAAAAAAAAAAAAIAAkAAgAAAAAAAQABAAgAAAAAAAEAAQACAAgAAAABAAEAAQADAAgAAAACAAEAAQA=")
+tile_set = SubResource("TileSet_yf5fn")
 
-[node name="PathFollow2D" type="PathFollow2D" parent="MovingPlatform/Path2D" unique_id=1028759573]
-position = Vector2(3, 2)
-rotates = false
+[node name="UI" type="CanvasLayer" parent="." unique_id=1432775186]
 
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="MovingPlatform/Path2D/PathFollow2D" unique_id=683444371]
-remote_path = NodePath("../../AnimatableBody2D")
+[node name="PauseMenu" parent="UI" unique_id=2018733302 instance=ExtResource("8_ipgu1")]
+visible = false
 
-[node name="AnimatableBody2D" type="AnimatableBody2D" parent="MovingPlatform/Path2D" unique_id=1456160278]
-position = Vector2(3, 2)
+[node name="CountdownTimer" parent="UI" unique_id=279986493 instance=ExtResource("9_bsnmq")]
 
-[node name="Sprite2D" type="Sprite2D" parent="MovingPlatform/Path2D/AnimatableBody2D" unique_id=1953681867]
-texture = ExtResource("1_hd15c")
-region_enabled = true
-region_rect = Rect2(0, 80, 240, 80)
+[node name="Panel" type="Panel" parent="UI" unique_id=1396277341]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 17.0
+offset_right = -19.0
+offset_bottom = 70.0
+grow_horizontal = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatform/Path2D/AnimatableBody2D" unique_id=36120901]
-shape = SubResource("RectangleShape2D_3hgsd")
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel" unique_id=2140102321]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatform" unique_id=246610326]
-libraries/ = SubResource("AnimationLibrary_bcewt")
-autoplay = &"platform_move"
+[node name="DeathCounter" type="Label" parent="UI/Panel/MarginContainer" unique_id=1670749820]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Deaths: 0"
+horizontal_alignment = 1
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]

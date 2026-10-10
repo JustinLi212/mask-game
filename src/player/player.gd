@@ -9,6 +9,7 @@ const FRICTION = 2000
 
 var jumps_left = MAX_JUMPS
 
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hurtbox_component: HurtboxComponent = $HurtboxComponent
 
@@ -19,8 +20,15 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		if jumps_left == MAX_JUMPS:
+			jumps_left = MAX_JUMPS - 1
+		if velocity.y < 0:
+			animated_sprite_2d.play("jump")
+		else:
+			animated_sprite_2d.play("descend")
 	else:
 		jumps_left = MAX_JUMPS
+		animated_sprite_2d.play("idle")
 
 	if Input.is_action_just_pressed("jump") and jumps_left > 0:
 		velocity.y = JUMP_VELOCITY

@@ -1,5 +1,8 @@
 extends TextureRect
 
+@export var max_ink := 100
+@export var ink_remaining := 100
+
 var drawing: bool = false
 var last_draw_pos: Vector2
 var brush_size: int = 10
@@ -17,11 +20,23 @@ func setup_texture() -> void:
 func _on_gui_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		# Mouse click/unclick - start/stop drawing.
-		drawing = not drawing
-		last_draw_pos = event.position
+		if event.pressed and ink_remaining > 0:
+			drawing = true
+			last_draw_pos = event.position
+		else:
+			drawing = false
+		
 	if event is InputEventMouseMotion and drawing:
+		if ink_remaining <= 0:
+			drawing = false
+			return
+		
 		var draw_pos: Vector2 = last_draw_pos
 		for pixel in Geometry2D.bresenham_line(draw_pos, event.position):
+			if ink_remaining <= 0:
+				drawing = false;
+				break
+			
 			@warning_ignore("integer_division")	# can it not do that
 			var rect = Rect2(
 					pixel.x - brush_size / 2, 
@@ -30,5 +45,6 @@ func _on_gui_input(event):
 					brush_size
 				)
 			texture.blit_rect(rect, brush_icon, Color())
-		
+			ink_remaining -= 1
+			print(ink_remaining)
 		last_draw_pos = event.position
