@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://bwojuqo3d1fru"]
 
-[ext_resource type="Texture2D" uid="uid://d0ege05xe8hqc" path="res://art/SpikeTEMP.png" id="1_srtrw"]
+[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_srtrw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tv7sl"]
+atlas = ExtResource("1_srtrw")
+region = Rect2(560, 320, 80, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
 [node name="Goal" type="Node2D" unique_id=1702234125]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=566818219]
-texture = ExtResource("1_srtrw")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1960930308]
+texture_filter = 1
+texture = SubResource("AtlasTexture_tv7sl")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1112002329]
+scale = Vector2(4.0034323, 4.0002713)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1370191567]
 shape = SubResource("RectangleShape2D_g4v7s")
