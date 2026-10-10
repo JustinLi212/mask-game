@@ -23,5 +23,6 @@ func _process(_delta: float) -> void:
 		countdown_label.text = str(ceili(timer.time_left))
 
 func _on_timer_timeout() -> void:
+	countdown_label.text = "0"
 	if completion_callback.is_valid():
 		completion_callback.call()

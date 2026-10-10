@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dbn02jjbhrr3e"]
 
-[ext_resource type="Script" uid="uid://byxwitxmhs7q3" path="res://src/timer/timer.gd" id="1_yqo6l"]
+[ext_resource type="Script" uid="uid://byxwitxmhs7q3" path="res://src/timer/countdown_timer.gd" id="1_yqo6l"]
 
-[node name="Timer" type="Node2D" unique_id=279986493]
+[node name="CountdownTimer" type="Node2D" unique_id=279986493]
 script = ExtResource("1_yqo6l")
 
 [node name="Timer" type="Timer" parent="." unique_id=307255777]
