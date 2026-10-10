@@ -4,7 +4,7 @@ extends Node
 var death_counter: int = 0
 
 var levels: Array[String] = [
-	"res://src/levels/test.tscn",
+	"res://src/levels/main.tscn",
 ]
 
 var current_level_index: int = 0
@@ -20,4 +20,4 @@ func next_level() -> void:
 	load_level(current_level_index + 1)
 
 func restart_level() -> void:
-	load_level(current_level_index)
+	get_tree().reload_current_scene()
