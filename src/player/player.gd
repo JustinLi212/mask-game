@@ -36,4 +36,5 @@ func _physics_process(delta: float) -> void:
 func handle_death():
 	# Handle player death animations, effects, and level reset here
 	print("Player died")
+	get_tree().call_deferred("reload_current_scene")
 	return
