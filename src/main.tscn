@@ -5,107 +5,111 @@
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="2_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/timer/countdown_timer.tscn" id="4_3cfgd"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/texture_rect.gd" id="5_fyndt"]
 
 [node name="Main" type="Node2D" unique_id=156285059]
 script = ExtResource("1_fyndt")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=796313655]
-offset_left = -54.0
-offset_right = 1226.0
+offset_right = 1280.0
 offset_bottom = 720.0
+metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("2_5q4o7")]
 position = Vector2(726, 612)
 scale = Vector2(0.5, 0.5)
 
-[node name="Walls" type="Node2D" parent="." unique_id=845341108]
+[node name="RevealPhase" type="Node2D" parent="." unique_id=59003391]
+
+[node name="Walls" type="Node2D" parent="RevealPhase" unique_id=845341108]
 position = Vector2(459, 264)
 scale = Vector2(0.6054499, 0.5968894)
 
-[node name="Wall" parent="Walls" unique_id=488769051 instance=ExtResource("1_gh0ne")]
+[node name="Wall" parent="RevealPhase/Walls" unique_id=488769051 instance=ExtResource("1_gh0ne")]
 position = Vector2(105.70648, 665.11487)
 scale = Vector2(11.175655, 0.28206974)
 
-[node name="Wall4" parent="Walls" unique_id=472829003 instance=ExtResource("1_gh0ne")]
+[node name="Wall4" parent="RevealPhase/Walls" unique_id=472829003 instance=ExtResource("1_gh0ne")]
 position = Vector2(859, 544)
 scale = Vector2(1.0025111, -0.27826837)
 
-[node name="Wall8" parent="Walls" unique_id=1202597557 instance=ExtResource("1_gh0ne")]
+[node name="Wall8" parent="RevealPhase/Walls" unique_id=1202597557 instance=ExtResource("1_gh0ne")]
 position = Vector2(1120, 673)
 scale = Vector2(1.3292906, -0.27826837)
 
-[node name="Wall9" parent="Walls" unique_id=1796404082 instance=ExtResource("1_gh0ne")]
+[node name="Wall9" parent="RevealPhase/Walls" unique_id=1796404082 instance=ExtResource("1_gh0ne")]
 position = Vector2(621.0258, 306.58948)
 scale = Vector2(0.84452844, 0.82468486)
 
-[node name="Wall13" parent="Walls" unique_id=1687623509 instance=ExtResource("1_gh0ne")]
+[node name="Wall13" parent="RevealPhase/Walls" unique_id=1687623509 instance=ExtResource("1_gh0ne")]
 position = Vector2(-335.2878, -75.39084)
 scale = Vector2(0.84452844, 0.82468486)
 
-[node name="Wall14" parent="Walls" unique_id=508813674 instance=ExtResource("1_gh0ne")]
+[node name="Wall14" parent="RevealPhase/Walls" unique_id=508813674 instance=ExtResource("1_gh0ne")]
 position = Vector2(-592.94745, 110.573265)
 scale = Vector2(0.84452844, 0.82468486)
 
-[node name="Wall12" parent="Walls" unique_id=1042334166 instance=ExtResource("1_gh0ne")]
-position = Vector2(419.52274, -204.39297)
+[node name="Wall12" parent="RevealPhase/Walls" unique_id=1042334166 instance=ExtResource("1_gh0ne")]
+position = Vector2(533.48755, -110.57324)
 scale = Vector2(6.9890165, 0.81542593)
 
-[node name="Wall10" parent="Walls" unique_id=1372069727 instance=ExtResource("1_gh0ne")]
+[node name="Wall10" parent="RevealPhase/Walls" unique_id=1372069727 instance=ExtResource("1_gh0ne")]
 position = Vector2(-41.29158, 313.2909)
 scale = Vector2(4.7648506, 0.83314323)
 
-[node name="Wall5" parent="Walls" unique_id=558942305 instance=ExtResource("1_gh0ne")]
+[node name="Wall5" parent="RevealPhase/Walls" unique_id=558942305 instance=ExtResource("1_gh0ne")]
 position = Vector2(973, 428)
 scale = Vector2(1.0025111, -0.27826837)
 
-[node name="Wall2" parent="Walls" unique_id=220629417 instance=ExtResource("1_gh0ne")]
+[node name="Wall2" parent="RevealPhase/Walls" unique_id=220629417 instance=ExtResource("1_gh0ne")]
 position = Vector2(807, 606)
 scale = Vector2(0.2505586, 1.1475146)
 
-[node name="Wall6" parent="Walls" unique_id=562145440 instance=ExtResource("1_gh0ne")]
+[node name="Wall6" parent="RevealPhase/Walls" unique_id=562145440 instance=ExtResource("1_gh0ne")]
 position = Vector2(1210.6699, 209.41904)
 scale = Vector2(0.2505586, 7.548265)
 
-[node name="Wall3" parent="Walls" unique_id=1013923373 instance=ExtResource("1_gh0ne")]
+[node name="Wall3" parent="RevealPhase/Walls" unique_id=1013923373 instance=ExtResource("1_gh0ne")]
 position = Vector2(917, 484)
 scale = Vector2(0.2505586, 1.1475146)
 
-[node name="Wall7" parent="Walls" unique_id=308852943 instance=ExtResource("1_gh0ne")]
+[node name="Wall7" parent="RevealPhase/Walls" unique_id=308852943 instance=ExtResource("1_gh0ne")]
 position = Vector2(1032, 549)
 scale = Vector2(0.2505586, 2.0971837)
 
-[node name="Label" type="Label" parent="." unique_id=24039722]
-offset_left = 926.0
-offset_top = 51.0
-offset_right = 991.0
-offset_bottom = 96.0
+[node name="Label" type="Label" parent="RevealPhase" unique_id=24039722]
+offset_left = 977.0
+offset_top = 116.0
+offset_right = 1042.0
+offset_bottom = 161.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "goal"
 
-[node name="Label2" type="Label" parent="." unique_id=1744681633]
-offset_left = 678.0
-offset_top = 61.0
-offset_right = 743.0
-offset_bottom = 106.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
-text = "spike"
+[node name="Spikes" type="Node2D" parent="RevealPhase" unique_id=870336369]
 
-[node name="Label3" type="Label" parent="." unique_id=1202670224]
-offset_left = 386.0
-offset_top = 365.0
-offset_right = 467.0
-offset_bottom = 410.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
-text = "spike"
-
-[node name="Spike" parent="." unique_id=33286673 instance=ExtResource("3_5q4o7")]
+[node name="Spike" parent="RevealPhase/Spikes" unique_id=33286673 instance=ExtResource("3_5q4o7")]
 position = Vector2(411, 419)
 
-[node name="Spike2" parent="." unique_id=1160068434 instance=ExtResource("3_5q4o7")]
+[node name="Spike2" parent="RevealPhase/Spikes" unique_id=1160068434 instance=ExtResource("3_5q4o7")]
 position = Vector2(442, 419)
 
+[node name="Spike3" parent="RevealPhase/Spikes" unique_id=60184945 instance=ExtResource("3_5q4o7")]
+position = Vector2(811, 167)
+
+[node name="Spike4" parent="RevealPhase/Spikes" unique_id=1176908990 instance=ExtResource("3_5q4o7")]
+position = Vector2(842, 167)
+
+[node name="DrawPhase" type="CanvasLayer" parent="." unique_id=547875431]
+
+[node name="DrawTexture" type="TextureRect" parent="DrawPhase" unique_id=1421446197]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_fyndt")
+
 [node name="CountdownTimer" parent="." unique_id=279986493 instance=ExtResource("4_3cfgd")]
-position = Vector2(442, 419)
+
+[connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]

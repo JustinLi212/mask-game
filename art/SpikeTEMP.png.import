@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by6ymvx3v7jot"
-path="res://.godot/imported/MaskCircle.png-61e448764062c3d36092675668b8f5fc.ctex"
+uid="uid://d0ege05xe8hqc"
+path="res://.godot/imported/SpikeTEMP.png-5f6d32cb428c17213b601dc9a3c7544e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/MaskCircle.png"
-dest_files=["res://.godot/imported/MaskCircle.png-61e448764062c3d36092675668b8f5fc.ctex"]
+source_file="res://art/SpikeTEMP.png"
+dest_files=["res://.godot/imported/SpikeTEMP.png-5f6d32cb428c17213b601dc9a3c7544e.ctex"]
 
 [params]
 

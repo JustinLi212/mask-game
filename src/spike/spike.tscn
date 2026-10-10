@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ce71m12qse6o8"]
 
-[ext_resource type="Texture2D" uid="uid://d0ege05xe8hqc" path="res://src/spike/SpikeTEMP.png" id="1_7621e"]
+[ext_resource type="Texture2D" uid="uid://d0ege05xe8hqc" path="res://art/SpikeTEMP.png" id="1_7621e"]
 [ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/spike/spike.gd" id="1_q46rq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3hgsd"]

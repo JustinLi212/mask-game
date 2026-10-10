@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0ege05xe8hqc"
-path="res://.godot/imported/SpikeTEMP.png-412778c8c09da7adf7ef84b71e813f9d.ctex"
+uid="uid://vwjkm045q7vc"
+path="res://.godot/imported/circle.svg-47762e8de6bfebf79394d3fb08cf2036.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/spike/SpikeTEMP.png"
-dest_files=["res://.godot/imported/SpikeTEMP.png-412778c8c09da7adf7ef84b71e813f9d.ctex"]
+source_file="res://art/circle.svg"
+dest_files=["res://.godot/imported/circle.svg-47762e8de6bfebf79394d3fb08cf2036.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
