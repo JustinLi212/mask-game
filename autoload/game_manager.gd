@@ -4,7 +4,7 @@ extends Node
 var death_counter: int = 0
 
 var levels: Array[String] = [
-	"res://src/levels/main.tscn",
+	"res://src/main.tscn",
 ]
 
 var current_level_index: int = 0
