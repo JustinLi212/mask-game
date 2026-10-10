@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
+		print("Toggling pause")
 		toggle_pause()
 
 func toggle_pause() -> void:

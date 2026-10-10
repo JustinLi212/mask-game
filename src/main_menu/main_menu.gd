@@ -8,9 +8,10 @@ func _ready() -> void:
 	start_button.pressed.connect(_on_start_pressed)
 	select_level_button.pressed.connect(_on_select_level_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	get_tree().paused = false
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://src/main.tscn")
+	get_tree().change_scene_to_file(^"res://src/levels/level1.tscn")
 
 func _on_select_level_pressed() -> void:
 	get_tree().change_scene_to_file("res://src/level_select/level_select.tscn")
