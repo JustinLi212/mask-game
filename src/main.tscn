@@ -2,11 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://dffybdr88ls8y" path="res://src/wall.tscn" id="1_gh0ne"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="2_5q4o7"]
+[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_5q4o7"]
 
 [node name="Main" type="Node2D" unique_id=156285059]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=796313655]
-offset_right = 1280.0
+offset_left = -54.0
+offset_right = 1226.0
 offset_bottom = 720.0
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("2_5q4o7")]
@@ -95,3 +97,9 @@ offset_bottom = 410.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "spike"
+
+[node name="Spike" parent="." unique_id=33286673 instance=ExtResource("3_5q4o7")]
+position = Vector2(411, 419)
+
+[node name="Spike2" parent="." unique_id=1160068434 instance=ExtResource("3_5q4o7")]
+position = Vector2(442, 419)
