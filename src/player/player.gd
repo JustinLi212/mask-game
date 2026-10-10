@@ -41,4 +41,5 @@ func _on_damage_taken(damage: int) -> void:
 func _on_died() -> void:
 	# Handle player death animations, effects, and level reset here
 	print("Player died")
+	GameManager.death_counter += 1
 	get_tree().reload_current_scene.call_deferred()
