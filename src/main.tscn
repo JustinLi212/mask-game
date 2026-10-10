@@ -110,6 +110,36 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_fyndt")
 
-[node name="CountdownTimer" parent="." unique_id=279986493 instance=ExtResource("4_3cfgd")]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1350818903]
+
+[node name="CountdownTimer" parent="UI" unique_id=279986493 instance=ExtResource("4_3cfgd")]
+
+[node name="Panel" type="Panel" parent="UI" unique_id=496286285]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 17.0
+offset_right = -19.0
+offset_bottom = 70.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel" unique_id=1948695075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="DeathCounter" type="Label" parent="UI/Panel/MarginContainer" unique_id=2076866195]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Deaths: 0"
+horizontal_alignment = 1
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
