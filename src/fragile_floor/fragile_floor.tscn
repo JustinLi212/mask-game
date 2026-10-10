@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bnrgaiqmbkux2"]
+
+[ext_resource type="Script" uid="uid://ckuskqcitnjsb" path="res://src/fragile_floor/fragile_floor.gd" id="1_c1ici"]
+[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_dg3j4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1ici"]
+atlas = ExtResource("1_dg3j4")
+region = Rect2(0, 80, 240, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dg3j4"]
+size = Vector2(80, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bj6yw"]
+size = Vector2(20.88873, 7.5267773)
+
+[node name="FragileFloor" type="Node2D" unique_id=1116287158]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1456619429]
+position = Vector2(0, 13)
+scale = Vector2(1.480001, 1.480001)
+script = ExtResource("1_c1ici")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1494505301]
+texture_filter = 1
+position = Vector2(-3.1590462e-06, -8.630461)
+scale = Vector2(0.3333333, 0.3092385)
+texture = SubResource("AtlasTexture_c1ici")
+
+[node name="FloorCollision" type="CollisionShape2D" parent="StaticBody2D" unique_id=1321150528]
+position = Vector2(-3.8146973e-06, -8.630461)
+shape = SubResource("RectangleShape2D_dg3j4")
+
+[node name="DetectionArea" type="Area2D" parent="StaticBody2D" unique_id=72952938]
+position = Vector2(-3.8146977e-06, -2.6304607)
+scale = Vector2(3.8298168, 3.9857702)
+
+[node name="PlayerBreakableCollision" type="CollisionShape2D" parent="StaticBody2D/DetectionArea" unique_id=744502254]
+position = Vector2(0, -2.2580335)
+scale = Vector2(1.0000007, 1)
+shape = SubResource("RectangleShape2D_bj6yw")
