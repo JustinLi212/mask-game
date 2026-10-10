@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://berhg7a7lu0e2"]
 
-[ext_resource type="Script" uid="uid://mok7wmy78362" path="res://src/player.gd" id="1_gmfve"]
+[ext_resource type="Script" uid="uid://mok7wmy78362" path="res://src/player/player.gd" id="1_gmfve"]
 [ext_resource type="Texture2D" uid="uid://cuui6h1wo8f5f" path="res://icon.svg" id="1_lowyb"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1530872731]
