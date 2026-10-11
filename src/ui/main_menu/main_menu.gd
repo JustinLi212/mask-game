@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var main_menu_screen: VBoxContainer = $Control/VBoxContainer
 @onready var settings_screen: Control = $Control/Settings/SettingsMenu
 @onready var title: TextureRect = $Control/Title
+@onready var thankyou_brandon: Label = $ThankyouBrandon
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -24,6 +25,8 @@ func _ready() -> void:
 	_show_main_menu()
 	
 	pulse(title)
+	var tween = create_tween()
+	tween.tween_property(thankyou_brandon, "rotation", 360.0, 100.0).as_relative()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and settings_screen.visible:

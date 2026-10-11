@@ -36,6 +36,7 @@ offset_right = 164.0
 offset_bottom = 183.0
 grow_horizontal = 2
 offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "Settings"
 horizontal_alignment = 1
@@ -59,6 +60,7 @@ theme_override_constants/separation = 20
 [node name="MasterTitle" type="Label" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1141865704]
 layout_mode = 2
 offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "Master"
 horizontal_alignment = 1
@@ -73,6 +75,7 @@ value = 0.5
 [node name="MusicTitle" type="Label" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=895890139]
 layout_mode = 2
 offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "Music"
 horizontal_alignment = 1
@@ -87,6 +90,7 @@ value = 0.5
 [node name="SFXTitle" type="Label" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1806063246]
 layout_mode = 2
 offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "SFX"
 horizontal_alignment = 1
