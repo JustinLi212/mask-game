@@ -142,10 +142,10 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -108.0
-offset_top = 102.0
-offset_right = -28.0
-offset_bottom = 502.0
+offset_left = -138.0
+offset_top = 94.00001
+offset_right = -58.0
+offset_bottom = 494.0
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(1.2, 1.2)
@@ -175,3 +175,5 @@ texture_click_mask = ExtResource("5_kliah")
 stretch_mode = 4
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
+[connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlackButton" to="DrawPhase/DrawTexture" method="_on_black_button_pressed"]
+[connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/RedButton" to="DrawPhase/DrawTexture" method="_on_red_button_pressed"]
