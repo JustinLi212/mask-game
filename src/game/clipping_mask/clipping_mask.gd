@@ -48,6 +48,7 @@ func _ready() -> void:
 	resize_handle.mouse_filter = Control.MOUSE_FILTER_STOP if scalable else Control.MOUSE_FILTER_IGNORE
 
 func make_copy():
+	print("attempted to make copy")
 	clipping_mask_copy = MASK.instantiate()
 	reveal_phase.add_child(clipping_mask_copy)
 	
