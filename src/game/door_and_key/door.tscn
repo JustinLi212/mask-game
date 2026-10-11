@@ -1,10 +1,39 @@
 [gd_scene format=3 uid="uid://0gcay7rec54c"]
 
-[ext_resource type="Texture2D" uid="uid://cuui6h1wo8f5f" path="res://icon.svg" id="1_3xwto"]
 [ext_resource type="Script" uid="uid://1i4giakvfrux" path="res://src/game/door_and_key/door.gd" id="1_xqh2i"]
+[ext_resource type="Texture2D" uid="uid://ocgfr44mia00" path="res://art/doorish_sheet.png" id="2_xqh2i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xqh2i"]
 size = Vector2(128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xc31p"]
+atlas = ExtResource("2_xqh2i")
+region = Rect2(0, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_du1e8"]
+atlas = ExtResource("2_xqh2i")
+region = Rect2(135, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7cpi"]
+atlas = ExtResource("2_xqh2i")
+region = Rect2(270, 0, 135, 135)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xc31p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_du1e8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7cpi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2h45r"]
 radius = 118.03813
@@ -15,8 +44,8 @@ script = ExtResource("1_xqh2i")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1498153745]
 shape = SubResource("RectangleShape2D_xqh2i")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1200881371]
-texture = ExtResource("1_3xwto")
+[node name="Icon" type="AnimatedSprite2D" parent="." unique_id=995823675]
+sprite_frames = SubResource("SpriteFrames_2h45r")
 
 [node name="DoorArea" type="Area2D" parent="." unique_id=622226813]
 

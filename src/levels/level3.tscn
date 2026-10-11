@@ -152,7 +152,7 @@ stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_jtqkm")]
 z_index = 10
-position = Vector2(793.99994, 286.00003)
+position = Vector2(132, 691)
 scale = Vector2(0.7, 0.7)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]

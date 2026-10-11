@@ -184,6 +184,6 @@ tile_set = SubResource("TileSet_yf5fn")
 position = Vector2(507, 755)
 
 [node name="Door" parent="RevealPhase" unique_id=728956566 instance=ExtResource("11_ql4hq")]
-position = Vector2(1136, 656)
+position = Vector2(1160, 680)
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("9_juu1d")]

@@ -16,6 +16,7 @@ func _ready() -> void:
 
 func _on_ready_pressed() -> void:
 	print("Started platformer phase")
+	ready_button.release_focus()
 	var tween = create_tween()
 	tween.tween_property(reveal_phase, "modulate:a", 0.0, 1.5)
 	update_ui()

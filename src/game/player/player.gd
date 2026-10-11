@@ -61,7 +61,11 @@ func _on_died() -> void:
 	# Handle player death animations, effects, and level reset here
 	print("Player died")
 	GameManager.death_counter += 1
-	velocity = Vector2.ZERO
+	set_physics_process(false)
+	animated_sprite_2d.play("death")
+	await animated_sprite_2d.animation_finished
+	await get_tree().create_timer(0.2, false).timeout
+	set_physics_process(true)
 	global_position = GameManager.last_checkpoint_position
 
 func _get_tile_friction() -> float:

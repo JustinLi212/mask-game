@@ -1,5 +1,6 @@
 extends TextureRect
-@onready var ink_bar: TextureProgressBar = $"../InkBar"
+
+
 @export var max_ink := 10000:
 	set(value):
 		max_ink = value
@@ -28,7 +29,10 @@ var brush_color = colors.black
 var history: Array[Dictionary] = []
 
 var ink_bar_color_tween: Tween
+var ink_bar_amount_tween: Tween
 
+@onready var ink_bar: TextureProgressBar = $"../InkBar"
+@onready var undo_button: TextureButton = $"../HBoxContainer/UndoButton"
 
 func _ready() -> void:
 	setup_texture()
@@ -120,6 +124,7 @@ func save_line():
 		history.pop_front()
 	
 func undo_line():
+	undo_button.release_focus()
 	if history.is_empty():
 		return
 	
