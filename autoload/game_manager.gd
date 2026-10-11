@@ -1,5 +1,6 @@
 extends Node
 
+signal level_finish
 
 var death_counter: int = 0
 
@@ -11,6 +12,7 @@ var levels: Array[String] = [
 ]
 
 var current_level_index: int = 0
+var current_level: Node2D
 
 var last_checkpoint_position: Vector2 = Vector2.ZERO
 

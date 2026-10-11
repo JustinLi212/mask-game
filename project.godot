@@ -41,6 +41,10 @@ folder_colors={
 
 player=""
 
+[gui]
+
+theme/custom_font="uid://dm2b18xewu8q"
+
 [input]
 
 left={

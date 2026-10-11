@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cwxeo6y8sb5qb"]
 
+[ext_resource type="PackedScene" uid="uid://dt442htctx3wo" path="res://src/ui/win_screen/win_screen.tscn" id="1_jousw"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="1_xl7ia"]
 [ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/game_timer.tscn" id="2_08fqo"]
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="3_718lc"]
@@ -19,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://dnbyu718q0oqy" path="res://art/undo.png" id="11_igj54"]
 
 [node name="PlayerUi" type="CanvasLayer" unique_id=184771437]
+
+[node name="WinScreen" parent="." unique_id=41064621 instance=ExtResource("1_jousw")]
 
 [node name="PauseMenu" parent="." unique_id=2018733302 instance=ExtResource("1_xl7ia")]
 visible = false
