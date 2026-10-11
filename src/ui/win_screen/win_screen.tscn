@@ -26,13 +26,26 @@ texture = ExtResource("1_t1nlc")
 stretch_mode = 4
 script = ExtResource("2_guv6o")
 
+[node name="Label3" type="Label" parent="TextureRect" unique_id=1293773860]
+layout_mode = 0
+offset_left = 889.99994
+offset_top = 17.499998
+offset_right = 1093.0
+offset_bottom = 130.5
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.5882353, 0.14901961, 1, 1)
+theme_override_fonts/font = ExtResource("4_c4tx4")
+theme_override_font_sizes/font_size = 80
+text = "meow"
+
 [node name="Label" type="Label" parent="TextureRect" unique_id=582278303]
 layout_mode = 0
-offset_left = 790.00006
-offset_top = 362.49997
-offset_right = 1225.0
-offset_bottom = 461.49997
-rotation = -0.34557518
+offset_left = 832.4999
+offset_top = 285.0
+offset_right = 1267.5
+offset_bottom = 384.0
+rotation = -0.286234
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0.9544019, 0, 0.09330311, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 0.99607843)
 theme_override_fonts/font = ExtResource("4_c4tx4")
@@ -46,6 +59,7 @@ offset_top = 277.49997
 offset_right = 570.0
 offset_bottom = 390.49997
 rotation = 0.036651913
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_c4tx4")
 theme_override_font_sizes/font_size = 80

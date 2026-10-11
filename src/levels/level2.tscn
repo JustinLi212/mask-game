@@ -181,6 +181,7 @@ animations = [{
 
 [node name="Test" type="Node2D" unique_id=893022476 node_paths=PackedStringArray("clipping_masks")]
 script = ExtResource("1_84a2j")
+level_number = 2
 clipping_masks = NodePath("PlayerUi/ClippingMasks")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]

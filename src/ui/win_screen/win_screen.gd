@@ -3,6 +3,7 @@ extends TextureRect
 @onready var label: Label = $Label
 @onready var label_2: Label = $Label2
 @onready var v_box_container: VBoxContainer = $VBoxContainer
+@onready var label_3: Label = $Label3
 
 func _ready() -> void:
 	hide()
@@ -13,10 +14,15 @@ func pulse(item):
 	tween.tween_property(item, "scale", Vector2(1.1, 1.1), 0.4).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(item, "scale", Vector2(1.0, 1.0), 0.4).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
 
+func spin(item):
+	var tween = create_tween().set_loops()
+	tween.tween_property(item, "rotation_degrees", 360.0, 2.0).as_relative()
+
 func on_win():
 	show()
 	pulse(label)
 	pulse(label_2)
+	spin(label_3)
 
 func _on_next_level_pressed() -> void:
 	GameManager.next_level()

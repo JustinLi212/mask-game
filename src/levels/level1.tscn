@@ -142,6 +142,7 @@ sources/1 = SubResource("TileSetScenesCollectionSource_tyup7")
 
 [node name="Test" type="Node2D" unique_id=893022476]
 script = ExtResource("1_juu1d")
+level_number = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
 offset_left = -9.0
