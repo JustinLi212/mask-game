@@ -10,6 +10,9 @@ extends CanvasLayer
 
 func _ready() -> void:
 	get_tree().paused = false
+	GameTimer.stop_timer()
+	GameTimer.reset_timer()
+	GameTimer.set_hud_visible(false)
 	
 	start_button.pressed.connect(_on_start_pressed)
 	select_level_button.pressed.connect(_on_select_level_pressed)
@@ -34,6 +37,8 @@ func _show_settings_screen() -> void:
 	settings_screen.show()
 
 func _on_start_pressed() -> void:
+	GameTimer.start_timer()
+	GameTimer.set_hud_visible(true)
 	GameManager.load_level(1)
 
 func _on_select_level_pressed() -> void:

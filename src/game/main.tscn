@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dffybdr88ls8y" path="res://src/game/wall.tscn" id="1_gh0ne"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="2_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="3_5q4o7"]
-[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/game_timer.tscn" id="4_3cfgd"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://autoload/game_timer.tscn" id="4_3cfgd"]
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="5_fyndt"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_rlaii"]
 [ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/game/fragile_floor/fragile_floor.tscn" id="6_5mrjc"]
