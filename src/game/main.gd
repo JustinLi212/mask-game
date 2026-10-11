@@ -17,6 +17,7 @@ var reveal_tween: Tween
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	EventBus.player_won.connect(_on_player_won)
 	print("Started reveal phase")
 	if AudioManager.current_music != "game":
 		AudioManager.play_music("game")
@@ -73,6 +74,9 @@ func reset_descendants(parent_node: Node) -> void:
 			child.reset()
 		reset_descendants(child)
 
+
+func _on_player_won() -> void:
+	reset_button.visible = false
 
 func update_ui() -> void:
 	death_counter.text = "Deaths: %d" % GameManager.death_counter

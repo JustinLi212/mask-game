@@ -4,4 +4,4 @@ extends Node
 # parent-child relationships
 
 @warning_ignore_start("unused_signal")
-#signal entity_died(entity: CharacterBody2D)
+signal player_won
