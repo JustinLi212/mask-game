@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://gtupy6x2f8bx"]
+
+[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="1_7su6f"]
+[ext_resource type="Script" uid="uid://d24p4p3l3qtml" path="res://src/ui/level_select/level_select.gd" id="1_qhivo"]
+
+[node name="LevelSelect" type="CanvasLayer" unique_id=2076036430]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1214100775]
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 1618.0
+offset_bottom = 931.0
+texture = ExtResource("1_7su6f")
+stretch_mode = 1
+
+[node name="Control" type="Control" parent="." unique_id=887870876]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qhivo")
+
+[node name="Label" type="Label" parent="Control" unique_id=1091768819]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -172.0
+offset_top = 111.0
+offset_right = 173.0
+offset_bottom = 182.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Level Select"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=510423267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="Control/CenterContainer" unique_id=311750178]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="BackButton" type="Button" parent="." unique_id=1842356464]
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = -113.0
+offset_right = 101.0
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Back"

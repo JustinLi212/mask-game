@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var settings_button: TextureButton = $Control/VBoxContainer/SettingsButton
 @onready var main_menu_button: TextureButton = $Control/VBoxContainer/MainMenuButton
 @onready var quit_button: TextureButton = $Control/VBoxContainer/QuitButton
+@onready var label: TextureRect = $Control/Label
 
 @onready var pause_screen: VBoxContainer = $Control/VBoxContainer
 @onready var settings_screen: Control = $Control/Settings/SettingsMenu

@@ -183,10 +183,10 @@ position = Vector2(875, 749)
 position = Vector2(1195, 749)
 
 [node name="FragileFloor6" parent="RevealPhase" unique_id=1873679456 instance=ExtResource("7_n5ra1")]
-position = Vector2(1416, 635)
+position = Vector2(1433.9999, 663.99994)
 
 [node name="FragileFloor7" parent="RevealPhase" unique_id=1093557774 instance=ExtResource("7_n5ra1")]
-position = Vector2(1220, 510)
+position = Vector2(1220.9999, 519)
 
 [node name="FragileFloor8" parent="RevealPhase" unique_id=1683743876 instance=ExtResource("7_n5ra1")]
 position = Vector2(1009, 429)

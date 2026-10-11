@@ -2,6 +2,7 @@ extends Node2D
 
 @export var auto_start: bool = true
 
+@onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var timer_label: Label = $CanvasLayer/Panel/MarginContainer/TimerLabel
 
 var elapsed_time: float = 0.0
@@ -26,6 +27,9 @@ func stop_timer() -> float:
 func reset_timer() -> void:
 	elapsed_time = 0.0
 	_update_timer_label()
+
+func set_hud_visible(is_visible: bool) -> void:
+	canvas_layer.visible = is_visible
 
 func _update_timer_label() -> void:
 	var minutes: int = int(elapsed_time) / 60

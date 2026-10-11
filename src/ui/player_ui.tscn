@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://dt442htctx3wo" path="res://src/ui/win_screen/win_screen.tscn" id="1_jousw"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="1_xl7ia"]
-[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/game_timer.tscn" id="2_08fqo"]
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="3_718lc"]
 [ext_resource type="Texture2D" uid="uid://niar50iiq0on" path="res://art/black_color.png" id="4_igj54"]
 [ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="5_kliah"]

@@ -1,14 +1,16 @@
-[gd_scene format=4 uid="uid://dl5pfrfq2nfxr"]
+[gd_scene format=4 uid="uid://dctvuavyr5qhh"]
 
 [ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_tn2ti"]
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_fhg7a"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="3_ynbao"]
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="4_m37tw"]
+[ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="4_ynbao"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_kchfs"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="6_fhu77"]
 [ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="7_fhg7a"]
 [ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="8_ynbao"]
 [ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="9_m37tw"]
+[ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="11_m37tw"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
@@ -238,8 +240,10 @@ stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_ynbao")]
 z_index = 10
-position = Vector2(572, 687.99994)
+position = Vector2(117.99999, 135)
 scale = Vector2(0.7, 0.7)
+
+[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("4_ynbao")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
 position = Vector2(800, 450)
@@ -550,6 +554,12 @@ position = Vector2(1545, 917)
 
 [node name="Spike48" parent="RevealPhase/SPIKES" unique_id=1679458892 instance=ExtResource("6_fhu77")]
 position = Vector2(2283, 765)
+
+[node name="Checkpoints" type="Node2D" parent="RevealPhase" unique_id=104927671]
+position = Vector2(0, -4)
+
+[node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("11_m37tw")]
+position = Vector2(118, 127)
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
 modulate = Color(1, 1, 1, 0)

@@ -1,10 +1,60 @@
 [gd_scene format=3 uid="uid://cwqsntxko8rig"]
 
 [ext_resource type="Script" uid="uid://c65l13nmr1x0t" path="res://src/ui/main_menu/main_menu.gd" id="1_tlnm8"]
+[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_3oi2e"]
 [ext_resource type="PackedScene" uid="uid://d4noimdl3hdid" path="res://src/ui/settings/settings.tscn" id="2_e0prm"]
+[ext_resource type="Texture2D" uid="uid://bgx2262cw1nco" path="res://art/title.png" id="4_vivct"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3oi2e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vivct"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6ut4k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hhctb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2rik1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_776kc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ctewx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uiflr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_odgsv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_73fpq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wkw2o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iibc5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_waak0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ncvyv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2bw3p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yxsn0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7yl0f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6q0c0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ayvlc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1wwld"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=536730402]
 script = ExtResource("1_tlnm8")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1036423213]
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 1618.0
+offset_bottom = 931.0
+texture = ExtResource("2_3oi2e")
+stretch_mode = 1
 
 [node name="Control" type="Control" parent="." unique_id=1162890022]
 layout_mode = 3
@@ -14,30 +64,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1114025818]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.39215687)
-
-[node name="Label" type="Label" parent="Control" unique_id=851138891]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -164.0
-offset_top = 29.0
-offset_right = 164.0
-offset_bottom = 98.0
-grow_horizontal = 2
-offset_transform_enabled = true
-theme_override_font_sizes/font_size = 50
-text = "[MASK GAME]"
-vertical_alignment = 1
-
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=374640408]
 layout_mode = 1
 anchors_preset = 8
@@ -46,35 +72,74 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -150.0
-offset_top = -60.0
+offset_top = -106.0
 offset_right = 150.0
-offset_bottom = 60.0
+offset_bottom = 154.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_constants/separation = 20
 
 [node name="StartButton" type="Button" parent="Control/VBoxContainer" unique_id=4897834]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.30588236, 0.7372549, 0.015686275, 1)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3oi2e")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vivct")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6ut4k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hhctb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2rik1")
 text = "Start"
 
 [node name="SelectLevelButton" type="Button" parent="Control/VBoxContainer" unique_id=1967088192]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_776kc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ctewx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_uiflr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_odgsv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_73fpq")
 text = "Select Level"
 
 [node name="SettingsButton" type="Button" parent="Control/VBoxContainer" unique_id=1846563359]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.07860234, 0.50660634, 0.68237424, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wkw2o")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_iibc5")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_waak0")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ncvyv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2bw3p")
 text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Control/VBoxContainer" unique_id=688707254]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Quit"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yxsn0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7yl0f")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6q0c0")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ayvlc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1wwld")
+text = "Quit :("
 
 [node name="Settings" parent="Control" unique_id=1902933633 instance=ExtResource("2_e0prm")]
+
+[node name="Title" type="TextureRect" parent="Control" unique_id=1284521108]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -482.0
+offset_top = 84.0
+offset_right = 483.0
+offset_bottom = 180.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("4_vivct")
