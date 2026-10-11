@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://dm2b18xewu8q" path="res://art/COMIC.TTF" id="4_c4tx4"]
 
 [node name="WinScreen" type="CanvasLayer" unique_id=41064621]
+process_mode = 3
 layer = 11
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1848744662]

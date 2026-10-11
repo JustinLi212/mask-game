@@ -9,7 +9,7 @@ extends CanvasLayer
 @onready var settings_screen: Control = $Control/Settings/SettingsMenu
 
 func _ready() -> void:
-	get_tree().paused = false
+	GameManager.is_paused = false
 	
 	start_button.pressed.connect(_on_start_pressed)
 	select_level_button.pressed.connect(_on_select_level_pressed)
