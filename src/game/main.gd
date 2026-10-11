@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var level_number: int
+
 @onready var game_timer = $PlayerUi/GameTimer
 @onready var reveal_phase = $RevealPhase
 @onready var draw_phase: CanvasLayer = $PlayerUi/DrawPhase
@@ -15,6 +17,7 @@ func _ready() -> void:
 	player.can_move = false
 	ready_button.pressed.connect(_on_ready_pressed)
 	reset_all_mask_editing()
+	GameManager.current_level_index = level_number
 
 func _on_ready_pressed() -> void:
 	print("Started platformer phase")

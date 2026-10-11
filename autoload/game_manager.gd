@@ -1,5 +1,6 @@
 extends Node
 
+signal level_finish
 
 var death_counter: int = 0
 

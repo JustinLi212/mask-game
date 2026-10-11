@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dt442htctx3wo"]
+
+[ext_resource type="Texture2D" uid="uid://dvde2006ids06" path="res://art/win_screen.png" id="1_t1nlc"]
+[ext_resource type="Texture2D" uid="uid://dvjjnuptu4brl" path="res://art/next_level_button.png" id="2_7vgy0"]
+[ext_resource type="Script" uid="uid://dwf8x8rmk8cmt" path="res://src/ui/win_screen/win_screen.gd" id="2_guv6o"]
+[ext_resource type="Texture2D" uid="uid://c6cfh1wxwogm2" path="res://art/level_select_button.png" id="3_c4tx4"]
+[ext_resource type="FontFile" uid="uid://dm2b18xewu8q" path="res://art/COMIC.TTF" id="4_c4tx4"]
+
+[node name="WinScreen" type="CanvasLayer" unique_id=41064621]
+layer = 11
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1848744662]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = -247.0
+offset_right = 1028.0
+offset_bottom = 1017.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_t1nlc")
+stretch_mode = 4
+script = ExtResource("2_guv6o")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=582278303]
+layout_mode = 0
+offset_left = 790.00006
+offset_top = 362.49997
+offset_right = 1225.0
+offset_bottom = 461.49997
+rotation = -0.34557518
+theme_override_colors/font_color = Color(0.9544019, 0, 0.09330311, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.99607843)
+theme_override_fonts/font = ExtResource("4_c4tx4")
+theme_override_font_sizes/font_size = 70
+text = "YOU DID IT!"
+
+[node name="Label2" type="Label" parent="TextureRect" unique_id=405203358]
+layout_mode = 0
+offset_left = -30.00002
+offset_top = 277.49997
+offset_right = 570.0
+offset_bottom = 390.49997
+rotation = 0.036651913
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_c4tx4")
+theme_override_font_sizes/font_size = 80
+text = "WOWOWOW!!!!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=1973789758]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.50003
+offset_top = -117.00006
+offset_right = 321.5
+offset_bottom = 405.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NextLevel" type="TextureButton" parent="TextureRect/VBoxContainer" unique_id=1633258623]
+layout_mode = 2
+texture_normal = ExtResource("2_7vgy0")
+
+[node name="LevelSelect" type="TextureButton" parent="TextureRect/VBoxContainer" unique_id=1740786688]
+layout_mode = 2
+texture_normal = ExtResource("3_c4tx4")
+
+[connection signal="pressed" from="TextureRect/VBoxContainer/NextLevel" to="TextureRect" method="_on_next_level_pressed"]
+[connection signal="pressed" from="TextureRect/VBoxContainer/LevelSelect" to="TextureRect" method="_on_level_select_pressed"]
