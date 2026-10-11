@@ -10,8 +10,8 @@ func _ready() -> void:
 	print("Started reveal phase")
 	AudioManager.play_music("game")
 	countdown_timer.start_countdown(5.0, start_platformer_phase)
-	var tween = create_tween()
-	tween.tween_property(reveal_phase, "modulate:a", 0.0, 5.0)
+	#var tween = create_tween()
+	#tween.tween_property(reveal_phase, "modulate:a", 0.0, 5.0)
 	update_ui()
 
 

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://0gcay7rec54c"]
+
+[ext_resource type="Texture2D" uid="uid://cuui6h1wo8f5f" path="res://icon.svg" id="1_3xwto"]
+[ext_resource type="Script" uid="uid://1i4giakvfrux" path="res://src/game/door_and_key/door.gd" id="1_xqh2i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xqh2i"]
+size = Vector2(128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2h45r"]
+radius = 166.58931
+
+[node name="Door" type="StaticBody2D" unique_id=728956566]
+script = ExtResource("1_xqh2i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1498153745]
+shape = SubResource("RectangleShape2D_xqh2i")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1200881371]
+texture = ExtResource("1_3xwto")
+
+[node name="DoorArea" type="Area2D" parent="." unique_id=622226813]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorArea" unique_id=1213355967]
+shape = SubResource("CircleShape2D_2h45r")
