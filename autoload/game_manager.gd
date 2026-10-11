@@ -10,6 +10,7 @@ var levels: Array[String] = [
 	"res://src/levels/level3.tscn",
 	"res://src/levels/level4.tscn",
 	"res://src/levels/level5.tscn",
+	"res://src/levels/level6.tscn",
 ]
 
 var is_paused: bool:
