@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b37j0nb8elkfj"
-path="res://.godot/imported/descend_Sheet.png-02814fb1b5fb1fca01988c3a0cb49a8c.ctex"
+uid="uid://cgl2g5kctpjja"
+path="res://.godot/imported/descend_sheet.png-bbfd3b6dec482028764eecc2d6c31440.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/player/descend_Sheet.png"
-dest_files=["res://.godot/imported/descend_Sheet.png-02814fb1b5fb1fca01988c3a0cb49a8c.ctex"]
+source_file="res://art/player/descend_sheet.png"
+dest_files=["res://.godot/imported/descend_sheet.png-bbfd3b6dec482028764eecc2d6c31440.ctex"]
 
 [params]
 
