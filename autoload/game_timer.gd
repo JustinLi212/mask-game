@@ -17,7 +17,6 @@ func _process(delta: float) -> void:
 	if is_running:
 		elapsed_time += delta
 		level_time += delta
-		print(elapsed_time, level_time)
 		_update_timer_label()
 
 func start_timer() -> void:

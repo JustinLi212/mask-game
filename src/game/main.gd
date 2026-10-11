@@ -5,7 +5,6 @@ extends Node2D
 
 var reveal_tween: Tween
 
-@onready var game_timer = $PlayerUi/GameTimer
 @onready var reveal_phase = $RevealPhase
 @onready var draw_phase: CanvasLayer = $PlayerUi/DrawPhase
 @onready var death_counter: Label = $PlayerUi/Panel/MarginContainer/DeathCounter
