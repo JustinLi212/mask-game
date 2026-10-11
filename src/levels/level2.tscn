@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="8_ui3ku"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="9_hkl2j"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="10_n7dl1"]
-[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/countdown_timer.tscn" id="11_gdtc1"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/game_timer.tscn" id="11_gdtc1"]
 [ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="12_hpdwy"]
 [ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="13_uil34"]
 [ext_resource type="Texture2D" uid="uid://b4sahbrxax70q" path="res://art/SawTEMP.png" id="14_0igpg"]
@@ -250,6 +250,41 @@ theme_override_font_sizes/font_size = 48
 text = "2"
 horizontal_alignment = 1
 
+[node name="ReadyButton" type="TextureButton" parent="DrawPhase" unique_id=1676158883]
+self_modulate = Color(0, 0.6745098, 0, 1)
+custom_minimum_size = Vector2(110, 110)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -110.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("5_uil34")
+texture_pressed = ExtResource("5_uil34")
+texture_hover = ExtResource("5_uil34")
+texture_click_mask = ExtResource("6_0igpg")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ReadyButton" unique_id=1704784925]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Go"
+horizontal_alignment = 1
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
 position = Vector2(800, 450)
 zoom = Vector2(0.8, 0.8)
@@ -265,7 +300,7 @@ tile_set = SubResource("TileSet_yf5fn")
 [node name="PauseMenu" parent="UI" unique_id=2018733302 instance=ExtResource("10_n7dl1")]
 visible = false
 
-[node name="CountdownTimer" parent="UI" unique_id=279986493 instance=ExtResource("11_gdtc1")]
+[node name="GameTimer" parent="UI" unique_id=279986493 instance=ExtResource("11_gdtc1")]
 
 [node name="Panel" type="Panel" parent="UI" unique_id=1396277341]
 anchors_preset = 1
@@ -305,7 +340,7 @@ follow_speed = 200.0
 curve = SubResource("Curve2D_qi72p")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Saw/Path2D" unique_id=750172567]
-position = Vector2(1, 46)
+position = Vector2(-1, 9)
 rotation = 3.1385252
 rotates = false
 

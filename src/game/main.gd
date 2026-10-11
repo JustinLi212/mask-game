@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var game_timer = %GameTimer
+@onready var game_timer = $UI/GameTimer
 @onready var reveal_phase = $RevealPhase
 @onready var draw_phase: CanvasLayer = $DrawPhase
 @onready var death_counter: Label = $UI/Panel/MarginContainer/DeathCounter
