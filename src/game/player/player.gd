@@ -8,6 +8,7 @@ const MAX_JUMPS = 2
 const FRICTION = 2000
 
 var jumps_left = MAX_JUMPS
+var can_move = true
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_component: HealthComponent = $HealthComponent
@@ -18,6 +19,9 @@ func _ready() -> void:
 	health_component.entity_died.connect(_on_died)
 
 func _physics_process(delta: float) -> void:
+	if !can_move:
+		return
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		if jumps_left == MAX_JUMPS:

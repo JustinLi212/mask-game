@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_hd15c"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="3_kxofx"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="3_yir0g"]
-[ext_resource type="Script" uid="uid://6aefd6h0n3sa" path="res://src/game/texture_rect.gd" id="4_58cis"]
+[ext_resource type="Script" path="res://src/game/texture_rect.gd" id="4_58cis"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
