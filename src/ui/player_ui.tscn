@@ -6,10 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://niar50iiq0on" path="res://art/black_color.png" id="4_igj54"]
 [ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="5_kliah"]
 [ext_resource type="FontFile" uid="uid://dm2b18xewu8q" path="res://art/COMIC.TTF" id="6_718lc"]
+[ext_resource type="Texture2D" uid="uid://ntrtfxrgnd51" path="res://art/black_color-pressed.png" id="6_qs46b"]
 [ext_resource type="Texture2D" uid="uid://8dnowi2r31tl" path="res://art/red_color.png" id="6_uijo1"]
 [ext_resource type="Texture2D" uid="uid://dns3puwtnm5t4" path="res://art/ink_tube_empty_ui.png" id="7_56bu0"]
+[ext_resource type="Texture2D" uid="uid://1nfe3grbiqeg" path="res://art/blue_color.png" id="8_kliah"]
 [ext_resource type="Texture2D" uid="uid://bl2f6dt04npk7" path="res://art/ink_tube_ui.png" id="8_qs46b"]
+[ext_resource type="Texture2D" uid="uid://bqqykb3i4rj2v" path="res://art/red_color_pressed.png" id="9_0ddsw"]
 [ext_resource type="Texture2D" uid="uid://sams7elh0dan" path="res://art/ink_tube_full_ui.png" id="9_jousw"]
+[ext_resource type="Texture2D" uid="uid://dou0vsxrowqls" path="res://art/blue_color-pressed.png" id="9_uijo1"]
 [ext_resource type="Texture2D" uid="uid://cdse084po3eqi" path="res://art/GO.png" id="10_08fqo"]
 [ext_resource type="Texture2D" uid="uid://djcmdgb7eyr13" path="res://art/GO_pressed.png" id="11_718lc"]
 [ext_resource type="Texture2D" uid="uid://dnbyu718q0oqy" path="res://art/undo.png" id="11_igj54"]
@@ -86,8 +90,8 @@ texture_filter = 1
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
 texture_normal = ExtResource("4_igj54")
-texture_pressed = ExtResource("4_igj54")
-texture_hover = ExtResource("4_igj54")
+texture_pressed = ExtResource("6_qs46b")
+texture_hover = ExtResource("6_qs46b")
 texture_click_mask = ExtResource("5_kliah")
 stretch_mode = 4
 
@@ -114,8 +118,8 @@ self_modulate = Color(1, 0, 0, 1)
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
 texture_normal = ExtResource("6_uijo1")
-texture_pressed = ExtResource("6_uijo1")
-texture_hover = ExtResource("6_uijo1")
+texture_pressed = ExtResource("9_0ddsw")
+texture_hover = ExtResource("9_0ddsw")
 texture_click_mask = ExtResource("5_kliah")
 stretch_mode = 4
 
@@ -141,9 +145,9 @@ horizontal_alignment = 1
 self_modulate = Color(0.78751373, 0.8585335, 1, 1)
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
-texture_normal = ExtResource("4_igj54")
-texture_pressed = ExtResource("4_igj54")
-texture_hover = ExtResource("4_igj54")
+texture_normal = ExtResource("8_kliah")
+texture_pressed = ExtResource("9_uijo1")
+texture_hover = ExtResource("9_uijo1")
 texture_click_mask = ExtResource("5_kliah")
 stretch_mode = 4
 
@@ -215,18 +219,8 @@ texture_hover = ExtResource("10_08fqo")
 texture_click_mask = ExtResource("5_kliah")
 stretch_mode = 4
 
-[node name="Label2" type="Label" parent="DrawPhase" unique_id=425660244]
-offset_left = 30.0
-offset_top = 730.0
-offset_right = 970.0
-offset_bottom = 797.0
-theme_override_fonts/font = ExtResource("6_718lc")
-theme_override_font_sizes/font_size = 48
-text = "SOMEONE DRAW A BLUE SPLATTER"
-horizontal_alignment = 1
-
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlackButton" to="DrawPhase/DrawTexture" method="_on_black_button_pressed"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/RedButton" to="DrawPhase/DrawTexture" method="_on_red_button_pressed"]
-[connection signal="pressed" from="DrawPhase/HBoxContainer/UndoButton" to="DrawPhase/DrawTexture" method="undo_line"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlueButton" to="DrawPhase/DrawTexture" method="_on_blue_button_pressed"]
+[connection signal="pressed" from="DrawPhase/HBoxContainer/UndoButton" to="DrawPhase/DrawTexture" method="undo_line"]
