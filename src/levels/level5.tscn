@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://do7qlae4t6c64"]
+[gd_scene format=4 uid="uid://dctvuavyr5qhh"]
 
 [ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_wdvky"]
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_wg18a"]
@@ -397,6 +397,7 @@ autoplay = &"platform_move"
 position = Vector2(0, -4)
 
 [node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("13_26lc3")]
+visible = false
 position = Vector2(118, 127)
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
@@ -412,12 +413,6 @@ offset_bottom = 976.0
 texture = ExtResource("2_wg18a")
 stretch_mode = 1
 metadata/_edit_lock_ = true
-
-[node name="Checkpoints" type="Node2D" parent="." unique_id=64550786]
-
-[node name="Checkpoint" parent="Checkpoints" unique_id=163331298 instance=ExtResource("13_26lc3")]
-visible = false
-position = Vector2(125, 125)
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("7_at61i")]
 
