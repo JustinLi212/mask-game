@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cm211yhckl8r6"]
 
 [ext_resource type="Script" uid="uid://d3gdwlbbwr5vw" path="res://src/game/door_and_key/key.gd" id="1_atgub"]
-[ext_resource type="Texture2D" uid="uid://cuui6h1wo8f5f" path="res://icon.svg" id="2_sjxnc"]
+[ext_resource type="Texture2D" uid="uid://hc3knbxysl5v" path="res://art/key.png" id="2_atgub"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_atgub"]
 radius = 100.0
@@ -13,9 +13,8 @@ script = ExtResource("1_atgub")
 shape = SubResource("CircleShape2D_atgub")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1200881371]
-modulate = Color(1, 1, 0, 1)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_sjxnc")
+texture_filter = 1
+texture = ExtResource("2_atgub")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

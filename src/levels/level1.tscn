@@ -279,7 +279,7 @@ tile_map_data = PackedByteArray("AAAAAAoAAAAAAAIAAAABAAoAAAABAAIAAAACAAoAAAABAAI
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="Key" parent="RevealPhase" unique_id=60477801 instance=ExtResource("12_vm2gj")]
-position = Vector2(509, 775)
+position = Vector2(507, 755)
 
 [node name="Door" parent="RevealPhase" unique_id=728956566 instance=ExtResource("11_ql4hq")]
 position = Vector2(1136, 656)

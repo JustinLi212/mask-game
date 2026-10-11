@@ -7,7 +7,7 @@ var following: bool = false
 @onready var icon: Sprite2D = $Icon
 
 func _process(delta: float) -> void:
-	icon.scale.x = sin(Time.get_ticks_msec() / 1000.0) * 0.4
+	icon.scale.x = sin(Time.get_ticks_msec() / 1000.0) 
 	if following:
 		global_position = global_position.lerp(player.global_position, delta * 4)
 
