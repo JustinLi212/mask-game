@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_3oi2e"]
 [ext_resource type="PackedScene" uid="uid://d4noimdl3hdid" path="res://src/ui/settings/settings.tscn" id="2_e0prm"]
 [ext_resource type="Texture2D" uid="uid://bgx2262cw1nco" path="res://art/title.png" id="4_vivct"]
+[ext_resource type="Texture2D" uid="uid://clsoc6x1ks8sa" path="res://art/Mask_Icon.png" id="5_vivct"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3oi2e"]
 
@@ -171,3 +172,11 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "Thank you Brandon"
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=36522870]
+offset_left = 1142.9999
+offset_top = 20.999998
+offset_right = 1642.9999
+offset_bottom = 521.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_vivct")
