@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2sl0mnfs4lo1"]
+
+[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_hfp3k"]
+[ext_resource type="Script" uid="uid://b7c5wtg7lbypt" path="res://src/game/checkpoint/checkpoint.gd" id="2_hfp3k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sfo0v"]
+atlas = ExtResource("1_hfp3k")
+region = Rect2(560, 320, 80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rf3p8"]
+
+[node name="Checkpoint" type="Node2D" unique_id=1283921166]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1822097370]
+texture_filter = 1
+texture = SubResource("AtlasTexture_sfo0v")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=738194744]
+scale = Vector2(4.0034323, 4.0002713)
+script = ExtResource("2_hfp3k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1555366433]
+shape = SubResource("RectangleShape2D_rf3p8")
