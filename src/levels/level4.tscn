@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_ji7uo"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="6_0w4fv"]
 [ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/game/fragile_floor/fragile_floor.tscn" id="7_n5ra1"]
+[ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="8_6wpsn"]
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="8_ofmyr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
@@ -192,6 +193,13 @@ position = Vector2(1009, 429)
 
 [node name="FragileFloor9" parent="RevealPhase" unique_id=529773432 instance=ExtResource("7_n5ra1")]
 position = Vector2(768, 358)
+
+[node name="Checkpoints" type="Node2D" parent="RevealPhase" unique_id=1107172835]
+position = Vector2(0, -4)
+
+[node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("8_6wpsn")]
+visible = false
+position = Vector2(132, 691)
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
 modulate = Color(1, 1, 1, 0)
