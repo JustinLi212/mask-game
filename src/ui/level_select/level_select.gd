@@ -15,7 +15,7 @@ func populate_level_buttons() -> void:
 		button.text = str(i + 1)
 		button.custom_minimum_size = Vector2(100, 100)
 		button.add_theme_font_size_override("font_size", 40)
-		button.pressed.connect(func(): GameManager.load_level(i))
+		button.pressed.connect(func(): GameManager.load_level(i + 1))
 		grid_container.add_child(button)
 	
 	back_button.pressed.connect(_on_back_pressed)

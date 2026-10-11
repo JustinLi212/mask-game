@@ -186,8 +186,8 @@ tile_set = SubResource("TileSet_yf5fn")
 position = Vector2(507, 755)
 
 [node name="Door" parent="RevealPhase" unique_id=728956566 instance=ExtResource("8_k2dq7")]
-position = Vector2(1155, 629.00006)
-scale = Vector2(1, 1.9200048)
+position = Vector2(1161.0001, 631)
+scale = Vector2(0.8800097, 1.9200048)
 
 [node name="Checkpoints" type="Node2D" parent="RevealPhase" unique_id=79196642]
 position = Vector2(0, -4)

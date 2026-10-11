@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://rvt3gyl7wya3" path="res://art/door_and_key/keyhole_sheet.png" id="2_xqh2i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xqh2i"]
-size = Vector2(85, 85)
+size = Vector2(94, 94)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ovyr1"]
 size = Vector2(128, 128)
@@ -105,8 +105,6 @@ patch_margin_left = 20
 patch_margin_top = 20
 patch_margin_right = 20
 patch_margin_bottom = 20
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
 
 [node name="Keyhole" type="TextureRect" parent="DoorBlock" unique_id=2078734652]
 layout_mode = 1
@@ -121,5 +119,6 @@ offset_right = 50.0
 offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.7, 0.7)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_r8v4l")
