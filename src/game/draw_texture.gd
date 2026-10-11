@@ -14,11 +14,11 @@ extends TextureRect
 
 var colors: Dictionary[String, Color] = {
 	"black": Color.BLACK,
-	"red": Color(1.0, 0.0, 0.0, 1.0)
+	"red": Color(1.0, 0.0, 0.0, 1.0),
+	"blue": Color(0.0, 0.0, 1.0, 1.0)
 }
 
 var drawing: bool = false
-var erasing: bool = false
 var last_draw_pos: Vector2
 var brush_size: int = 10
 var brush_icon = preload("uid://vwjkm045q7vc")
@@ -35,9 +35,11 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("black"):
-		brush_color = colors.black
+		change_to_color(colors.black)
 	if event.is_action_pressed("red"):
-		brush_color = colors.red
+		change_to_color(colors.red)
+	if event.is_action_pressed("blue"):
+		change_to_color(colors.blue)
 
 
 func setup_texture() -> void:
@@ -56,19 +58,14 @@ func _on_gui_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		if event.pressed:
 			drawing = false
-			erasing = true
-		else:
-			erasing = false
-	if event is InputEventMouseMotion:
-		if not drawing and not erasing:
-			return
+	if event is InputEventMouseMotion and drawing:
 		if ink_remaining <= 0:
 			drawing = false
 			return
 			
 		var draw_pos: Vector2 = last_draw_pos
 		for pixel in Geometry2D.bresenham_line(draw_pos, event.position):
-			if drawing and ink_remaining <= 0:
+			if ink_remaining <= 0:
 				drawing = false
 				break
 			
@@ -82,17 +79,22 @@ func _on_gui_input(event):
 			if drawing:
 				texture.blit_rect(rect, brush_icon, brush_color)
 				ink_remaining -= 1
-			if erasing:
-				var blit_material = BlitMaterial.new()
-				blit_material.blend_mode = BlitMaterial.BLEND_MODE_SUB
-				texture.blit_rect(rect, brush_icon, Color.WHITE, 0, blit_material)
 		
 		last_draw_pos = event.position
 
 
 func _on_black_button_pressed() -> void:
-	brush_color = colors.black
+	change_to_color(colors.black)
 
 
 func _on_red_button_pressed() -> void:
-	brush_color = colors.red
+	change_to_color(colors.red)
+
+
+func _on_blue_button_pressed() -> void:
+	change_to_color(colors.blue)
+
+
+func change_to_color(color: Color) -> void:
+	brush_color = color
+	ink_bar.tint_progress = color
