@@ -1,6 +1,5 @@
 extends TextureRect
-
-@export var ink_bar: ProgressBar
+@onready var ink_bar: TextureProgressBar = $"../InkBar"
 @export var max_ink := 10000:
 	set(value):
 		max_ink = value
