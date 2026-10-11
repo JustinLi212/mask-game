@@ -7,9 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_4h8lw"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="6_26lc3"]
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="7_at61i"]
+[ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/game/fragile_floor/fragile_floor.tscn" id="8_26lc3"]
+[ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="11_20men"]
 [ext_resource type="PackedScene" uid="uid://0gcay7rec54c" path="res://src/game/door_and_key/door.tscn" id="11_26lc3"]
 [ext_resource type="PackedScene" uid="uid://cm211yhckl8r6" path="res://src/game/door_and_key/key.tscn" id="12_20men"]
+[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="12_wnkab"]
 [ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="13_26lc3"]
+[ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="13_c72km"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
@@ -141,6 +145,174 @@ sources/0 = SubResource("TileSetAtlasSource_1oidb")
 sources/2 = SubResource("TileSetScenesCollectionSource_kxofx")
 sources/1 = SubResource("TileSetScenesCollectionSource_tyup7")
 
+[sub_resource type="Curve2D" id="Curve2D_cxhfc"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 6, 0, 0, 0, 0, 0, -384, 0)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hgsd"]
+size = Vector2(240, 80)
+
+[sub_resource type="Animation" id="Animation_sk5o0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ra2am"]
+resource_name = "platform_move"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bcewt"]
+_data = {
+&"RESET": SubResource("Animation_sk5o0"),
+&"platform_move": SubResource("Animation_ra2am")
+}
+
+[sub_resource type="Curve2D" id="Curve2D_26lc3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, -493)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20men"]
+size = Vector2(240, 80)
+
+[sub_resource type="Animation" id="Animation_wnkab"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_c72km"]
+resource_name = "platform_move"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cxhfc"]
+_data = {
+&"RESET": SubResource("Animation_wnkab"),
+&"platform_move": SubResource("Animation_c72km")
+}
+
+[sub_resource type="Curve2D" id="Curve2D_bngp3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 332, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3)
+}
+point_count = 5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fss0v"]
+atlas = ExtResource("13_c72km")
+region = Rect2(0, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxfdv"]
+atlas = ExtResource("13_c72km")
+region = Rect2(135, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txfog"]
+atlas = ExtResource("13_c72km")
+region = Rect2(270, 0, 135, 135)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yp6te"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fss0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxfdv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txfog")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a2foc"]
+
+[sub_resource type="Curve2D" id="Curve2D_yp6te"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1.333252, 4, 0, 0, 0, 0, -1541.3333, 4, 0, 0, 0, 0, -1.333252, 4, 0, 0, 0, 0, -1.333252, 4, 0, 0, 0, 0, -1.333252, 4)
+}
+point_count = 5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2foc"]
+atlas = ExtResource("13_c72km")
+region = Rect2(0, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ae5v"]
+atlas = ExtResource("13_c72km")
+region = Rect2(135, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11mxf"]
+atlas = ExtResource("13_c72km")
+region = Rect2(270, 0, 135, 135)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2foc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ae5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11mxf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3hgsd"]
+
 [node name="Level5" type="Node2D" unique_id=893022476]
 script = ExtResource("1_wdvky")
 level_number = 4
@@ -165,7 +337,7 @@ zoom = Vector2(0.8, 0.8)
 [node name="RevealPhase" type="Node2D" parent="." unique_id=1458175613]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="RevealPhase" unique_id=1873779861 groups=["tilemap"]]
-tile_map_data = PackedByteArray("AAACAAIAAAACAAEAAAAAAAIAAAABAAIAAAABAAIAAAABAAEAAAAAAAMAAAACAAMAAAAAAAQAAAACAAMAAAAAAAUAAAACAAMAAAAAAAYAAAACAAMAAAAAAAcAAAACAAMAAAAAAAgAAAACAAMAAAAAAAkAAAABAAMAAAAAAAoAAAABAAMAAAAAAAsAAAABAAMAAAACAAoAAAACAAMAAAABAAoAAAABAAMAAAABAAkAAAABAAIAAAACAAkAAAACAAIAAAACAAsAAAABAAMAAAABAAsAAAABAAMAAAADAAsAAAABAAIAAAAEAAsAAAABAAIAAAAFAAsAAAABAAIAAAAGAAsAAAABAAIAAAAHAAsAAAABAAIAAAAIAAsAAAABAAIAAAAJAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAABAAIAAAAQAAsAAAABAAIAAAARAAsAAAABAAIAAAASAAsAAAABAAIAAAATAAsAAAABAAMAAAAKAAsAAAABAAIAAAAKAAwAAAABAAMAAAALAAsAAAABAAIAAAALAAwAAAABAAMAAAAMAAsAAAABAAIAAAAAAAwAAAABAAMAAAABAAwAAAABAAMAAAACAAwAAAABAAMAAAADAAwAAAABAAMAAAAEAAwAAAABAAMAAAAFAAwAAAABAAMAAAAGAAwAAAABAAMAAAAHAAwAAAABAAMAAAAIAAwAAAABAAMAAAAJAAwAAAABAAMAAAAMAAwAAAABAAMAAAANAAwAAAABAAMAAAAOAAwAAAABAAMAAAAPAAwAAAABAAMAAAAQAAwAAAABAAMAAAARAAwAAAABAAMAAAASAAwAAAABAAMAAAATAAwAAAABAAMAAAAUAAwAAAABAAMAAAAUAAsAAAABAAMAAAAUAAoAAAABAAMAAAAUAAkAAAABAAMAAAAUAAgAAAABAAMAAAAUAAcAAAABAAMAAAAUAAYAAAABAAMAAAAUAAUAAAABAAMAAAAUAAQAAAABAAMAAAAUAAMAAAABAAMAAAAUAAIAAAABAAMAAAAUAAEAAAABAAMAAAAUAAAAAAABAAMAAAAUAP//AAABAAMAAAAUAP7/AAABAAMAAAAAAP//AAABAAQAAAABAP//AAABAAQAAAACAP//AAACAAQAAAACAP7/AAACAAMAAAABAP7/AAABAAMAAAAAAP7/AAABAAMAAAAAAP3/AAABAAMAAAABAP3/AAABAAMAAAACAP3/AAACAAMAAAAUAP3/AAABAAMAAAATAAoAAAABAAMAAAATAAkAAAABAAMAAAADAAoAAgAAAAAAAQAEAAoAAgAAAAAAAQAFAAoAAgAAAAAAAQAGAAoAAgAAAAAAAQAHAAoAAgAAAAAAAQAIAAoAAgAAAAAAAQAJAAoAAgAAAAAAAQAMAAoAAgAAAAAAAQANAAoAAgAAAAAAAQAOAAoAAgAAAAAAAQAPAAoAAgAAAAAAAQAQAAoAAgAAAAAAAQARAAoAAgAAAAAAAQATAAgAAAAAAAMAAAATAAcAAAAAAAMAAAATAAYAAAAAAAMAAAATAAUAAAAAAAMAAAATAAQAAAAAAAMAAAATAAMAAAAAAAMAAAATAAIAAAAAAAMAAAATAP3/AAAAAAMAAAATAP7/AAAAAAMAAAATAP//AAAAAAMAAAATAAAAAAAAAAMAAAATAAEAAAAAAAMAAAAKAAoAAgAAAAAAAQALAAoAAgAAAAAAAQASAAoAAgAAAAAAAQAAAAEAAQAAAAAAAQD//wEAAAACAAMAAAD//wAAAAACAAMAAAD/////AAABAAMAAAD///7/AAABAAMAAAD///3/AAABAAMAAAD+//3/AAABAAMAAAD+//7/AAABAAMAAAD+////AAABAAMAAAD+/wAAAAABAAMAAAD+/wEAAAABAAMAAAD+/wIAAAABAAMAAAD//wIAAAABAAMAAAD//wMAAAABAAMAAAD//wQAAAABAAMAAAD//wUAAAABAAMAAAD//wYAAAABAAMAAAD//wcAAAABAAMAAAD//wgAAAABAAMAAAD//wkAAAABAAMAAAD//woAAAABAAMAAAD//wsAAAABAAMAAAD//wwAAAABAAMAAAD+/wwAAAABAAMAAAD+/wsAAAABAAMAAAD+/woAAAABAAMAAAD+/wkAAAABAAMAAAD+/wgAAAABAAMAAAD+/wcAAAABAAMAAAD+/wYAAAABAAMAAAD+/wUAAAABAAMAAAD+/wQAAAABAAMAAAD+/wMAAAABAAMAAAA=")
+tile_map_data = PackedByteArray("AAACAAIAAAACAAEAAAAAAAIAAAABAAIAAAABAAIAAAABAAEAAAAAAAMAAAACAAMAAAAAAAQAAAACAAMAAAAAAAUAAAACAAMAAAAAAAYAAAACAAMAAAAAAAcAAAACAAMAAAAAAAgAAAACAAMAAAAAAAkAAAABAAMAAAAAAAoAAAABAAMAAAAAAAsAAAABAAMAAAACAAoAAAACAAMAAAABAAoAAAABAAMAAAABAAkAAAABAAIAAAACAAkAAAACAAIAAAACAAsAAAABAAMAAAABAAsAAAABAAMAAAADAAsAAAABAAIAAAAEAAsAAAABAAIAAAAFAAsAAAABAAIAAAAGAAsAAAABAAIAAAAHAAsAAAABAAIAAAAIAAsAAAABAAIAAAAJAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAABAAIAAAAQAAsAAAABAAIAAAARAAsAAAABAAIAAAASAAsAAAABAAIAAAATAAsAAAABAAMAAAAKAAsAAAABAAIAAAAKAAwAAAABAAMAAAALAAsAAAABAAIAAAALAAwAAAABAAMAAAAMAAsAAAABAAIAAAAAAAwAAAABAAMAAAABAAwAAAABAAMAAAACAAwAAAABAAMAAAADAAwAAAABAAMAAAAEAAwAAAABAAMAAAAFAAwAAAABAAMAAAAGAAwAAAABAAMAAAAHAAwAAAABAAMAAAAIAAwAAAABAAMAAAAJAAwAAAABAAMAAAAMAAwAAAABAAMAAAANAAwAAAABAAMAAAAOAAwAAAABAAMAAAAPAAwAAAABAAMAAAAQAAwAAAABAAMAAAARAAwAAAABAAMAAAASAAwAAAABAAMAAAATAAwAAAABAAMAAAAUAAwAAAABAAMAAAAUAAsAAAABAAMAAAAUAAoAAAABAAMAAAAUAAkAAAABAAMAAAAUAAgAAAABAAMAAAAUAAcAAAABAAMAAAAUAAYAAAABAAMAAAAUAAUAAAABAAMAAAAUAAQAAAABAAMAAAAUAAMAAAABAAMAAAAUAAIAAAABAAMAAAAUAAEAAAABAAMAAAAUAAAAAAABAAMAAAAUAP//AAABAAMAAAAUAP7/AAABAAMAAAAAAP//AAABAAQAAAABAP//AAABAAQAAAACAP//AAACAAQAAAACAP7/AAACAAMAAAABAP7/AAABAAMAAAAAAP7/AAABAAMAAAAAAP3/AAABAAMAAAABAP3/AAABAAMAAAACAP3/AAACAAMAAAAUAP3/AAABAAMAAAATAAoAAAABAAMAAAATAAkAAAABAAMAAAADAAoAAgAAAAAAAQAEAAoAAgAAAAAAAQAFAAoAAgAAAAAAAQAGAAoAAgAAAAAAAQAHAAoAAgAAAAAAAQAIAAoAAgAAAAAAAQAJAAoAAgAAAAAAAQAMAAoAAgAAAAAAAQANAAoAAgAAAAAAAQAOAAoAAgAAAAAAAQAPAAoAAgAAAAAAAQAQAAoAAgAAAAAAAQARAAoAAgAAAAAAAQATAAgAAAAAAAMAAAATAAcAAAAAAAMAAAATAAYAAAAAAAMAAAATAAUAAAAAAAMAAAATAAQAAAAAAAMAAAATAAMAAAAAAAMAAAATAAIAAAAAAAMAAAATAP3/AAAAAAMAAAATAP7/AAAAAAMAAAATAP//AAAAAAMAAAATAAAAAAAAAAMAAAATAAEAAAAAAAMAAAAKAAoAAgAAAAAAAQALAAoAAgAAAAAAAQASAAoAAgAAAAAAAQAAAAEAAQAAAAAAAQD//wEAAAACAAMAAAD//wAAAAACAAMAAAD/////AAABAAMAAAD///7/AAABAAMAAAD///3/AAABAAMAAAD+//3/AAABAAMAAAD+//7/AAABAAMAAAD+////AAABAAMAAAD+/wAAAAABAAMAAAD+/wEAAAABAAMAAAD+/wIAAAABAAMAAAD//wIAAAABAAMAAAD//wMAAAABAAMAAAD//wQAAAABAAMAAAD//wUAAAABAAMAAAD//wYAAAABAAMAAAD//wcAAAABAAMAAAD//wgAAAABAAMAAAD//wkAAAABAAMAAAD//woAAAABAAMAAAD//wsAAAABAAMAAAD//wwAAAABAAMAAAD+/wwAAAABAAMAAAD+/wsAAAABAAMAAAD+/woAAAABAAMAAAD+/wkAAAABAAMAAAD+/wgAAAABAAMAAAD+/wcAAAABAAMAAAD+/wYAAAABAAMAAAD+/wUAAAABAAMAAAD+/wQAAAABAAMAAAD+/wMAAAABAAMAAAAOAAIAAAACAAEAAQALAAIAAAAAAAEAAQAMAAIAAAABAAEAAQANAAIAAAABAAEAAQANAAEAAgAAAAAAAQAOAAcAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="Checkpoints" type="Node2D" parent="RevealPhase" unique_id=104927671]
@@ -174,12 +346,234 @@ position = Vector2(0, -4)
 [node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("13_26lc3")]
 position = Vector2(194, 127)
 
+[node name="FragileFloor" parent="RevealPhase" unique_id=1456619429 instance=ExtResource("8_26lc3")]
+position = Vector2(420.99997, 188)
+
+[node name="FragileFloor2" parent="RevealPhase" unique_id=1895773438 instance=ExtResource("8_26lc3")]
+position = Vector2(655, 233.99998)
+
 [node name="Key" parent="RevealPhase" unique_id=60477801 instance=ExtResource("12_20men")]
 position = Vector2(123, 683)
 
 [node name="Door" parent="RevealPhase" unique_id=1397475372 instance=ExtResource("11_26lc3")]
 position = Vector2(110, 83)
 scale = Vector2(0.5, 2)
+
+[node name="MovingPlatform3" type="Node2D" parent="RevealPhase" unique_id=71346669]
+position = Vector2(939, 759)
+scale = Vector2(0.5, 1)
+
+[node name="Path2D" type="Path2D" parent="RevealPhase/MovingPlatform3" unique_id=1168915082]
+curve = SubResource("Curve2D_cxhfc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/MovingPlatform3/Path2D" unique_id=586375361]
+position = Vector2(6, 0)
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RevealPhase/MovingPlatform3/Path2D/PathFollow2D" unique_id=362779530]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="RevealPhase/MovingPlatform3/Path2D" unique_id=1715075963]
+position = Vector2(6, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="RevealPhase/MovingPlatform3/Path2D/AnimatableBody2D" unique_id=281948574]
+texture = ExtResource("4_xdjht")
+region_enabled = true
+region_rect = Rect2(0, 80, 240, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/MovingPlatform3/Path2D/AnimatableBody2D" unique_id=1524054076]
+shape = SubResource("RectangleShape2D_3hgsd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RevealPhase/MovingPlatform3" unique_id=469025639]
+root_node = NodePath("../../MovingPlatform3")
+libraries/ = SubResource("AnimationLibrary_bcewt")
+autoplay = &"platform_move"
+
+[node name="MovingPlatform" type="Node2D" parent="RevealPhase" unique_id=79079607]
+position = Vector2(573, 759)
+scale = Vector2(0.5, 1)
+
+[node name="Path2D" type="Path2D" parent="RevealPhase/MovingPlatform" unique_id=1238967143]
+curve = SubResource("Curve2D_cxhfc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/MovingPlatform/Path2D" unique_id=1028759573]
+position = Vector2(6, 0)
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RevealPhase/MovingPlatform/Path2D/PathFollow2D" unique_id=683444371]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="RevealPhase/MovingPlatform/Path2D" unique_id=1456160278]
+position = Vector2(6, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="RevealPhase/MovingPlatform/Path2D/AnimatableBody2D" unique_id=1953681867]
+texture = ExtResource("4_xdjht")
+region_enabled = true
+region_rect = Rect2(0, 80, 240, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/MovingPlatform/Path2D/AnimatableBody2D" unique_id=36120901]
+shape = SubResource("RectangleShape2D_3hgsd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RevealPhase/MovingPlatform" unique_id=246610326]
+libraries/ = SubResource("AnimationLibrary_bcewt")
+autoplay = &"platform_move"
+
+[node name="MovingPlatform2" type="Node2D" parent="RevealPhase" unique_id=1076719759]
+position = Vector2(1283, 759)
+scale = Vector2(0.5, 1)
+
+[node name="Path2D" type="Path2D" parent="RevealPhase/MovingPlatform2" unique_id=929776188]
+curve = SubResource("Curve2D_cxhfc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/MovingPlatform2/Path2D" unique_id=1719254453]
+position = Vector2(6, 0)
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RevealPhase/MovingPlatform2/Path2D/PathFollow2D" unique_id=307181462]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="RevealPhase/MovingPlatform2/Path2D" unique_id=1306136683]
+position = Vector2(6, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="RevealPhase/MovingPlatform2/Path2D/AnimatableBody2D" unique_id=1674605047]
+texture = ExtResource("4_xdjht")
+region_enabled = true
+region_rect = Rect2(0, 80, 240, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/MovingPlatform2/Path2D/AnimatableBody2D" unique_id=344461286]
+shape = SubResource("RectangleShape2D_3hgsd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RevealPhase/MovingPlatform2" unique_id=2134089434]
+libraries/ = SubResource("AnimationLibrary_bcewt")
+autoplay = &"platform_move"
+
+[node name="MovingPlatform4" type="Node2D" parent="RevealPhase" unique_id=845689389]
+position = Vector2(1287, 595)
+scale = Vector2(0.5, 1)
+
+[node name="Path2D" type="Path2D" parent="RevealPhase/MovingPlatform4" unique_id=1425935147]
+position = Vector2(138, -1)
+curve = SubResource("Curve2D_26lc3")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/MovingPlatform4/Path2D" unique_id=686662000]
+position = Vector2(0, 1)
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RevealPhase/MovingPlatform4/Path2D/PathFollow2D" unique_id=954403397]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="RevealPhase/MovingPlatform4/Path2D" unique_id=1102602780]
+position = Vector2(0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="RevealPhase/MovingPlatform4/Path2D/AnimatableBody2D" unique_id=1494438459]
+texture = ExtResource("4_xdjht")
+region_enabled = true
+region_rect = Rect2(0, 80, 240, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/MovingPlatform4/Path2D/AnimatableBody2D" unique_id=1462755971]
+shape = SubResource("RectangleShape2D_20men")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RevealPhase/MovingPlatform4" unique_id=1195007483]
+root_node = NodePath("../../MovingPlatform4")
+libraries/ = SubResource("AnimationLibrary_cxhfc")
+autoplay = &"platform_move"
+
+[node name="Spike" parent="RevealPhase" unique_id=33286673 instance=ExtResource("6_26lc3")]
+position = Vector2(1237, 198)
+rotation = 1.5514754
+
+[node name="Spike2" parent="RevealPhase" unique_id=627179300 instance=ExtResource("6_26lc3")]
+position = Vector2(117.99999, 546)
+rotation = 1.5514754
+
+[node name="Spike3" parent="RevealPhase" unique_id=79364487 instance=ExtResource("6_26lc3")]
+position = Vector2(115.99999, 467)
+rotation = 1.5514754
+
+[node name="Saw" type="Node2D" parent="RevealPhase" unique_id=763466993]
+position = Vector2(273, 330)
+script = ExtResource("11_20men")
+rot_speed = 360.0
+follow_speed = 250.0
+
+[node name="Path2D" type="Path2D" parent="RevealPhase/Saw" unique_id=1234235874]
+curve = SubResource("Curve2D_bngp3")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/Saw/Path2D" unique_id=319196835]
+position = Vector2(0, 3)
+rotation = 3.1385252
+rotates = false
+
+[node name="HitboxComponent" type="Area2D" parent="RevealPhase/Saw/Path2D/PathFollow2D" unique_id=137998262]
+script = ExtResource("12_wnkab")
+metadata/_custom_type_script = "uid://dawrvsynb35q0"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=1278462072]
+sprite_frames = SubResource("SpriteFrames_yp6te")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=667041845]
+scale = Vector2(4.14, 4.14)
+shape = SubResource("CircleShape2D_a2foc")
+
+[node name="Saw2" type="Node2D" parent="RevealPhase" unique_id=1603906243]
+position = Vector2(792, 330)
+script = ExtResource("11_20men")
+rot_speed = 360.0
+follow_speed = 250.0
+
+[node name="Path2D" type="Path2D" parent="RevealPhase/Saw2" unique_id=1199335281]
+curve = SubResource("Curve2D_bngp3")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/Saw2/Path2D" unique_id=777099880]
+position = Vector2(0, 3)
+rotation = 3.1385252
+rotates = false
+
+[node name="HitboxComponent" type="Area2D" parent="RevealPhase/Saw2/Path2D/PathFollow2D" unique_id=1201423244]
+script = ExtResource("12_wnkab")
+metadata/_custom_type_script = "uid://dawrvsynb35q0"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" unique_id=190714218]
+sprite_frames = SubResource("SpriteFrames_yp6te")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" unique_id=1876464777]
+scale = Vector2(4.14, 4.14)
+shape = SubResource("CircleShape2D_a2foc")
+
+[node name="Saw3" type="Node2D" parent="RevealPhase" unique_id=1812597153]
+position = Vector2(1446, 671)
+scale = Vector2(0.75, 0.75)
+script = ExtResource("11_20men")
+rot_speed = 360.0
+follow_speed = 100.0
+
+[node name="Path2D" type="Path2D" parent="RevealPhase/Saw3" unique_id=1022284996]
+curve = SubResource("Curve2D_yp6te")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/Saw3/Path2D" unique_id=750172567]
+position = Vector2(-1.333252, 4)
+rotation = 3.1385252
+rotates = false
+
+[node name="HitboxComponent" type="Area2D" parent="RevealPhase/Saw3/Path2D/PathFollow2D" unique_id=158709983]
+script = ExtResource("12_wnkab")
+metadata/_custom_type_script = "uid://dawrvsynb35q0"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="RevealPhase/Saw3/Path2D/PathFollow2D/HitboxComponent" unique_id=405315408]
+sprite_frames = SubResource("SpriteFrames_2h45r")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/Saw3/Path2D/PathFollow2D/HitboxComponent" unique_id=562379580]
+scale = Vector2(4.14, 4.14)
+shape = SubResource("CircleShape2D_3hgsd")
+
+[node name="FragileFloor3" parent="RevealPhase" unique_id=1328357456 instance=ExtResource("8_26lc3")]
+position = Vector2(632, 618)
+
+[node name="FragileFloor4" parent="RevealPhase" unique_id=1492613330 instance=ExtResource("8_26lc3")]
+position = Vector2(952.99994, 617)
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
 modulate = Color(1, 1, 1, 0)
@@ -196,3 +590,7 @@ stretch_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("7_at61i")]
+
+[connection signal="area_entered" from="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
+[connection signal="area_entered" from="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
+[connection signal="area_entered" from="RevealPhase/Saw3/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw3/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]

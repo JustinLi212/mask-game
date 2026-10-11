@@ -57,6 +57,8 @@ func setup_texture() -> void:
 
 
 func _on_gui_input(event):
+	if not GameManager.is_in_draw_phase:
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		# Mouse click/unclick - start/stop drawing.
 		if event.pressed and ink_remaining > 0:

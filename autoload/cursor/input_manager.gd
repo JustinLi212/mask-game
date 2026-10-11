@@ -2,7 +2,7 @@ extends CanvasLayer
 
 var cursor_size := Vector2i()
 var hotspots: Dictionary[String, Vector2] = {
-	"mouse": Vector2(20, 20),
+	"mouse": Vector2(0, 0),
 	"brush": Vector2(0, 45),
 }
 
@@ -34,7 +34,11 @@ func _process(_delta: float) -> void:
 	else:
 		current_mouse = cursor_images.get("mouse")
 		current_hotspot = hotspots.get("mouse")
-		
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_pressed():
+		AudioManager.play_squish()
 
 func _on_timer_timeout() -> void:
 	frame = wrapi(frame + 1, 0, 3)
