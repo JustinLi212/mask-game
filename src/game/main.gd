@@ -10,6 +10,7 @@ extends Node2D
 func _ready() -> void:
 	print("Started reveal phase")
 	AudioManager.play_music("game")
+	back_buffer_copy.modulate.a = 0
 	countdown_timer.start_countdown(5.0, start_platformer_phase)
 	var tween = create_tween()
 	tween.tween_property(back_buffer_copy, "modulate:a", 1, 5.0)

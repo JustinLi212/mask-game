@@ -160,6 +160,7 @@ texture = ExtResource("1_ghtb1")
 stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("4_ou3gi")]
+z_index = 10
 position = Vector2(959, 772)
 scale = Vector2(0.7, 0.7)
 
@@ -271,6 +272,18 @@ texture_progress = ExtResource("8_5lu3u")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
 position = Vector2(800, 450)
 zoom = Vector2(0.8, 0.8)
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1320143221]
+z_index = 5
+copy_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="BackBufferCopy" unique_id=328321058]
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 1618.0
+offset_bottom = 976.0
+texture = ExtResource("1_ghtb1")
+stretch_mode = 1
 
 [node name="RevealPhase" type="Node2D" parent="." unique_id=1458175613]
 
