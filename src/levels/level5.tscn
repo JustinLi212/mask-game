@@ -1,22 +1,22 @@
-[gd_scene format=4 uid="uid://dctvuavyr5qhh"]
+[gd_scene format=4 uid="uid://do7qlae4t6c64"]
 
-[ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_tn2ti"]
-[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_fhg7a"]
-[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="3_ynbao"]
-[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="4_m37tw"]
-[ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_kchfs"]
-[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="6_fhu77"]
-[ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="7_fhg7a"]
-[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="8_ynbao"]
-[ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="9_m37tw"]
-[ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="10_ynbao"]
-[ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="11_m37tw"]
+[ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_wdvky"]
+[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_wg18a"]
+[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="3_0acge"]
+[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="4_xdjht"]
+[ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_4h8lw"]
+[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="6_26lc3"]
+[ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="7_20men"]
+[ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="7_at61i"]
+[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="8_wnkab"]
+[ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="9_c72km"]
+[ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="13_26lc3"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1oidb"]
-texture = ExtResource("4_m37tw")
+texture = ExtResource("4_xdjht")
 texture_region_size = Vector2i(80, 80)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
@@ -125,11 +125,11 @@ texture_region_size = Vector2i(80, 80)
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_tyup7"]
 resource_name = "goal"
-scenes/1/scene = ExtResource("5_kchfs")
+scenes/1/scene = ExtResource("5_4h8lw")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_kxofx"]
 resource_name = "hazards"
-scenes/1/scene = ExtResource("6_fhu77")
+scenes/1/scene = ExtResource("6_26lc3")
 
 [sub_resource type="TileSet" id="TileSet_yf5fn"]
 tile_size = Vector2i(80, 80)
@@ -149,15 +149,15 @@ _data = {
 point_count = 5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fss0v"]
-atlas = ExtResource("9_m37tw")
+atlas = ExtResource("9_c72km")
 region = Rect2(0, 0, 135, 135)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dxfdv"]
-atlas = ExtResource("9_m37tw")
+atlas = ExtResource("9_c72km")
 region = Rect2(135, 0, 135, 135)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_txfog"]
-atlas = ExtResource("9_m37tw")
+atlas = ExtResource("9_c72km")
 region = Rect2(270, 0, 135, 135)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
@@ -227,7 +227,7 @@ _data = {
 }
 
 [node name="Level5" type="Node2D" unique_id=893022476]
-script = ExtResource("1_tn2ti")
+script = ExtResource("1_wdvky")
 level_number = 4
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
@@ -235,12 +235,12 @@ offset_left = -9.0
 offset_top = -23.0
 offset_right = 1618.0
 offset_bottom = 931.0
-texture = ExtResource("2_fhg7a")
+texture = ExtResource("2_wg18a")
 stretch_mode = 1
 
-[node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_ynbao")]
+[node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_0acge")]
 z_index = 10
-position = Vector2(125.00003, 125.00006)
+position = Vector2(873.99994, 687.99994)
 scale = Vector2(0.7, 0.7)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
@@ -250,12 +250,12 @@ zoom = Vector2(0.8, 0.8)
 [node name="RevealPhase" type="Node2D" parent="." unique_id=1458175613]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="RevealPhase" unique_id=1873779861 groups=["tilemap"]]
-tile_map_data = PackedByteArray("AAACAAIAAAACAAIAAAAAAAIAAAAAAAMAAAABAAIAAAABAAIAAAACAAMAAAACAAMAAAACAAQAAAACAAMAAAABAAMAAAABAAMAAAABAAQAAAABAAMAAAAFAAIAAAACAAEAAQAJAAIAAAACAAEAAQAEAAIAAAAAAAEAAQAIAAIAAAAAAAEAAQAOAAIAAAACAAEAAQANAAIAAAABAAEAAQAMAAIAAAAAAAEAAQAAAAMAAAAAAAMAAAAAAAQAAAAAAAMAAAAAAAUAAAAAAAMAAAAAAAYAAAAFAAEAAAAAAAcAAAAEAAEAAAAAAAgAAAAEAAEAAAAAAAkAAAAAAAMAAAAAAAoAAAAAAAMAAAAAAAsAAAAAAAMAAAACAAoAAAACAAMAAAABAAoAAAABAAMAAAABAAUAAAABAAQAAAABAAgAAAAHAAQAAAABAAkAAAABAAIAAAACAAkAAAACAAIAAAACAAsAAAABAAMAAAABAAsAAAABAAMAAAADAAUAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAAHAAUAAAABAAEAAAAIAAUAAAABAAEAAAAJAAUAAAABAAEAAAAKAAUAAAABAAEAAAALAAUAAAABAAEAAAAMAAUAAAABAAEAAAANAAUAAAABAAEAAAAOAAUAAAABAAEAAAAPAAUAAAABAAEAAAAQAAUAAAACAAEAAAALAAkAAAACAAIAAAAKAAkAAAAAAAIAAAAKAAoAAAAAAAMAAAALAAoAAAACAAMAAAADAAsAAAABAAIAAAAEAAsAAAABAAIAAAAFAAsAAAABAAIAAAAGAAsAAAABAAIAAAAHAAsAAAABAAIAAAAIAAsAAAABAAIAAAAJAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAABAAIAAAAQAAsAAAABAAIAAAARAAsAAAABAAIAAAASAAsAAAABAAMAAAATAAsAAAABAAMAAAAKAAsAAAABAAMAAAAKAAwAAAABAAMAAAALAAsAAAABAAMAAAALAAwAAAABAAMAAAAMAAsAAAABAAIAAAAAAAwAAAABAAMAAAABAAwAAAABAAMAAAACAAwAAAABAAMAAAADAAwAAAABAAMAAAAEAAwAAAABAAMAAAAFAAwAAAABAAMAAAAGAAwAAAABAAMAAAAHAAwAAAABAAMAAAAIAAwAAAABAAMAAAAJAAwAAAABAAMAAAAMAAwAAAABAAMAAAANAAwAAAABAAMAAAAOAAwAAAABAAMAAAAPAAwAAAABAAMAAAAQAAwAAAABAAMAAAARAAwAAAABAAMAAAASAAwAAAABAAMAAAATAAwAAAABAAMAAAAUAAwAAAABAAMAAAAUAAsAAAABAAMAAAAUAAoAAAABAAMAAAAUAAkAAAABAAMAAAAUAAgAAAABAAMAAAAUAAcAAAABAAMAAAAUAAYAAAABAAMAAAAUAAUAAAABAAMAAAAUAAQAAAABAAMAAAAUAAMAAAABAAMAAAAUAAIAAAABAAMAAAAUAAEAAAABAAMAAAAUAAAAAAABAAMAAAAUAP//AAABAAMAAAAUAP7/AAABAAMAAAAAAAEAAAAEAAEAAAAAAAAAAAAEAAEAAAAAAP//AAABAAMAAAABAP//AAABAAQAAAACAP//AAACAAQAAAACAAUAAAABAAQAAAACAP7/AAACAAMAAAABAP7/AAABAAMAAAAAAP7/AAABAAMAAAAAAP3/AAABAAMAAAABAP3/AAABAAMAAAACAP3/AAACAAMAAAAUAP3/AAABAAMAAAATAAoAAAABAAMAAAATAAkAAAABAAMAAAASAAkAAAAAAAIAAAASAAoAAAAAAAMAAAADAAoAAgAAAAAAAQAEAAoAAgAAAAAAAQAFAAoAAgAAAAAAAQAGAAoAAgAAAAAAAQAHAAoAAgAAAAAAAQAIAAoAAgAAAAAAAQAJAAoAAgAAAAAAAQAMAAoAAgAAAAAAAQANAAoAAgAAAAAAAQAOAAoAAgAAAAAAAQAPAAoAAgAAAAAAAQAQAAoAAgAAAAAAAQARAAoAAgAAAAAAAQADAAQAAgAAAAAAAQAEAAQAAgAAAAAAAQAFAAQAAgAAAAAAAQAGAAQAAgAAAAAAAQAHAAQAAgAAAAAAAQAIAAQAAgAAAAAAAQAJAAQAAgAAAAAAAQAKAAQAAgAAAAAAAQALAAQAAgAAAAAAAQAMAAQAAgAAAAAAAQANAAQAAgAAAAAAAQAOAAQAAgAAAAAAAQAPAAQAAgAAAAAAAQAQAAQAAgAAAAAAAQATAAgAAAAAAAMAAAATAAcAAAAAAAMAAAATAAYAAAAAAAMAAAATAAUAAAAAAAMAAAATAAQAAAAAAAMAAAATAAMAAAAAAAMAAAATAAIAAAAAAAMAAAATAP3/AAAAAAMAAAATAP7/AAAAAAMAAAATAP//AAAAAAMAAAATAAAAAAAAAAMAAAATAAEAAAAAAAMAAAA=")
+tile_map_data = PackedByteArray("AAACAAIAAAACAAIAAAAAAAIAAAAAAAMAAAABAAIAAAABAAIAAAACAAMAAAACAAMAAAACAAQAAAACAAMAAAABAAMAAAABAAMAAAABAAQAAAABAAMAAAAFAAIAAAACAAEAAQAJAAIAAAACAAEAAQAEAAIAAAAAAAEAAQAIAAIAAAAAAAEAAQAOAAIAAAACAAEAAQANAAIAAAABAAEAAQAMAAIAAAAAAAEAAQAAAAMAAAAAAAMAAAAAAAQAAAAAAAMAAAAAAAUAAAAAAAMAAAAAAAYAAAAFAAEAAAAAAAcAAAAEAAEAAAAAAAgAAAAEAAEAAAAAAAkAAAAAAAMAAAAAAAoAAAAAAAMAAAAAAAsAAAAAAAMAAAACAAoAAAACAAMAAAABAAoAAAABAAMAAAABAAUAAAABAAQAAAABAAkAAAABAAIAAAACAAkAAAACAAIAAAACAAsAAAABAAMAAAABAAsAAAABAAMAAAADAAUAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAAHAAUAAAABAAEAAAAIAAUAAAABAAEAAAAJAAUAAAABAAEAAAAKAAUAAAABAAEAAAALAAUAAAABAAEAAAAMAAUAAAABAAEAAAANAAUAAAABAAEAAAAOAAUAAAABAAEAAAAPAAUAAAABAAEAAAAQAAUAAAACAAEAAAALAAkAAAACAAIAAAAKAAkAAAAAAAIAAAAKAAoAAAAAAAMAAAALAAoAAAACAAMAAAADAAsAAAABAAIAAAAEAAsAAAABAAIAAAAFAAsAAAABAAIAAAAGAAsAAAABAAIAAAAHAAsAAAABAAIAAAAIAAsAAAABAAIAAAAJAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAABAAIAAAAQAAsAAAABAAIAAAARAAsAAAABAAIAAAASAAsAAAABAAMAAAATAAsAAAABAAMAAAAKAAsAAAABAAMAAAAKAAwAAAABAAMAAAALAAsAAAABAAMAAAALAAwAAAABAAMAAAAMAAsAAAABAAIAAAAAAAwAAAABAAMAAAABAAwAAAABAAMAAAACAAwAAAABAAMAAAADAAwAAAABAAMAAAAEAAwAAAABAAMAAAAFAAwAAAABAAMAAAAGAAwAAAABAAMAAAAHAAwAAAABAAMAAAAIAAwAAAABAAMAAAAJAAwAAAABAAMAAAAMAAwAAAABAAMAAAANAAwAAAABAAMAAAAOAAwAAAABAAMAAAAPAAwAAAABAAMAAAAQAAwAAAABAAMAAAARAAwAAAABAAMAAAASAAwAAAABAAMAAAATAAwAAAABAAMAAAAUAAwAAAABAAMAAAAUAAsAAAABAAMAAAAUAAoAAAABAAMAAAAUAAkAAAABAAMAAAAUAAgAAAABAAMAAAAUAAcAAAABAAMAAAAUAAYAAAABAAMAAAAUAAUAAAABAAMAAAAUAAQAAAABAAMAAAAUAAMAAAABAAMAAAAUAAIAAAABAAMAAAAUAAEAAAABAAMAAAAUAAAAAAABAAMAAAAUAP//AAABAAMAAAAUAP7/AAABAAMAAAAAAAEAAAAEAAEAAAAAAAAAAAAEAAEAAAAAAP//AAABAAMAAAABAP//AAABAAQAAAACAP//AAACAAQAAAACAAUAAAABAAQAAAACAP7/AAACAAMAAAABAP7/AAABAAMAAAAAAP7/AAABAAMAAAAAAP3/AAABAAMAAAABAP3/AAABAAMAAAACAP3/AAACAAMAAAAUAP3/AAABAAMAAAATAAoAAAABAAMAAAATAAkAAAABAAMAAAASAAkAAAAAAAIAAAASAAoAAAAAAAMAAAADAAoAAgAAAAAAAQAEAAoAAgAAAAAAAQAFAAoAAgAAAAAAAQAGAAoAAgAAAAAAAQAHAAoAAgAAAAAAAQAIAAoAAgAAAAAAAQAJAAoAAgAAAAAAAQAMAAoAAgAAAAAAAQANAAoAAgAAAAAAAQAOAAoAAgAAAAAAAQAPAAoAAgAAAAAAAQAQAAoAAgAAAAAAAQARAAoAAgAAAAAAAQADAAQAAgAAAAAAAQAEAAQAAgAAAAAAAQAFAAQAAgAAAAAAAQAGAAQAAgAAAAAAAQAHAAQAAgAAAAAAAQAIAAQAAgAAAAAAAQAJAAQAAgAAAAAAAQAKAAQAAgAAAAAAAQALAAQAAgAAAAAAAQAMAAQAAgAAAAAAAQANAAQAAgAAAAAAAQAOAAQAAgAAAAAAAQAPAAQAAgAAAAAAAQAQAAQAAgAAAAAAAQATAAgAAAAAAAMAAAATAAcAAAAAAAMAAAATAAYAAAAAAAMAAAATAAUAAAAAAAMAAAATAAQAAAAAAAMAAAATAAMAAAAAAAMAAAATAAIAAAAAAAMAAAATAP3/AAAAAAMAAAATAP7/AAAAAAMAAAATAP//AAAAAAMAAAATAAAAAAAAAAMAAAATAAEAAAAAAAMAAAABAAgAAQAAAAAAAQA=")
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="Saw" type="Node2D" parent="RevealPhase" unique_id=1812597153]
-position = Vector2(330, 547)
-script = ExtResource("7_fhg7a")
+position = Vector2(330, 603)
+script = ExtResource("7_20men")
 rot_speed = 360.0
 follow_speed = 100.0
 
@@ -268,7 +268,7 @@ rotation = 3.1385252
 rotates = false
 
 [node name="HitboxComponent" type="Area2D" parent="RevealPhase/Saw/Path2D/PathFollow2D" unique_id=158709983]
-script = ExtResource("8_ynbao")
+script = ExtResource("8_wnkab")
 metadata/_custom_type_script = "uid://dawrvsynb35q0"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=405315408]
@@ -280,8 +280,8 @@ scale = Vector2(4.14, 4.14)
 shape = SubResource("CircleShape2D_3hgsd")
 
 [node name="Saw2" type="Node2D" parent="RevealPhase" unique_id=1990977233]
-position = Vector2(723, 546)
-script = ExtResource("7_fhg7a")
+position = Vector2(723, 602)
+script = ExtResource("7_20men")
 rot_speed = 360.0
 follow_speed = 100.0
 
@@ -294,7 +294,7 @@ rotation = 3.1385252
 rotates = false
 
 [node name="HitboxComponent" type="Area2D" parent="RevealPhase/Saw2/Path2D/PathFollow2D" unique_id=1507674752]
-script = ExtResource("8_ynbao")
+script = ExtResource("8_wnkab")
 metadata/_custom_type_script = "uid://dawrvsynb35q0"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" unique_id=1037513127]
@@ -306,8 +306,8 @@ scale = Vector2(4.14, 4.14)
 shape = SubResource("CircleShape2D_3hgsd")
 
 [node name="Saw3" type="Node2D" parent="RevealPhase" unique_id=567171985]
-position = Vector2(1147, 544)
-script = ExtResource("7_fhg7a")
+position = Vector2(1147, 600)
+script = ExtResource("7_20men")
 rot_speed = 360.0
 follow_speed = 100.0
 
@@ -320,7 +320,7 @@ rotation = 3.1385252
 rotates = false
 
 [node name="HitboxComponent" type="Area2D" parent="RevealPhase/Saw3/Path2D/PathFollow2D" unique_id=1787512469]
-script = ExtResource("8_ynbao")
+script = ExtResource("8_wnkab")
 metadata/_custom_type_script = "uid://dawrvsynb35q0"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="RevealPhase/Saw3/Path2D/PathFollow2D/HitboxComponent" unique_id=526874552]
@@ -350,7 +350,7 @@ remote_path = NodePath("../../AnimatableBody2D")
 position = Vector2(367, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="RevealPhase/MovingPlatform/Path2D/AnimatableBody2D" unique_id=1261709299]
-texture = ExtResource("4_m37tw")
+texture = ExtResource("4_xdjht")
 region_enabled = true
 region_rect = Rect2(0, 80, 240, 80)
 
@@ -380,7 +380,7 @@ remote_path = NodePath("../../AnimatableBody2D")
 position = Vector2(367, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="RevealPhase/MovingPlatform2/Path2D/AnimatableBody2D" unique_id=1098113858]
-texture = ExtResource("4_m37tw")
+texture = ExtResource("4_xdjht")
 region_enabled = true
 region_rect = Rect2(0, 80, 240, 80)
 
@@ -394,7 +394,7 @@ autoplay = &"platform_move"
 [node name="Checkpoints" type="Node2D" parent="RevealPhase" unique_id=104927671]
 position = Vector2(0, -4)
 
-[node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("11_m37tw")]
+[node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("13_26lc3")]
 position = Vector2(118, 127)
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
@@ -407,17 +407,17 @@ offset_left = -9.0
 offset_top = -23.0
 offset_right = 1618.0
 offset_bottom = 976.0
-texture = ExtResource("2_fhg7a")
+texture = ExtResource("2_wg18a")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="Checkpoints" type="Node2D" parent="." unique_id=64550786]
 
-[node name="Checkpoint" parent="Checkpoints" unique_id=163331298 instance=ExtResource("11_m37tw")]
+[node name="Checkpoint" parent="Checkpoints" unique_id=163331298 instance=ExtResource("13_26lc3")]
 visible = false
 position = Vector2(125, 125)
 
-[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("10_ynbao")]
+[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("7_at61i")]
 
 [connection signal="area_entered" from="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
 [connection signal="area_entered" from="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
