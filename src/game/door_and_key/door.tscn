@@ -7,7 +7,7 @@
 size = Vector2(128, 128)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2h45r"]
-radius = 166.58931
+radius = 118.03813
 
 [node name="Door" type="StaticBody2D" unique_id=728956566]
 script = ExtResource("1_xqh2i")

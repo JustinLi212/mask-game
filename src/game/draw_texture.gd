@@ -18,6 +18,7 @@ var colors: Dictionary[String, Color] = {
 }
 
 var drawing: bool = false
+var erasing: bool = false
 var last_draw_pos: Vector2
 var brush_size: int = 10
 var brush_icon = preload("uid://vwjkm045q7vc")
@@ -52,15 +53,22 @@ func _on_gui_input(event):
 			last_draw_pos = event.position
 		else: 
 			drawing = false
-			
-	if event is InputEventMouseMotion and drawing:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed:
+			drawing = false
+			erasing = true
+		else:
+			erasing = false
+	if event is InputEventMouseMotion:
+		if not drawing and not erasing:
+			return
 		if ink_remaining <= 0:
 			drawing = false
 			return
 			
 		var draw_pos: Vector2 = last_draw_pos
 		for pixel in Geometry2D.bresenham_line(draw_pos, event.position):
-			if ink_remaining <= 0:
+			if drawing and ink_remaining <= 0:
 				drawing = false
 				break
 			
@@ -71,9 +79,14 @@ func _on_gui_input(event):
 					brush_size, 
 					brush_size
 				)
-			texture.blit_rect(rect, brush_icon, brush_color)
-			ink_remaining -= 1
-			
+			if drawing:
+				texture.blit_rect(rect, brush_icon, brush_color)
+				ink_remaining -= 1
+			if erasing:
+				var blit_material = BlitMaterial.new()
+				blit_material.blend_mode = BlitMaterial.BLEND_MODE_SUB
+				texture.blit_rect(rect, brush_icon, Color.WHITE, 0, blit_material)
+		
 		last_draw_pos = event.position
 
 
