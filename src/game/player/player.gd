@@ -2,9 +2,10 @@ class_name Player
 extends CharacterBody2D
 
 
-const SPEED = 250.0
+const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const MAX_JUMPS = 2
+const ACCELERATION = 1500
 const FRICTION = 2000
 
 var jumps_left = MAX_JUMPS
@@ -41,7 +42,11 @@ func _physics_process(delta: float) -> void:
 
 	var direction := Input.get_axis("left", "right")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = move_toward(
+			velocity.x,
+			direction * SPEED,
+			ACCELERATION * delta
+		)
 		animated_sprite_2d.flip_h = velocity.x < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, FRICTION * _get_tile_friction() * delta)
