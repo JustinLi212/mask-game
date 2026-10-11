@@ -5,6 +5,7 @@
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=2018733302]
 process_mode = 3
+layer = 10
 script = ExtResource("1_5ceae")
 
 [node name="Control" type="Control" parent="." unique_id=147256656]
