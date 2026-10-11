@@ -1,10 +1,10 @@
 extends CanvasLayer
 
-@onready var resume_button: Button = $Control/VBoxContainer/ResumeButton
-@onready var restart_button: Button = $Control/VBoxContainer/RestartButton
-@onready var settings_button: Button = $Control/VBoxContainer/SettingsButton
-@onready var main_menu_button: Button = $Control/VBoxContainer/MainMenuButton
-@onready var quit_button: Button = $Control/VBoxContainer/QuitButton
+@onready var resume_button: TextureButton = $Control/VBoxContainer/ResumeButton
+@onready var restart_button: TextureButton = $Control/VBoxContainer/RestartButton
+@onready var settings_button: TextureButton = $Control/VBoxContainer/SettingsButton
+@onready var main_menu_button: TextureButton = $Control/VBoxContainer/MainMenuButton
+@onready var quit_button: TextureButton = $Control/VBoxContainer/QuitButton
 
 @onready var pause_screen: VBoxContainer = $Control/VBoxContainer
 @onready var settings_screen: Control = $Control/Settings/SettingsMenu

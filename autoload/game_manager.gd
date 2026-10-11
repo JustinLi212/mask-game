@@ -28,7 +28,7 @@ func load_level(index: int) -> void:
 		print("All levels completed!")
 
 func next_level() -> void:
-	load_level(current_level_index + 1)
+	load_level(current_level_index)
 
 func restart_level() -> void:
 	last_checkpoint_position = Vector2.ZERO

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0g3dnag4mqg3" path="res://src/ui/pause_menu/pause_menu.gd" id="1_5ceae"]
 [ext_resource type="PackedScene" uid="uid://d4noimdl3hdid" path="res://src/ui/settings/settings.tscn" id="2_43r2n"]
+[ext_resource type="Texture2D" uid="uid://vjcmtmrak836" path="res://art/settings_button.png" id="3_kqx3l"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=2018733302]
 process_mode = 3
@@ -41,50 +42,125 @@ text = "[MASK GAME]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=429491773]
+[node name="Settings" parent="Control" unique_id=1902933633 instance=ExtResource("2_43r2n")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1268473495]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -35.0
-offset_top = -56.5
-offset_right = 35.0
-offset_bottom = 56.5
+offset_left = -112.0
+offset_top = -179.0
+offset_right = 112.0
+offset_bottom = 206.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="ResumeButton" type="Button" parent="Control/VBoxContainer" unique_id=2036856510]
-custom_minimum_size = Vector2(300, 50)
+[node name="ResumeButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=949133251]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Resume"
+texture_normal = ExtResource("3_kqx3l")
 
-[node name="RestartButton" type="Button" parent="Control/VBoxContainer" unique_id=637702443]
-custom_minimum_size = Vector2(300, 50)
+[node name="Label" type="Label" parent="Control/VBoxContainer/ResumeButton" unique_id=1125673621]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -26.5
+offset_right = 63.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "RESUME"
+
+[node name="RestartButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=1688312118]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Restart"
+texture_normal = ExtResource("3_kqx3l")
 
-[node name="SettingsButton" type="Button" parent="Control/VBoxContainer" unique_id=1634760099]
-custom_minimum_size = Vector2(300, 50)
+[node name="Label" type="Label" parent="Control/VBoxContainer/RestartButton" unique_id=295149075]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -26.5
+offset_right = 63.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "RESTART"
+
+[node name="SettingsButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=1000982396]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Settings"
+texture_normal = ExtResource("3_kqx3l")
 
-[node name="MainMenuButton" type="Button" parent="Control/VBoxContainer" unique_id=257481491]
-custom_minimum_size = Vector2(300, 50)
+[node name="Label" type="Label" parent="Control/VBoxContainer/SettingsButton" unique_id=787247695]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -26.5
+offset_right = 63.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "SETTINGS"
+
+[node name="MainMenuButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=704809643]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Main Menu"
+texture_normal = ExtResource("3_kqx3l")
 
-[node name="QuitButton" type="Button" parent="Control/VBoxContainer" unique_id=1190843062]
-custom_minimum_size = Vector2(300, 50)
+[node name="Label" type="Label" parent="Control/VBoxContainer/MainMenuButton" unique_id=1025112837]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -26.5
+offset_right = 63.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "MAIN MENU"
+
+[node name="QuitButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=1369113476]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Quit"
+texture_normal = ExtResource("3_kqx3l")
 
-[node name="Settings" parent="Control" unique_id=1902933633 instance=ExtResource("2_43r2n")]
-layer = 10
+[node name="Label" type="Label" parent="Control/VBoxContainer/QuitButton" unique_id=1150342339]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -26.5
+offset_right = 63.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "QUIT"
+horizontal_alignment = 1
