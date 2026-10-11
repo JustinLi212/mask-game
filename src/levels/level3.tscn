@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="8_jtqkm"]
 [ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="9_vio1i"]
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="10_bbaia"]
+[ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="10_jtqkm"]
 [ext_resource type="PackedScene" uid="uid://cffghudwxib1q" path="res://src/game/clipping_mask/clipping_mask.tscn" id="11_khw7q"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
@@ -232,6 +233,13 @@ sprite_frames = SubResource("SpriteFrames_2h45r")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=562379580]
 scale = Vector2(4.14, 4.14)
 shape = SubResource("CircleShape2D_3hgsd")
+
+[node name="Checkpoints" type="Node2D" parent="RevealPhase" unique_id=842374940]
+position = Vector2(0, -4)
+
+[node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("10_jtqkm")]
+visible = false
+position = Vector2(718, 691)
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
 modulate = Color(1, 1, 1, 0)

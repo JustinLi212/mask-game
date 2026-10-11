@@ -63,9 +63,13 @@ func _on_reset_pressed() -> void:
 
 
 func reset_objects() -> void:
-	for obj: Node in reveal_phase.get_children():
-		if obj.has_method("reset"):
-			obj.reset()
+	reset_descendants(reveal_phase)
+
+func reset_descendants(parent_node: Node) -> void:
+	for child in parent_node.get_children():
+		if child.has_method("reset"):
+			child.reset()
+		reset_descendants(child)
 
 
 func update_ui() -> void:

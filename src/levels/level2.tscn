@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://0gcay7rec54c" path="res://src/game/door_and_key/door.tscn" id="8_k2dq7"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="8_ui3ku"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="9_hkl2j"]
+[ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="9_k2dq7"]
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="10_k2dq7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
@@ -187,5 +188,12 @@ position = Vector2(507, 755)
 [node name="Door" parent="RevealPhase" unique_id=728956566 instance=ExtResource("8_k2dq7")]
 position = Vector2(1155, 629.00006)
 scale = Vector2(1, 1.9200048)
+
+[node name="Checkpoints" type="Node2D" parent="RevealPhase" unique_id=79196642]
+position = Vector2(0, -4)
+
+[node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("9_k2dq7")]
+visible = false
+position = Vector2(959, 772)
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("10_k2dq7")]

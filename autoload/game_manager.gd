@@ -11,7 +11,7 @@ var levels: Array[String] = [
 	"res://src/levels/level4.tscn",
 ]
 
-var current_level_index: int = 0
+var current_level_index: int = 1
 var current_level: Node2D
 
 var last_checkpoint_position: Vector2 = Vector2.ZERO
@@ -20,10 +20,10 @@ func set_checkpoint(pos: Vector2) -> void:
 	last_checkpoint_position = pos
 
 func load_level(index: int) -> void:
-	if index >= 0 and index < levels.size():
+	if index >= 1 and index < levels.size() + 1:
 		current_level_index = index
 		last_checkpoint_position = Vector2.ZERO
-		get_tree().change_scene_to_file.call_deferred(levels[current_level_index])
+		get_tree().change_scene_to_file.call_deferred(levels[current_level_index - 1])
 	else:
 		print("All levels completed!")
 

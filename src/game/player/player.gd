@@ -70,6 +70,7 @@ func _on_died() -> void:
 	set_physics_process(false)
 	animated_sprite_2d.play("death")
 	await animated_sprite_2d.animation_finished
+	animated_sprite_2d.play("idle")
 	set_physics_process(true)
 	global_position = GameManager.last_checkpoint_position
 
