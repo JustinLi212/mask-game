@@ -29,8 +29,11 @@ func load_level(index: int) -> void:
 		print("All levels completed!")
 
 func next_level() -> void:
+	GameTimer.reset_level_timer()
+	GameTimer.start_timer()
 	load_level(current_level_index+1)
 
 func restart_level() -> void:
 	last_checkpoint_position = Vector2.ZERO
+	GameTimer.reset_level_timer()
 	get_tree().reload_current_scene.call_deferred()

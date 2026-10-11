@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="7_fhg7a"]
 [ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="8_ynbao"]
 [ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="9_m37tw"]
+[ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="10_ynbao"]
 [ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="11_m37tw"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
@@ -144,9 +145,9 @@ sources/1 = SubResource("TileSetScenesCollectionSource_tyup7")
 
 [sub_resource type="Curve2D" id="Curve2D_kchfs"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 221, 6)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 221, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3)
 }
-point_count = 2
+point_count = 5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fss0v"]
 atlas = ExtResource("9_m37tw")
@@ -240,7 +241,7 @@ stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_ynbao")]
 z_index = 10
-position = Vector2(117.99999, 135)
+position = Vector2(125.00003, 125.00006)
 scale = Vector2(0.7, 0.7)
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("4_ynbao")]
@@ -334,7 +335,7 @@ scale = Vector2(4.14, 4.14)
 shape = SubResource("CircleShape2D_3hgsd")
 
 [node name="MovingPlatform" type="Node2D" parent="RevealPhase" unique_id=1455700525]
-position = Vector2(400, 758)
+position = Vector2(417, 758)
 scale = Vector2(0.5, 1)
 
 [node name="Path2D" type="Path2D" parent="RevealPhase/MovingPlatform" unique_id=431893741]
@@ -574,6 +575,14 @@ offset_bottom = 976.0
 texture = ExtResource("2_fhg7a")
 stretch_mode = 1
 metadata/_edit_lock_ = true
+
+[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("10_ynbao")]
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=64550786]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=1283921166 instance=ExtResource("11_m37tw")]
+visible = false
+position = Vector2(125, 125)
 
 [connection signal="area_entered" from="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
 [connection signal="area_entered" from="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]

@@ -4,6 +4,7 @@ extends TextureRect
 @onready var label_2: Label = $Label2
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 @onready var label_3: Label = $Label3
+@onready var level_time_label: Label = $LevelTime
 
 func _ready() -> void:
 	hide()
@@ -23,6 +24,10 @@ func on_win():
 	pulse(label)
 	pulse(label_2)
 	spin(label_3)
+	GameTimer.stop_timer()
+	var minutes: int = int(GameTimer.level_time) / 60
+	var seconds: int = int(GameTimer.level_time) % 60
+	level_time_label.text = "Level Time: %02d:%02d" % [minutes, seconds]
 
 func _on_next_level_pressed() -> void:
 	GameManager.next_level()
