@@ -13,28 +13,25 @@ size = Vector2(80, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bj6yw"]
 size = Vector2(20.88873, 7.5267773)
 
-[node name="FragileFloor" type="Node2D" unique_id=1116287158]
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1456619429]
-position = Vector2(0, 13)
+[node name="FragileFloor" type="StaticBody2D" unique_id=1456619429]
 scale = Vector2(1.480001, 1.480001)
 script = ExtResource("1_c1ici")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1494505301]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1494505301]
 texture_filter = 1
-position = Vector2(-3.1590462e-06, -8.630461)
+position = Vector2(0.13515818, 0.20738411)
 scale = Vector2(0.3333333, 0.3092385)
 texture = SubResource("AtlasTexture_c1ici")
 
-[node name="FloorCollision" type="CollisionShape2D" parent="StaticBody2D" unique_id=1321150528]
-position = Vector2(-3.8146973e-06, -8.630461)
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1321150528]
+position = Vector2(0.13515753, 0.20738506)
 shape = SubResource("RectangleShape2D_dg3j4")
 
-[node name="DetectionArea" type="Area2D" parent="StaticBody2D" unique_id=72952938]
-position = Vector2(-3.8146977e-06, -2.6304607)
+[node name="DetectionArea" type="Area2D" parent="." unique_id=72952938]
+position = Vector2(0.13515753, 6.207385)
 scale = Vector2(3.8298168, 3.9857702)
 
-[node name="PlayerBreakableCollision" type="CollisionShape2D" parent="StaticBody2D/DetectionArea" unique_id=744502254]
+[node name="PlayerBreakableCollision" type="CollisionShape2D" parent="DetectionArea" unique_id=744502254]
 position = Vector2(0, -2.2580335)
 scale = Vector2(1.0000007, 1)
 shape = SubResource("RectangleShape2D_bj6yw")

@@ -19,7 +19,8 @@ var reveal_tween: Tween
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("Started reveal phase")
-	AudioManager.play_music("game")
+	if AudioManager.current_music != "game":
+		AudioManager.play_music("game")
 	player.can_move = false
 	ready_button.pressed.connect(_on_ready_pressed)
 	reset_button.pressed.connect(_on_reset_pressed)
@@ -47,9 +48,14 @@ func _on_ready_pressed() -> void:
 func _on_reset_pressed() -> void:
 	print("Resetting")
 	toggle_visible_draw_ui()
+	
 	_3d_reset_button.press()
 	button_animation_player.play("show_ready")
 	reset_button.release_focus()
+	
+	for obj: Node in reveal_phase.get_children():
+		if obj.has_method("reset"):
+			obj.reset()
 	
 	player._on_died()
 	player.can_move = false

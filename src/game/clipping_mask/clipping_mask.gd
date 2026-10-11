@@ -27,6 +27,8 @@ var resizing: bool = false
 var resize_start: Vector2
 var start_size: Vector2
 
+var original_position: Vector2
+
 @export var max_area: float = 120 * 120
 
 @onready var margin_container: MarginContainer = $MarginContainer

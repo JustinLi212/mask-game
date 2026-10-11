@@ -6,6 +6,7 @@ extends StaticBody2D
 @onready var detection_area: Area2D = $DetectionArea
 @onready var collision_shape: CollisionShape2D = $FloorCollision
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var player_breakable_collision: CollisionShape2D = $DetectionArea/PlayerBreakableCollision
 
 var is_triggered: bool = false
 
@@ -29,11 +30,14 @@ func _start_disappearing() -> void:
 
 func _disable_platform() -> void:
 	collision_shape.set_deferred("disabled", true)
-	detection_area.get_node("CollisionShape2D").set_deferred("disabled", true)
+	player_breakable_collision.set_deferred("disabled", true)
 	hide()
 
 func _enable_platform() -> void:
 	collision_shape.set_deferred("disabled", false)
-	detection_area.get_node("CollisionShape2D").set_deferred("disabled", false)
+	player_breakable_collision.set_deferred("disabled", false)
 	show()
 	is_triggered = false
+
+func reset() -> void:
+	_enable_platform()

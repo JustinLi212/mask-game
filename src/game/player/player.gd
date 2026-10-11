@@ -9,6 +9,7 @@ const FRICTION = 2000
 
 var jumps_left = MAX_JUMPS
 var can_move = true
+var has_key: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_component: HealthComponent = $HealthComponent
@@ -85,5 +86,3 @@ func _get_tile_friction() -> float:
 	if data:
 		return data.get_custom_data("friction")
 	return 1
-	
-	
