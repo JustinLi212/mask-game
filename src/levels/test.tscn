@@ -1,10 +1,10 @@
-[gd_scene format=4 uid="uid://daxbmrbcg5tyc"]
+[gd_scene format=4 uid="uid://b5oh1lhgkcobo"]
 
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="1_1oidb"]
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_hd15c"]
-[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_kxofx"]
-[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="3_yir0g"]
-[ext_resource type="Script" uid="uid://6aefd6h0n3sa" path="res://src/texture_rect.gd" id="4_58cis"]
+[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="3_kxofx"]
+[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="3_yir0g"]
+[ext_resource type="Script" uid="uid://6aefd6h0n3sa" path="res://src/game/texture_rect.gd" id="4_58cis"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
@@ -159,6 +159,8 @@ anchor_bottom = 0.99999994
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_58cis")
+max_ink = 1000
+ink_remaining = 1000
 metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
