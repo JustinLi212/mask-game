@@ -1,53 +1,123 @@
 [gd_scene format=3 uid="uid://0gcay7rec54c"]
 
 [ext_resource type="Script" uid="uid://1i4giakvfrux" path="res://src/game/door_and_key/door.gd" id="1_xqh2i"]
-[ext_resource type="Texture2D" uid="uid://ocgfr44mia00" path="res://art/doorish_sheet.png" id="2_xqh2i"]
+[ext_resource type="Texture2D" uid="uid://vb87662syjb2" path="res://art/door_and_key/door_block_sheet.png" id="2_xc31p"]
+[ext_resource type="Texture2D" uid="uid://rvt3gyl7wya3" path="res://art/door_and_key/keyhole_sheet.png" id="2_xqh2i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xqh2i"]
+size = Vector2(85, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ovyr1"]
 size = Vector2(128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xc31p"]
+[sub_resource type="Animation" id="Animation_du1e8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DoorBlock:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 100, 100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../DoorBlock/Keyhole:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 100, 100)]
+}
+
+[sub_resource type="Animation" id="Animation_d7cpi"]
+resource_name = "scribble"
+length = 0.75
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DoorBlock:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 100, 100), Rect2(100, 0, 100, 100), Rect2(200, 0, 100, 100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../DoorBlock/Keyhole:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 100, 100), Rect2(100, 0, 100, 100), Rect2(200, 0, 100, 100)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ec2t"]
+_data = {
+&"RESET": SubResource("Animation_du1e8"),
+&"scribble": SubResource("Animation_d7cpi")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8v4l"]
 atlas = ExtResource("2_xqh2i")
-region = Rect2(0, 0, 135, 135)
+region = Rect2(0, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_du1e8"]
-atlas = ExtResource("2_xqh2i")
-region = Rect2(135, 0, 135, 135)
+[node name="Door" type="Node2D" unique_id=1397475372]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d7cpi"]
-atlas = ExtResource("2_xqh2i")
-region = Rect2(270, 0, 135, 135)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xc31p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_du1e8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d7cpi")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_2h45r"]
-radius = 118.03813
-
-[node name="Door" type="StaticBody2D" unique_id=728956566]
+[node name="Door" type="StaticBody2D" parent="." unique_id=728956566]
 script = ExtResource("1_xqh2i")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1498153745]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1498153745]
 shape = SubResource("RectangleShape2D_xqh2i")
 
-[node name="Icon" type="AnimatedSprite2D" parent="." unique_id=995823675]
-sprite_frames = SubResource("SpriteFrames_2h45r")
+[node name="DoorArea" type="Area2D" parent="Door" unique_id=622226813]
 
-[node name="DoorArea" type="Area2D" parent="." unique_id=622226813]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door/DoorArea" unique_id=1213355967]
+shape = SubResource("RectangleShape2D_ovyr1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorArea" unique_id=1213355967]
-shape = SubResource("CircleShape2D_2h45r")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Door" unique_id=813799219]
+libraries/ = SubResource("AnimationLibrary_2ec2t")
+autoplay = &"scribble"
+
+[node name="DoorBlock" type="NinePatchRect" parent="." unique_id=2110774973]
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_xc31p")
+region_rect = Rect2(0, 0, 100, 100)
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="Keyhole" type="TextureRect" parent="DoorBlock" unique_id=2078734652]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_r8v4l")

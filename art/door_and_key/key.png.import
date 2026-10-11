@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ocgfr44mia00"
-path="res://.godot/imported/doorish_sheet.png-4a0f3adb1fba4c14896a4fdc1aafec72.ctex"
+uid="uid://hc3knbxysl5v"
+path="res://.godot/imported/key.png-7bfc16fea67462b0251583d37c64e868.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/doorish_sheet.png"
-dest_files=["res://.godot/imported/doorish_sheet.png-4a0f3adb1fba4c14896a4fdc1aafec72.ctex"]
+source_file="res://art/door_and_key/key.png"
+dest_files=["res://.godot/imported/key.png-7bfc16fea67462b0251583d37c64e868.ctex"]
 
 [params]
 

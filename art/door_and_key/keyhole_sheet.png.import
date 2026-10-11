@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hc3knbxysl5v"
-path="res://.godot/imported/key.png-2aa78c1d1316f1e758a3fb744baad90c.ctex"
+uid="uid://rvt3gyl7wya3"
+path="res://.godot/imported/keyhole_sheet.png-2e60c99661fe4f3272177b403be8bdc2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/key.png"
-dest_files=["res://.godot/imported/key.png-2aa78c1d1316f1e758a3fb744baad90c.ctex"]
+source_file="res://art/door_and_key/keyhole_sheet.png"
+dest_files=["res://.godot/imported/keyhole_sheet.png-2e60c99661fe4f3272177b403be8bdc2.ctex"]
 
 [params]
 
