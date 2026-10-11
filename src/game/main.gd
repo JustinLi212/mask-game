@@ -19,6 +19,7 @@ func _ready() -> void:
 	reset_all_mask_editing()
 	GameManager.current_level = self
 	GameManager.current_level_index = level_number
+	GameManager.current_level.update_ui()
 
 func _on_ready_pressed() -> void:
 	print("Started platformer phase")
