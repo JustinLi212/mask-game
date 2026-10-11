@@ -126,12 +126,12 @@ func undo_line():
 	drawing = false
 	
 	var state = history.pop_back()
-	var line: Image = state.image
+	var image: Image = state.image
 
 	ink_remaining = state.ink
 	
 	var restore := DrawableTexture2D.new()
-	restore.setup(line.get_width(), line.get_height(), DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT)
-	var brush := ImageTexture.create_from_image(line)
-	restore.blit_rect(Rect2i(0,0, line.get_width(), line.get_height()), brush)
+	restore.setup(image.get_width(), image.get_height(), DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT)
+	var brush := ImageTexture.create_from_image(image)
+	restore.blit_rect(Rect2i(0,0, image.get_width(), image.get_height()), brush)
 	texture = restore
