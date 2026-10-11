@@ -1,7 +1,7 @@
 extends StaticBody2D
 
 @export var destroy_delay: float = 2.0
-@export var respawn_delay: float = 0.0
+@export var respawn_delay: float = 5.0
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var collision_shape: CollisionShape2D = $FloorCollision
