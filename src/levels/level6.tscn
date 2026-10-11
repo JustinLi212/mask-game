@@ -313,7 +313,7 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3hgsd"]
 
-[node name="Level5" type="Node2D" unique_id=893022476]
+[node name="Level6" type="Node2D" unique_id=893022476]
 script = ExtResource("1_wdvky")
 level_number = 4
 
@@ -344,6 +344,7 @@ tile_set = SubResource("TileSet_yf5fn")
 position = Vector2(0, -4)
 
 [node name="Checkpoint" parent="RevealPhase/Checkpoints" unique_id=1283921166 instance=ExtResource("13_26lc3")]
+visible = false
 position = Vector2(194, 127)
 
 [node name="FragileFloor" parent="RevealPhase" unique_id=1456619429 instance=ExtResource("8_26lc3")]
