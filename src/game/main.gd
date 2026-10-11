@@ -46,6 +46,7 @@ func _on_ready_pressed() -> void:
 
 func _on_reset_pressed() -> void:
 	print("Resetting")
+	toggle_visible_draw_ui()
 	_3d_reset_button.press()
 	button_animation_player.play("show_ready")
 	reset_button.release_focus()
@@ -76,8 +77,8 @@ func reset_all_mask_editing() -> void:
 		mask.scalable = mask.original_scalable
 
 func toggle_visible_draw_ui():
-	var vis = $PlayerUi/DrawPhase/ColorOptions.visible
+	var vis: bool = $PlayerUi/DrawPhase/ColorOptions.visible
 	
-	$PlayerUi/DrawPhase/ColorOptions.visible = !vis
-	$PlayerUi/DrawPhase/InkBar.visible = !vis
-	$PlayerUi/DrawPhase/HBoxContainer.visible = !vis
+	$PlayerUi/DrawPhase/ColorOptions.visible = not vis
+	$PlayerUi/DrawPhase/InkBar.visible = not vis
+	$PlayerUi/DrawPhase/HBoxContainer/UndoButton.visible = not vis

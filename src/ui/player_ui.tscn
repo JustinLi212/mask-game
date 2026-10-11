@@ -119,7 +119,7 @@ tracks/2/path = NodePath("ResetButton:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.49),
+"times": PackedFloat32Array(0, 0.499),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -131,7 +131,7 @@ tracks/3/path = NodePath("ResetButton:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.49),
+"times": PackedFloat32Array(0, 0.499),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -158,7 +158,7 @@ tracks/1/path = NodePath("ReadyButton:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.49),
+"times": PackedFloat32Array(0, 0.499),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -170,7 +170,7 @@ tracks/2/path = NodePath("ReadyButton:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.49),
+"times": PackedFloat32Array(0, 0.499),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -381,6 +381,7 @@ offset_bottom = -18.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/separation = 30
+alignment = 2
 
 [node name="UndoButton" type="TextureButton" parent="DrawPhase/HBoxContainer" unique_id=919071593]
 texture_filter = 1

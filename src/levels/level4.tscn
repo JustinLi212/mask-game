@@ -1,18 +1,19 @@
-[gd_scene format=4 uid="uid://mw78rv680ych"]
+[gd_scene format=4 uid="uid://ddhma2rigj0bm"]
 
-[ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_rq6yv"]
-[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_y7f8e"]
-[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="3_1yr24"]
-[ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="7_00uos"]
-[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="7_u8a6o"]
-[ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="8_ais8a"]
-[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="9_jdw0g"]
+[ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_ikb1q"]
+[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_6wpsn"]
+[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="3_fvq2s"]
+[ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="4_1nn37"]
+[ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_ji7uo"]
+[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="6_0w4fv"]
+[ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/game/fragile_floor/fragile_floor.tscn" id="7_n5ra1"]
+[ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="8_ofmyr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1oidb"]
-texture = ExtResource("7_u8a6o")
+texture = ExtResource("4_1nn37")
 texture_region_size = Vector2i(80, 80)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
@@ -36,7 +37,7 @@ texture_region_size = Vector2i(80, 80)
 0:1/1 = 1
 0:1/1/modulate = Color(0.54901963, 1, 1, 1)
 0:1/1/physics_layer_1/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-0:1/1/custom_data_0 = 0.1
+0:1/1/custom_data_0 = 0.08
 1:1/next_alternative_id = 2
 1:1/0 = 0
 1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
@@ -44,7 +45,7 @@ texture_region_size = Vector2i(80, 80)
 1:1/1 = 1
 1:1/1/modulate = Color(0.54901963, 1, 1, 1)
 1:1/1/physics_layer_1/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-1:1/1/custom_data_0 = 0.1
+1:1/1/custom_data_0 = 0.08
 2:1/next_alternative_id = 2
 2:1/0 = 0
 2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
@@ -52,7 +53,7 @@ texture_region_size = Vector2i(80, 80)
 2:1/1 = 1
 2:1/1/modulate = Color(0.54901963, 1, 1, 1)
 2:1/1/physics_layer_1/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-2:1/1/custom_data_0 = 0.1
+2:1/1/custom_data_0 = 0.08
 4:1/0 = 0
 4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
 4:1/0/custom_data_0 = 1.0
@@ -121,11 +122,11 @@ texture_region_size = Vector2i(80, 80)
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_tyup7"]
 resource_name = "goal"
-scenes/1/scene = ExtResource("8_ais8a")
+scenes/1/scene = ExtResource("5_ji7uo")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_kxofx"]
 resource_name = "hazards"
-scenes/1/scene = ExtResource("9_jdw0g")
+scenes/1/scene = ExtResource("6_0w4fv")
 
 [sub_resource type="TileSet" id="TileSet_yf5fn"]
 tile_size = Vector2i(80, 80)
@@ -138,19 +139,21 @@ sources/0 = SubResource("TileSetAtlasSource_1oidb")
 sources/2 = SubResource("TileSetScenesCollectionSource_kxofx")
 sources/1 = SubResource("TileSetScenesCollectionSource_tyup7")
 
-[node name="Test2" type="Node2D" unique_id=893022476]
-script = ExtResource("1_rq6yv")
+[node name="Level4" type="Node2D" unique_id=893022476]
+script = ExtResource("1_ikb1q")
+level_number = 4
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
 offset_left = -9.0
 offset_top = -23.0
 offset_right = 1618.0
 offset_bottom = 931.0
-texture = ExtResource("2_y7f8e")
+texture = ExtResource("2_6wpsn")
 stretch_mode = 1
 
-[node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_1yr24")]
-position = Vector2(147, 372)
+[node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_fvq2s")]
+z_index = 10
+position = Vector2(132, 691)
 scale = Vector2(0.7, 0.7)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
@@ -160,21 +163,48 @@ zoom = Vector2(0.8, 0.8)
 [node name="RevealPhase" type="Node2D" parent="." unique_id=1458175613]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="RevealPhase" unique_id=1873779861 groups=["tilemap"]]
-tile_map_data = PackedByteArray("AAABAAoAAAABAAMAAAACAAoAAAABAAMAAAADAAoAAAABAAMAAAAEAAoAAAABAAIAAAAFAAoAAAABAAIAAAAGAAoAAAABAAIAAAAHAAoAAAABAAMAAAAIAAoAAAABAAMAAAANAAoAAAABAAIAAAAQAAoAAAABAAMAAAARAAoAAAABAAMAAAASAAoAAAABAAMAAAAAAAsAAAAAAAQAAAATAAsAAAACAAQAAAABAAsAAAABAAQAAAACAAsAAAABAAQAAAADAAsAAAABAAQAAAAEAAsAAAABAAQAAAAFAAsAAAABAAQAAAAGAAsAAAABAAQAAAAHAAsAAAABAAQAAAAIAAsAAAABAAQAAAAJAAsAAAABAAQAAAAKAAsAAAABAAQAAAALAAsAAAABAAQAAAAMAAsAAAABAAQAAAANAAsAAAABAAQAAAAOAAsAAAABAAQAAAAPAAsAAAABAAQAAAAQAAsAAAABAAQAAAARAAsAAAABAAQAAAASAAsAAAABAAQAAAAOAAoAAAABAAIAAAAPAAoAAAABAAIAAAAAAAoAAAAAAAMAAAAAAAkAAAAAAAMAAAAAAAgAAAAAAAMAAAAAAAcAAAAAAAMAAAAAAAYAAAAAAAMAAAAAAAUAAAAAAAIAAAABAAUAAAABAAIAAAACAAUAAAABAAIAAAACAAYAAAABAAMAAAABAAYAAAABAAMAAAADAAUAAAACAAIAAAADAAYAAAACAAMAAAADAAcAAAACAAMAAAADAAgAAAACAAMAAAABAAcAAAABAAMAAAACAAcAAAABAAMAAAACAAgAAAABAAMAAAABAAgAAAABAAMAAAABAAkAAAABAAMAAAACAAkAAAABAAMAAAADAAkAAAACAAMAAAATAAoAAAACAAMAAAATAAkAAAACAAMAAAASAAkAAAABAAMAAAARAAkAAAABAAMAAAATAAgAAAACAAMAAAATAAcAAAACAAMAAAATAAYAAAACAAMAAAASAAYAAAABAAMAAAASAAcAAAABAAMAAAARAAcAAAABAAMAAAARAAgAAAABAAMAAAASAAgAAAABAAMAAAARAAYAAAABAAMAAAAQAAUAAAAAAAIAAAATAAUAAAACAAIAAAAQAAYAAAAAAAMAAAAQAAcAAAAAAAMAAAAQAAgAAAAAAAMAAAAQAAkAAAAAAAMAAAARAAUAAAABAAIAAAASAAUAAAABAAIAAAAJAAoAAAABAAIAAAAKAAoAAAABAAIAAAAHAAkAAAAAAAMAAAAHAAgAAAAAAAMAAAAHAAcAAAAAAAIAAAAIAAcAAAACAAIAAAAIAAgAAAACAAMAAAAIAAkAAAACAAMAAAAMAAgAAAACAAMAAAAMAAkAAAACAAMAAAALAAgAAAAAAAMAAAALAAkAAAAAAAMAAAALAAcAAAAAAAIAAAAMAAcAAAACAAIAAAAMAAoAAAABAAMAAAALAAoAAAABAAMAAAAEAAkAAgAAAAAAAQAFAAkAAgAAAAAAAQAGAAkAAgAAAAAAAQAJAAkAAgAAAAAAAQAKAAkAAgAAAAAAAQANAAkAAgAAAAAAAQAOAAkAAgAAAAAAAQAPAAkAAgAAAAAAAQARAAQAAQAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAABAAoAAAABAAMAAAABAAkAAAABAAIAAAABAAsAAAABAAMAAAAAAAsAAAAAAAMAAAAAAAkAAAAAAAIAAAAAAAoAAAAAAAMAAAACAAkAAAACAAIAAAACAAoAAAACAAMAAAADAAsAAAABAAIAAAACAAsAAAABAAMAAAAEAAsAAAABAAIAAAAFAAsAAAABAAIAAAAGAAsAAAABAAIAAAAHAAsAAAABAAIAAAAIAAsAAAABAAIAAAAJAAsAAAABAAIAAAAKAAsAAAABAAIAAAALAAsAAAABAAIAAAAMAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAABAAIAAAAQAAsAAAABAAIAAAARAAsAAAABAAIAAAASAAsAAAABAAIAAAATAAsAAAABAAIAAAAUAAsAAAABAAIAAAAAAAMAAAAAAAEAAAACAAMAAAACAAEAAAABAAMAAAABAAEAAAACAAQAAAAAAAEAAQADAAQAAAABAAEAAQAEAAQAAAABAAEAAQAFAAQAAAABAAEAAQADAAMAAgAAAAAAAQAAAAIAAQAAAAAAAQADAAoAAgAAAAAAAQAEAAoAAgAAAAAAAQAFAAoAAgAAAAAAAQAGAAoAAgAAAAAAAQAHAAoAAgAAAAAAAQAIAAoAAgAAAAAAAQAJAAoAAgAAAAAAAQAKAAoAAgAAAAAAAQALAAoAAgAAAAAAAQAMAAoAAgAAAAAAAQANAAoAAgAAAAAAAQAOAAoAAgAAAAAAAQAPAAoAAgAAAAAAAQAQAAoAAgAAAAAAAQARAAoAAgAAAAAAAQASAAoAAgAAAAAAAQATAAoAAgAAAAAAAQAUAAoAAgAAAAAAAQAGAAQAAAABAAEAAQAHAAQAAAACAAEAAQA=")
 tile_set = SubResource("TileSet_yf5fn")
 
-[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1943083456]
+[node name="FragileFloor" parent="RevealPhase" unique_id=1116287158 instance=ExtResource("7_n5ra1")]
+position = Vector2(404, 748)
+
+[node name="FragileFloor2" parent="RevealPhase" unique_id=122823148 instance=ExtResource("7_n5ra1")]
+position = Vector2(522, 748)
+
+[node name="FragileFloor3" parent="RevealPhase" unique_id=1564992932 instance=ExtResource("7_n5ra1")]
+position = Vector2(640, 748)
+
+[node name="FragileFloor4" parent="RevealPhase" unique_id=1094839010 instance=ExtResource("7_n5ra1")]
+position = Vector2(875, 749)
+
+[node name="FragileFloor5" parent="RevealPhase" unique_id=1982043925 instance=ExtResource("7_n5ra1")]
+position = Vector2(1195, 749)
+
+[node name="FragileFloor6" parent="RevealPhase" unique_id=1873679456 instance=ExtResource("7_n5ra1")]
+position = Vector2(1416, 635)
+
+[node name="FragileFloor7" parent="RevealPhase" unique_id=1093557774 instance=ExtResource("7_n5ra1")]
+position = Vector2(1220, 510)
+
+[node name="FragileFloor8" parent="RevealPhase" unique_id=1683743876 instance=ExtResource("7_n5ra1")]
+position = Vector2(1009, 429)
+
+[node name="FragileFloor9" parent="RevealPhase" unique_id=529773432 instance=ExtResource("7_n5ra1")]
+position = Vector2(768, 358)
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
 modulate = Color(1, 1, 1, 0)
 z_index = 5
 copy_mode = 2
 
-[node name="TextureRect2" type="TextureRect" parent="BackBufferCopy" unique_id=701403166]
+[node name="TextureRect2" type="TextureRect" parent="BackBufferCopy" unique_id=1774709286]
 offset_left = -9.0
 offset_top = -23.0
 offset_right = 1618.0
 offset_bottom = 976.0
-texture = ExtResource("2_y7f8e")
+texture = ExtResource("2_6wpsn")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("7_00uos")]
+[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("8_ofmyr")]

@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://ddhma2rigj0bm"]
+[gd_scene format=4 uid="uid://cs2uq1j6eii5h"]
 
 [ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_17ktb"]
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_nh5an"]
@@ -6,8 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="4_vio1i"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_khw7q"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="6_wuq67"]
-[ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/game/fragile_floor/fragile_floor.tscn" id="7_3afd7"]
+[ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="7_nh5an"]
+[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="8_jtqkm"]
+[ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="9_vio1i"]
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="10_bbaia"]
+[ext_resource type="PackedScene" uid="uid://cffghudwxib1q" path="res://src/game/clipping_mask/clipping_mask.tscn" id="11_khw7q"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
@@ -37,7 +40,7 @@ texture_region_size = Vector2i(80, 80)
 0:1/1 = 1
 0:1/1/modulate = Color(0.54901963, 1, 1, 1)
 0:1/1/physics_layer_1/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-0:1/1/custom_data_0 = 0.08
+0:1/1/custom_data_0 = 0.1
 1:1/next_alternative_id = 2
 1:1/0 = 0
 1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
@@ -45,7 +48,7 @@ texture_region_size = Vector2i(80, 80)
 1:1/1 = 1
 1:1/1/modulate = Color(0.54901963, 1, 1, 1)
 1:1/1/physics_layer_1/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-1:1/1/custom_data_0 = 0.08
+1:1/1/custom_data_0 = 0.1
 2:1/next_alternative_id = 2
 2:1/0 = 0
 2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
@@ -53,7 +56,7 @@ texture_region_size = Vector2i(80, 80)
 2:1/1 = 1
 2:1/1/modulate = Color(0.54901963, 1, 1, 1)
 2:1/1/physics_layer_1/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
-2:1/1/custom_data_0 = 0.08
+2:1/1/custom_data_0 = 0.1
 4:1/0 = 0
 4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
 4:1/0/custom_data_0 = 1.0
@@ -139,9 +142,47 @@ sources/0 = SubResource("TileSetAtlasSource_1oidb")
 sources/2 = SubResource("TileSetScenesCollectionSource_kxofx")
 sources/1 = SubResource("TileSetScenesCollectionSource_tyup7")
 
-[node name="Test" type="Node2D" unique_id=893022476]
+[sub_resource type="Curve2D" id="Curve2D_qi72p"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1, 9, 0, 0, 0, 0, 2, 443, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, -1, 9)
+}
+point_count = 4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84a2j"]
+atlas = ExtResource("9_vio1i")
+region = Rect2(0, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxa2t"]
+atlas = ExtResource("9_vio1i")
+region = Rect2(135, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f08ra"]
+atlas = ExtResource("9_vio1i")
+region = Rect2(270, 0, 135, 135)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84a2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxa2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f08ra")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3hgsd"]
+
+[node name="Level3" type="Node2D" unique_id=893022476 node_paths=PackedStringArray("clipping_masks")]
 script = ExtResource("1_17ktb")
 level_number = 3
+clipping_masks = NodePath("PlayerUi/ClippingMasks")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
 offset_left = -9.0
@@ -153,7 +194,7 @@ stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_jtqkm")]
 z_index = 10
-position = Vector2(132, 691)
+position = Vector2(718, 691)
 scale = Vector2(0.7, 0.7)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
@@ -163,35 +204,34 @@ zoom = Vector2(0.8, 0.8)
 [node name="RevealPhase" type="Node2D" parent="." unique_id=1458175613]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="RevealPhase" unique_id=1873779861 groups=["tilemap"]]
-tile_map_data = PackedByteArray("AAABAAoAAAABAAMAAAABAAkAAAABAAIAAAABAAsAAAABAAMAAAAAAAsAAAAAAAMAAAAAAAkAAAAAAAIAAAAAAAoAAAAAAAMAAAACAAkAAAACAAIAAAACAAoAAAACAAMAAAADAAsAAAABAAIAAAACAAsAAAABAAMAAAAEAAsAAAABAAIAAAAFAAsAAAABAAIAAAAGAAsAAAABAAIAAAAHAAsAAAABAAIAAAAIAAsAAAABAAIAAAAJAAsAAAABAAIAAAAKAAsAAAABAAIAAAALAAsAAAABAAIAAAAMAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAABAAIAAAAQAAsAAAABAAIAAAARAAsAAAABAAIAAAASAAsAAAABAAIAAAATAAsAAAABAAIAAAAUAAsAAAABAAIAAAAAAAMAAAAAAAEAAAACAAMAAAACAAEAAAABAAMAAAABAAEAAAACAAQAAAAAAAEAAQADAAQAAAABAAEAAQAEAAQAAAABAAEAAQAFAAQAAAABAAEAAQADAAMAAgAAAAAAAQAAAAIAAQAAAAAAAQADAAoAAgAAAAAAAQAEAAoAAgAAAAAAAQAFAAoAAgAAAAAAAQAGAAoAAgAAAAAAAQAHAAoAAgAAAAAAAQAIAAoAAgAAAAAAAQAJAAoAAgAAAAAAAQAKAAoAAgAAAAAAAQALAAoAAgAAAAAAAQAMAAoAAgAAAAAAAQANAAoAAgAAAAAAAQAOAAoAAgAAAAAAAQAPAAoAAgAAAAAAAQAQAAoAAgAAAAAAAQARAAoAAgAAAAAAAQASAAoAAgAAAAAAAQATAAoAAgAAAAAAAQAUAAoAAgAAAAAAAQAGAAQAAAABAAEAAQAHAAQAAAACAAEAAQA=")
+tile_map_data = PackedByteArray("AAAIAAkAAAAAAAIAAAAJAAkAAAACAAIAAAAIAAoAAAAAAAMAAAAIAAsAAAABAAMAAAAJAAoAAAACAAMAAAAJAAsAAAABAAMAAAAKAAsAAAABAAIAAAALAAsAAAABAAIAAAAHAAsAAAABAAIAAAAGAAsAAAABAAIAAAAMAAkAAAAEAAAAAAAMAAoAAAAEAAEAAAAMAAsAAAABAAMAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAgAAAAAAAIAAAAPAAkAAAAAAAMAAAAPAAoAAAAAAAMAAAAPAAsAAAABAAMAAAAQAAgAAAACAAIAAAAQAAkAAAACAAMAAAAQAAoAAAACAAMAAAAQAAsAAAABAAMAAAARAAsAAAABAAIAAAASAAsAAAABAAIAAAATAAkAAAAEAAAAAAATAAoAAAAEAAEAAAATAAsAAAACAAMAAAAFAAkAAAAEAAAAAAAFAAoAAAAEAAEAAAAFAAsAAAABAAMAAAAEAAsAAAABAAIAAAADAAsAAAABAAIAAAACAAsAAAABAAIAAAABAAoAAAACAAMAAAABAAkAAAACAAIAAAABAAsAAAABAAMAAAAAAAsAAAAAAAMAAAACAAoAAgAAAAAAAQADAAoAAgAAAAAAAQAEAAoAAgAAAAAAAQAAAAkAAAAAAAIAAAAAAAoAAAAAAAMAAAAAAAgAAgAAAAAAAQAAAAcAAAAAAAAAAAAFAAYAAAACAAEAAAAEAAYAAAAAAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAACAAEAAAALAAMAAAAAAAEAAAANAAMAAAACAAEAAAAMAAMAAAABAAEAAAAMAAIAAQAAAAAAAQAGAAoAAgAAAAAAAQAHAAoAAgAAAAAAAQAKAAoAAgAAAAAAAQALAAoAAgAAAAAAAQANAAoAAgAAAAAAAQAOAAoAAgAAAAAAAQARAAoAAgAAAAAAAQASAAoAAgAAAAAAAQA=")
 tile_set = SubResource("TileSet_yf5fn")
 
-[node name="FragileFloor" parent="RevealPhase" unique_id=1116287158 instance=ExtResource("7_3afd7")]
-position = Vector2(404, 748)
+[node name="Saw" type="Node2D" parent="RevealPhase" unique_id=1812597153]
+position = Vector2(231, 202)
+script = ExtResource("7_nh5an")
+rot_speed = 360.0
+follow_speed = 200.0
 
-[node name="FragileFloor2" parent="RevealPhase" unique_id=122823148 instance=ExtResource("7_3afd7")]
-position = Vector2(522, 748)
+[node name="Path2D" type="Path2D" parent="RevealPhase/Saw" unique_id=1022284996]
+curve = SubResource("Curve2D_qi72p")
 
-[node name="FragileFloor3" parent="RevealPhase" unique_id=1564992932 instance=ExtResource("7_3afd7")]
-position = Vector2(640, 748)
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/Saw/Path2D" unique_id=750172567]
+position = Vector2(-1, 9)
+rotation = 3.1385252
+rotates = false
 
-[node name="FragileFloor4" parent="RevealPhase" unique_id=1094839010 instance=ExtResource("7_3afd7")]
-position = Vector2(875, 749)
+[node name="HitboxComponent" type="Area2D" parent="RevealPhase/Saw/Path2D/PathFollow2D" unique_id=158709983]
+script = ExtResource("8_jtqkm")
+metadata/_custom_type_script = "uid://dawrvsynb35q0"
 
-[node name="FragileFloor5" parent="RevealPhase" unique_id=1982043925 instance=ExtResource("7_3afd7")]
-position = Vector2(1195, 749)
+[node name="Sprite2D" type="AnimatedSprite2D" parent="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=2109177370]
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_2h45r")
 
-[node name="FragileFloor6" parent="RevealPhase" unique_id=1873679456 instance=ExtResource("7_3afd7")]
-position = Vector2(1416, 635)
-
-[node name="FragileFloor7" parent="RevealPhase" unique_id=1093557774 instance=ExtResource("7_3afd7")]
-position = Vector2(1220, 510)
-
-[node name="FragileFloor8" parent="RevealPhase" unique_id=1683743876 instance=ExtResource("7_3afd7")]
-position = Vector2(1009, 429)
-
-[node name="FragileFloor9" parent="RevealPhase" unique_id=529773432 instance=ExtResource("7_3afd7")]
-position = Vector2(768, 358)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=562379580]
+scale = Vector2(4.14, 4.14)
+shape = SubResource("CircleShape2D_3hgsd")
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
 modulate = Color(1, 1, 1, 0)
@@ -208,3 +248,14 @@ stretch_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("10_bbaia")]
+
+[node name="ClippingMasks" type="Node" parent="PlayerUi" unique_id=2106346857]
+
+[node name="ClippingMask" parent="PlayerUi/ClippingMasks" unique_id=1954868315 instance=ExtResource("11_khw7q")]
+offset_left = 44.0
+offset_top = 91.0
+offset_right = 94.0
+offset_bottom = 141.0
+max_area = 10000.0
+
+[connection signal="area_entered" from="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
