@@ -17,6 +17,7 @@ func _ready() -> void:
 	player.can_move = false
 	ready_button.pressed.connect(_on_ready_pressed)
 	reset_all_mask_editing()
+	GameManager.current_level = self
 	GameManager.current_level_index = level_number
 
 func _on_ready_pressed() -> void:
