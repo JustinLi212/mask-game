@@ -5,7 +5,7 @@
 
 [node name="Settings" type="CanvasLayer" unique_id=1902933633]
 process_mode = 3
-layer = 10
+layer = 21
 
 [node name="SettingsMenu" type="Control" parent="." unique_id=949082075]
 layout_mode = 3

@@ -6,8 +6,10 @@ extends TextureRect
 @onready var label_3: Label = $Label3
 @onready var level_time_label: Label = $LevelTime
 
+
 func _ready() -> void:
 	hide()
+	tree_exited.connect(func(): GameManager.is_on_win_screen = false)
 	GameManager.level_finish.connect(on_win)
 
 func pulse(item):
@@ -20,6 +22,7 @@ func spin(item):
 	tween.tween_property(item, "rotation_degrees", 360.0, 2.0).as_relative()
 
 func on_win():
+	GameManager.is_on_win_screen = true
 	show()
 	pulse(label)
 	pulse(label_2)

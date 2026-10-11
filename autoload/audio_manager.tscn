@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bmtclfad4fjbo" path="res://autoload/audio_manager.gd" id="1_u6vuv"]
 
 [node name="AudioManager" type="Node" unique_id=1722872485]
+process_mode = 3
 script = ExtResource("1_u6vuv")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1459769568]

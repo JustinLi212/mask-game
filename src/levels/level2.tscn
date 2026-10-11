@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="9_k2dq7"]
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="10_k2dq7"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k2dq7"]
+size = Vector2(146, 1046)
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
 
@@ -152,6 +155,18 @@ offset_right = 1618.0
 offset_bottom = 931.0
 texture = ExtResource("2_hxa2t")
 stretch_mode = 1
+
+[node name="WorldBounds" type="RigidBody2D" parent="." unique_id=1361368633]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds" unique_id=769709682]
+position = Vector2(-51, 430)
+shape = SubResource("RectangleShape2D_k2dq7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldBounds" unique_id=1939190577]
+position = Vector2(1648, 433)
+shape = SubResource("RectangleShape2D_k2dq7")
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_f08ra")]
 z_index = 10

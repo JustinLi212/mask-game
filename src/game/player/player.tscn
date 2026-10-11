@@ -5,9 +5,11 @@
 [ext_resource type="Script" uid="uid://bqp55co6is8ak" path="res://src/game/player/hurtbox_component.gd" id="3_mf2ua"]
 [ext_resource type="Texture2D" uid="uid://cgl2g5kctpjja" path="res://art/player/descend_Sheet.png" id="4_o822w"]
 [ext_resource type="Texture2D" uid="uid://denbx5b4fj4kw" path="res://art/player/death_sheet.png" id="4_yxoci"]
-[ext_resource type="Texture2D" uid="uid://cmnb1g6u7mya3" path="res://art/player/idle_Sheet.png" id="6_o822w"]
+[ext_resource type="Texture2D" uid="uid://cmnb1g6u7mya3" path="res://art/player/idle_sheet.png" id="6_o822w"]
 [ext_resource type="Texture2D" uid="uid://cj6bw7bg4ygon" path="res://art/player/jump_Sheet.png" id="6_x42xx"]
 [ext_resource type="Texture2D" uid="uid://cc5vfsy6la8ti" path="res://art/player/walk_sheet.png" id="7_l271a"]
+[ext_resource type="Texture2D" uid="uid://53tr6lexmxr2" path="res://art/player/win_start_sheet.png" id="8_t8tym"]
+[ext_resource type="Texture2D" uid="uid://dg3q521qrgg0i" path="res://art/player/win_wiggle_sheet.png" id="9_g7k81"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tsmfw"]
 size = Vector2(80, 80)
@@ -126,6 +128,38 @@ region = Rect2(110, 0, 110, 110)
 [sub_resource type="AtlasTexture" id="AtlasTexture_5shm8"]
 atlas = ExtResource("6_x42xx")
 region = Rect2(220, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qmy7"]
+atlas = ExtResource("8_t8tym")
+region = Rect2(0, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3xhp"]
+atlas = ExtResource("8_t8tym")
+region = Rect2(110, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hwkm"]
+atlas = ExtResource("8_t8tym")
+region = Rect2(220, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvdpb"]
+atlas = ExtResource("8_t8tym")
+region = Rect2(330, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfu6k"]
+atlas = ExtResource("9_g7k81")
+region = Rect2(0, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16hq7"]
+atlas = ExtResource("9_g7k81")
+region = Rect2(110, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya7eq"]
+atlas = ExtResource("9_g7k81")
+region = Rect2(220, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ffs"]
+atlas = ExtResource("9_g7k81")
+region = Rect2(330, 0, 110, 110)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o822w"]
 atlas = ExtResource("7_l271a")
@@ -267,6 +301,40 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_6qmy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3xhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hwkm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvdpb")
+}],
+"loop": 0,
+"name": &"victory_start",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfu6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16hq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya7eq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ffs")
+}],
+"loop": 1,
+"name": &"victory_wiggle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_o822w")
 }, {
 "duration": 1.0,
@@ -312,9 +380,7 @@ shape = SubResource("RectangleShape2D_2h45r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=998160741]
 sprite_frames = SubResource("SpriteFrames_2h45r")
-animation = &"death"
+animation = &"victory_wiggle"
 autoplay = "idle"
-frame = 14
-frame_progress = 1.0
 
 [connection signal="area_entered" from="HurtboxComponent" to="HurtboxComponent" method="_on_area_entered"]
