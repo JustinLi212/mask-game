@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://cffghudwxib1q"]
+
+[ext_resource type="Texture2D" uid="uid://nqrvttlataqs" path="res://art/mask_sheet.png" id="1_8b6fs"]
+[ext_resource type="Script" uid="uid://c3iaejn8rpx7r" path="res://src/game/clipping_mask/clipping_mask.gd" id="2_4e8s8"]
+[ext_resource type="Texture2D" uid="uid://dwyklsj67r1r5" path="res://art/my_beautiful_square.png" id="3_4e8s8"]
+
+[sub_resource type="Animation" id="Animation_b0qmb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 48, 48)]
+}
+
+[sub_resource type="Animation" id="Animation_oilhy"]
+resource_name = "scribble"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 48, 48), Rect2(48, 0, 48, 48)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1rsgv"]
+_data = {
+&"RESET": SubResource("Animation_b0qmb"),
+&"scribble": SubResource("Animation_oilhy")
+}
+
+[node name="ClippingMask" type="NinePatchRect" unique_id=1954868315]
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("1_8b6fs")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("2_4e8s8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=670638191]
+libraries/ = SubResource("AnimationLibrary_1rsgv")
+autoplay = &"scribble"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=239092161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="MoveHandle" type="Control" parent="MarginContainer" unique_id=251536714]
+layout_mode = 2
+mouse_default_cursor_shape = 13
+
+[node name="Handles" type="Control" parent="." unique_id=162356701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ResizeHandle" type="Control" parent="Handles" unique_id=1274201977]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 12
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2104027553]
+position = Vector2(24, 24)
+scale = Vector2(48, 48)
+texture = ExtResource("3_4e8s8")
+
+[connection signal="gui_input" from="MarginContainer/MoveHandle" to="." method="_on_move_handle_gui_input"]
+[connection signal="gui_input" from="Handles/ResizeHandle" to="." method="_on_resize_handle_gui_input"]

@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://06nth71lnv64"
 EventBus="*uid://cxsbhbyarx5wb"
-AudioManager="*uid://bmtclfad4fjbo"
+AudioManager="*uid://dtsygrd0oxa6w"
 
 [display]
 
