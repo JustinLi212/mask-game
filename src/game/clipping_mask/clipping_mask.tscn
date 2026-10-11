@@ -75,7 +75,7 @@ atlas = ExtResource("4_xm1qg")
 region = Rect2(0, 0, 50, 50)
 
 [node name="ClippingMask" type="NinePatchRect" unique_id=1954868315]
-z_index = 9
+z_index = 10
 custom_minimum_size = Vector2(50, 50)
 offset_right = 48.0
 offset_bottom = 48.0
@@ -113,6 +113,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=1179450177]
+z_index = 9
 layout_mode = 2
 mouse_filter = 2
 
