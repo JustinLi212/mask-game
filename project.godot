@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://06nth71lnv64"
 EventBus="*uid://cxsbhbyarx5wb"
+AudioManager="*uid://bmtclfad4fjbo"
 
 [display]
 
@@ -32,6 +33,7 @@ mouse_cursor/custom_image_hotspot=Vector2(0, 45)
 
 folder_colors={
 "res://art/": "red",
+"res://audio/": "orange",
 "res://autoload/": "yellow",
 "res://src/": "green"
 }
