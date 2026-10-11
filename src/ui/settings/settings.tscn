@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://d4noimdl3hdid"]
+
+[ext_resource type="Script" uid="uid://8jhhoqxyljpo" path="res://src/ui/settings/settings.gd" id="1_38khj"]
+[ext_resource type="Script" uid="uid://cjorrpss7yvrm" path="res://src/ui/settings/audio_options.gd" id="2_4kn22"]
+
+[node name="Settings" type="CanvasLayer" unique_id=1902933633]
+process_mode = 3
+
+[node name="SettingsMenu" type="Control" parent="." unique_id=949082075]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_38khj")
+
+[node name="AudioOptions" type="Control" parent="SettingsMenu" unique_id=905544459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_4kn22")
+
+[node name="SettingsTitle" type="Label" parent="SettingsMenu/AudioOptions" unique_id=397539940]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -164.0
+offset_top = 98.0
+offset_right = 164.0
+offset_bottom = 167.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsMenu/AudioOptions" unique_id=1023018946]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="MasterTitle" type="Label" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1141865704]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 30
+text = "Master"
+horizontal_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=2027961526]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="MusicTitle" type="Label" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=895890139]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 30
+text = "Music"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1673388888]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="SFXTitle" type="Label" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1806063246]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 30
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1671523535]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="BackButton" type="Button" parent="SettingsMenu/AudioOptions" unique_id=1914755048]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = -113.0
+offset_right = 101.0
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Back"
+
+[connection signal="mouse_exited" from="SettingsMenu/AudioOptions/VBoxContainer/MasterSlider" to="." method="_on_master_slider_mouse_exited"]
+[connection signal="mouse_exited" from="SettingsMenu/AudioOptions/VBoxContainer/MusicSlider" to="." method="_on_music_slider_mouse_exited"]
+[connection signal="mouse_exited" from="SettingsMenu/AudioOptions/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_mouse_exited"]

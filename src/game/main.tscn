@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://c3hmsdy6vfdy2"]
+
+[ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_fyndt"]
+[ext_resource type="PackedScene" uid="uid://dffybdr88ls8y" path="res://src/game/wall.tscn" id="1_gh0ne"]
+[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="2_5q4o7"]
+[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="3_5q4o7"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/countdown_timer.tscn" id="4_3cfgd"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="5_fyndt"]
+[ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_rlaii"]
+[ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/game/fragile_floor/fragile_floor.tscn" id="6_5mrjc"]
+[ext_resource type="Texture2D" uid="uid://vwjkm045q7vc" path="res://art/circle.svg" id="8_mgm53"]
+[ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="9_kf8lf"]
+[ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="9_uewes"]
+
+[node name="Main" type="Node2D" unique_id=156285059]
+script = ExtResource("1_fyndt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=796313655]
+offset_right = 1280.0
+offset_bottom = 720.0
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." unique_id=1530872731 instance=ExtResource("2_5q4o7")]
+position = Vector2(726, 612)
+scale = Vector2(0.5, 0.5)
+
+[node name="RevealPhase" type="Node2D" parent="." unique_id=59003391]
+
+[node name="Walls" type="Node2D" parent="RevealPhase" unique_id=845341108]
+position = Vector2(459, 264)
+scale = Vector2(0.6054499, 0.5968894)
+
+[node name="Wall" parent="RevealPhase/Walls" unique_id=488769051 instance=ExtResource("1_gh0ne")]
+position = Vector2(105.70648, 665.11487)
+scale = Vector2(11.175655, 0.28206974)
+
+[node name="Wall4" parent="RevealPhase/Walls" unique_id=472829003 instance=ExtResource("1_gh0ne")]
+position = Vector2(859, 544)
+scale = Vector2(1.0025111, -0.27826837)
+
+[node name="Wall8" parent="RevealPhase/Walls" unique_id=1202597557 instance=ExtResource("1_gh0ne")]
+position = Vector2(1120, 673)
+scale = Vector2(1.3292906, -0.27826837)
+
+[node name="Wall9" parent="RevealPhase/Walls" unique_id=1796404082 instance=ExtResource("1_gh0ne")]
+position = Vector2(621.0258, 306.58948)
+scale = Vector2(0.84452844, 0.82468486)
+
+[node name="Wall13" parent="RevealPhase/Walls" unique_id=1687623509 instance=ExtResource("1_gh0ne")]
+position = Vector2(-335.2878, -75.39084)
+scale = Vector2(0.84452844, 0.82468486)
+
+[node name="Wall14" parent="RevealPhase/Walls" unique_id=508813674 instance=ExtResource("1_gh0ne")]
+position = Vector2(-592.94745, 110.573265)
+scale = Vector2(0.84452844, 0.82468486)
+
+[node name="Wall12" parent="RevealPhase/Walls" unique_id=1042334166 instance=ExtResource("1_gh0ne")]
+position = Vector2(533.48755, -110.57324)
+scale = Vector2(6.9890165, 0.81542593)
+
+[node name="Wall10" parent="RevealPhase/Walls" unique_id=1372069727 instance=ExtResource("1_gh0ne")]
+position = Vector2(-41.29158, 313.2909)
+scale = Vector2(4.7648506, 0.83314323)
+
+[node name="Wall5" parent="RevealPhase/Walls" unique_id=558942305 instance=ExtResource("1_gh0ne")]
+position = Vector2(973, 428)
+scale = Vector2(1.0025111, -0.27826837)
+
+[node name="Wall2" parent="RevealPhase/Walls" unique_id=220629417 instance=ExtResource("1_gh0ne")]
+position = Vector2(807, 606)
+scale = Vector2(0.2505586, 1.1475146)
+
+[node name="Wall6" parent="RevealPhase/Walls" unique_id=562145440 instance=ExtResource("1_gh0ne")]
+position = Vector2(1210.6699, 209.41904)
+scale = Vector2(0.2505586, 7.548265)
+
+[node name="Wall3" parent="RevealPhase/Walls" unique_id=1013923373 instance=ExtResource("1_gh0ne")]
+position = Vector2(917, 484)
+scale = Vector2(0.2505586, 1.1475146)
+
+[node name="Wall7" parent="RevealPhase/Walls" unique_id=308852943 instance=ExtResource("1_gh0ne")]
+position = Vector2(1032, 549)
+scale = Vector2(0.2505586, 2.0971837)
+
+[node name="Spikes" type="Node2D" parent="RevealPhase" unique_id=870336369]
+
+[node name="Spike" parent="RevealPhase/Spikes" unique_id=33286673 instance=ExtResource("3_5q4o7")]
+position = Vector2(436, 379)
+
+[node name="Spike3" parent="RevealPhase/Spikes" unique_id=60184945 instance=ExtResource("3_5q4o7")]
+position = Vector2(786, 126)
+
+[node name="Goal" parent="RevealPhase" unique_id=1702234125 instance=ExtResource("5_rlaii")]
+position = Vector2(1012, 127)
+
+[node name="FragileFloor" parent="RevealPhase" unique_id=1116287158 instance=ExtResource("6_5mrjc")]
+position = Vector2(109, 532)
+
+[node name="DrawPhase" type="CanvasLayer" parent="." unique_id=547875431]
+
+[node name="DrawTexture" type="TextureRect" parent="DrawPhase" unique_id=1421446197]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.99895555)
+script = ExtResource("5_fyndt")
+
+[node name="ColorOptions" type="MarginContainer" parent="DrawPhase" unique_id=779200307]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_right = 210.0
+grow_vertical = 0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DrawPhase/ColorOptions" unique_id=496395580]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BlackButton" type="TextureButton" parent="DrawPhase/ColorOptions/HBoxContainer" unique_id=462555677]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = ExtResource("8_mgm53")
+texture_pressed = ExtResource("8_mgm53")
+texture_hover = ExtResource("8_mgm53")
+texture_click_mask = ExtResource("9_uewes")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ColorOptions/HBoxContainer/BlackButton" unique_id=1620801728]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "1"
+horizontal_alignment = 1
+
+[node name="RedButton" type="TextureButton" parent="DrawPhase/ColorOptions/HBoxContainer" unique_id=99945906]
+self_modulate = Color(1, 0, 0, 1)
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = ExtResource("8_mgm53")
+texture_pressed = ExtResource("8_mgm53")
+texture_hover = ExtResource("8_mgm53")
+texture_click_mask = ExtResource("9_uewes")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ColorOptions/HBoxContainer/RedButton" unique_id=583852869]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "2"
+horizontal_alignment = 1
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1350818903]
+
+[node name="PauseMenu" parent="UI" unique_id=2018733302 instance=ExtResource("9_kf8lf")]
+visible = false
+
+[node name="CountdownTimer" parent="UI" unique_id=279986493 instance=ExtResource("4_3cfgd")]
+
+[node name="Panel" type="Panel" parent="UI" unique_id=496286285]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 17.0
+offset_right = -19.0
+offset_bottom = 70.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel" unique_id=1948695075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="DeathCounter" type="Label" parent="UI/Panel/MarginContainer" unique_id=2076866195]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Deaths: 0"
+horizontal_alignment = 1
+
+[connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
+[connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlackButton" to="DrawPhase/DrawTexture" method="_on_black_button_pressed"]
+[connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/RedButton" to="DrawPhase/DrawTexture" method="_on_red_button_pressed"]
