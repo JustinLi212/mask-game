@@ -8,4 +8,3 @@ func _on_body_entered(body: Node2D) -> void:
 		set_deferred("monitoring", false)
 		print("triggered goal")
 		GameManager.level_finish.emit()
-		#GameManager.next_level()

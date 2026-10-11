@@ -22,6 +22,8 @@ func _ready() -> void:
 	GameManager.current_level.update_ui()
 
 func _on_ready_pressed() -> void:
+	toggle_visible_draw_ui()
+	
 	print("Started platformer phase")
 	ready_button.release_focus()
 	var tween = create_tween()
@@ -45,3 +47,10 @@ func reset_all_mask_editing() -> void:
 	for mask: ClippingMask in clipping_masks.get_children():
 		mask.movable = mask.original_movable
 		mask.scalable = mask.original_scalable
+
+func toggle_visible_draw_ui():
+	var vis = $PlayerUi/DrawPhase/ColorOptions.visible
+	
+	$PlayerUi/DrawPhase/ColorOptions.visible = !vis
+	$PlayerUi/DrawPhase/InkBar.visible = !vis
+	$PlayerUi/DrawPhase/HBoxContainer.visible = !vis
