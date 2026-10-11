@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dtsygrd0oxa6w"]
 
 [ext_resource type="Script" uid="uid://bmtclfad4fjbo" path="res://autoload/audio_manager.gd" id="1_u6vuv"]
+[ext_resource type="AudioStream" uid="uid://ea32bx6m0cfe" path="res://audio/music/ambience.mp3" id="2_mf8l3"]
 
 [node name="AudioManager" type="Node" unique_id=1722872485]
 process_mode = 3
@@ -8,3 +9,11 @@ script = ExtResource("1_u6vuv")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1459769568]
 bus = &"Music"
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="." unique_id=745194964]
+stream = ExtResource("2_mf8l3")
+autoplay = true
+bus = &"Ambience"
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="." unique_id=927014563]
+bus = &"SFX"

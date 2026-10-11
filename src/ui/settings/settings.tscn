@@ -5,7 +5,7 @@
 
 [node name="Settings" type="CanvasLayer" unique_id=1902933633]
 process_mode = 3
-layer = 21
+layer = 20
 
 [node name="SettingsMenu" type="Control" parent="." unique_id=949082075]
 layout_mode = 3
@@ -25,15 +25,29 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_4kn22")
 
+[node name="TextureRect" type="ColorRect" parent="SettingsMenu/AudioOptions" unique_id=1626724038]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -197.0
+offset_top = -144.0
+offset_right = 197.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="SettingsTitle" type="Label" parent="SettingsMenu/AudioOptions" unique_id=397539940]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -164.0
-offset_top = 114.0
-offset_right = 164.0
-offset_bottom = 183.0
+offset_left = -179.0
+offset_top = 215.0
+offset_right = 179.0
+offset_bottom = 284.0
 grow_horizontal = 2
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -50,12 +64,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -150.0
-offset_top = -60.0
+offset_top = -66.5
 offset_right = 150.0
-offset_bottom = 60.0
+offset_bottom = 204.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 5
 
 [node name="MasterTitle" type="Label" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1141865704]
 layout_mode = 2
@@ -96,6 +110,21 @@ text = "SFX"
 horizontal_alignment = 1
 
 [node name="SFXSlider" type="HSlider" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1671523535]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="AmbienceTitle" type="Label" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1280294652]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Ambience"
+horizontal_alignment = 1
+
+[node name="AmbienceSlider" type="HSlider" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=88178278]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 1.0

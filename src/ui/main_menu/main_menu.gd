@@ -10,6 +10,7 @@ extends CanvasLayer
 @onready var thankyou_brandon: Label = $ThankyouBrandon
 
 func _ready() -> void:
+	GameManager.is_in_draw_phase = false
 	get_tree().paused = false
 	GameTimer.stop_timer()
 	GameTimer.reset_timer()
