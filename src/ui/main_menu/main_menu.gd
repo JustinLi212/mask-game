@@ -34,7 +34,7 @@ func _show_settings_screen() -> void:
 	settings_screen.show()
 
 func _on_start_pressed() -> void:
-	GameManager.load_level(1)
+	GameManager.load_level(0)
 
 func _on_select_level_pressed() -> void:
 	get_tree().change_scene_to_file("res://src/ui/level_select/level_select.tscn")
