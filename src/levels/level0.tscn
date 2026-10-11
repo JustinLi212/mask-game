@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="8_ais8a"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="9_jdw0g"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="10_pjfko"]
-[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/countdown_timer.tscn" id="11_4lwtx"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/game_timer.tscn" id="11_4lwtx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
@@ -154,7 +154,7 @@ texture = ExtResource("2_y7f8e")
 stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_1yr24")]
-position = Vector2(147, 362)
+position = Vector2(147, 372)
 scale = Vector2(0.7, 0.7)
 
 [node name="DrawPhase" type="CanvasLayer" parent="." unique_id=104851799]
@@ -239,6 +239,41 @@ theme_override_font_sizes/font_size = 48
 text = "2"
 horizontal_alignment = 1
 
+[node name="ReadyButton" type="TextureButton" parent="DrawPhase" unique_id=2052874569]
+self_modulate = Color(0, 0.6745098, 0, 1)
+custom_minimum_size = Vector2(110, 110)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -110.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("5_x6n5v")
+texture_pressed = ExtResource("5_x6n5v")
+texture_hover = ExtResource("5_x6n5v")
+texture_click_mask = ExtResource("6_cfd6o")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ReadyButton" unique_id=1874410415]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Go"
+horizontal_alignment = 1
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
 position = Vector2(800, 450)
 zoom = Vector2(0.8, 0.8)
@@ -254,7 +289,7 @@ tile_set = SubResource("TileSet_yf5fn")
 [node name="PauseMenu" parent="UI" unique_id=2018733302 instance=ExtResource("10_pjfko")]
 visible = false
 
-[node name="CountdownTimer" parent="UI" unique_id=279986493 instance=ExtResource("11_4lwtx")]
+[node name="GameTimer" parent="UI" unique_id=279986493 instance=ExtResource("11_4lwtx")]
 
 [node name="Panel" type="Panel" parent="UI" unique_id=1396277341]
 anchors_preset = 1
@@ -283,5 +318,18 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Deaths: 0"
 horizontal_alignment = 1
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1943083456]
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+copy_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="BackBufferCopy" unique_id=701403166]
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 1618.0
+offset_bottom = 976.0
+texture = ExtResource("2_y7f8e")
+stretch_mode = 1
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]

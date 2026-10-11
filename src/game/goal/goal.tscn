@@ -12,6 +12,7 @@ region = Rect2(560, 320, 80, 80)
 [node name="Goal" type="Node2D" unique_id=1702234125]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1960930308]
+z_index = 6
 texture_filter = 1
 texture = SubResource("AtlasTexture_tv7sl")
 
