@@ -6,6 +6,7 @@ extends TextureRect
 @onready var label_3: Label = $Label3
 @onready var level_time_label: Label = $LevelTime
 
+
 func _ready() -> void:
 	hide()
 	tree_exited.connect(func(): GameManager.is_on_win_screen = false)

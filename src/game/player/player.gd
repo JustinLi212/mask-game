@@ -72,11 +72,11 @@ func _on_died() -> void:
 	GameManager.death_counter += 1
 	GameManager.current_level.update_ui()
 	GameManager.current_level.reset_objects()
-	set_physics_process(false)
+	can_move = false
 	animated_sprite_2d.play("death")
 	await animated_sprite_2d.animation_finished
 	animated_sprite_2d.play("idle")
-	set_physics_process(true)
+	can_move = true
 	global_position = GameManager.last_checkpoint_position
 
 func _get_tile_friction() -> float:
@@ -93,3 +93,11 @@ func _get_tile_friction() -> float:
 	if data:
 		return data.get_custom_data("friction")
 	return 1
+
+
+func win() -> void:
+	print("starting victory anim")
+	animated_sprite_2d.play("victory_start")
+	await animated_sprite_2d.animation_finished
+	print("starting victory wiggle")
+	animated_sprite_2d.play("victory_wiggle")

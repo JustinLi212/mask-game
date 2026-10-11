@@ -92,7 +92,7 @@ func _on_gui_input(event):
 		
 		last_draw_pos = event.position
 
-
+	
 func _on_black_button_pressed() -> void:
 	change_to_color(colors.black)
 

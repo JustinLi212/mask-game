@@ -49,4 +49,4 @@ func restart_level() -> void:
 	get_tree().reload_current_scene.call_deferred()
 
 func set_pause_state() -> void:
-	get_tree().paused = is_paused or is_on_win_screen
+	get_tree().paused = is_paused
