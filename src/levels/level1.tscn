@@ -274,6 +274,7 @@ position = Vector2(800, 450)
 zoom = Vector2(0.8, 0.8)
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1320143221]
+modulate = Color(1, 1, 1, 0)
 z_index = 5
 copy_mode = 2
 
