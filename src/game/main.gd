@@ -1,10 +1,10 @@
 extends Node2D
 
-@onready var game_timer = $UI/GameTimer
+@onready var game_timer = $PlayerUi/GameTimer
 @onready var reveal_phase = $RevealPhase
-@onready var draw_phase: CanvasLayer = $DrawPhase
-@onready var death_counter: Label = $UI/Panel/MarginContainer/DeathCounter
-@onready var ready_button: TextureButton = $DrawPhase/ReadyButton
+@onready var draw_phase: CanvasLayer = $PlayerUi/DrawPhase
+@onready var death_counter: Label = $PlayerUi/Panel/MarginContainer/DeathCounter
+@onready var ready_button: TextureButton = $PlayerUi/DrawPhase/ReadyButton
 @onready var player: Player = $Player
 
 # Called when the node enters the scene tree for the first time.

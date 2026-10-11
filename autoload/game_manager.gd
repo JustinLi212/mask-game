@@ -4,8 +4,9 @@ extends Node
 var death_counter: int = 0
 
 var levels: Array[String] = [
-	^"res://src/game/wall.tscn",
-	
+	"res://src/levels/level0.tscn",
+	"res://src/levels/level1.tscn",
+	"res://src/levels/level2.tscn",
 ]
 
 var current_level_index: int = 0

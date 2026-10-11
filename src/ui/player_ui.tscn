@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://cwxeo6y8sb5qb"]
+
+[ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="1_xl7ia"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/game_timer.tscn" id="2_08fqo"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="3_718lc"]
+[ext_resource type="Texture2D" uid="uid://niar50iiq0on" path="res://art/black_color.png" id="4_igj54"]
+[ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="5_kliah"]
+[ext_resource type="Texture2D" uid="uid://8dnowi2r31tl" path="res://art/red_color.png" id="6_uijo1"]
+[ext_resource type="Texture2D" uid="uid://dns3puwtnm5t4" path="res://art/ink_tube_empty_ui.png" id="7_56bu0"]
+[ext_resource type="Texture2D" uid="uid://bl2f6dt04npk7" path="res://art/ink_tube_ui.png" id="8_qs46b"]
+[ext_resource type="Texture2D" uid="uid://sams7elh0dan" path="res://art/ink_tube_full_ui.png" id="9_jousw"]
+[ext_resource type="Texture2D" uid="uid://vwjkm045q7vc" path="res://art/circle.svg" id="10_0ddsw"]
+
+[node name="PlayerUi" type="CanvasLayer" unique_id=184771437]
+
+[node name="PauseMenu" parent="." unique_id=2018733302 instance=ExtResource("1_xl7ia")]
+visible = false
+
+[node name="GameTimer" parent="." unique_id=279986493 instance=ExtResource("2_08fqo")]
+
+[node name="Panel" type="Panel" parent="." unique_id=1415424333]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 17.0
+offset_right = -19.0
+offset_bottom = 70.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=595131723]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="DeathCounter" type="Label" parent="Panel/MarginContainer" unique_id=373317024]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Deaths: 0"
+horizontal_alignment = 1
+
+[node name="DrawPhase" type="CanvasLayer" parent="." unique_id=251752736]
+
+[node name="DrawTexture" type="TextureRect" parent="DrawPhase" unique_id=1973834307]
+anchors_preset = -1
+anchor_top = -0.37083334
+anchor_right = 1.0
+anchor_bottom = 0.99999994
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_718lc")
+max_ink = 1000
+
+[node name="ColorOptions" type="MarginContainer" parent="DrawPhase" unique_id=121345902]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_right = 230.0
+grow_vertical = 0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DrawPhase/ColorOptions" unique_id=1991496525]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BlackButton" type="TextureButton" parent="DrawPhase/ColorOptions/HBoxContainer" unique_id=1159452853]
+self_modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = ExtResource("4_igj54")
+texture_pressed = ExtResource("4_igj54")
+texture_hover = ExtResource("4_igj54")
+texture_click_mask = ExtResource("5_kliah")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ColorOptions/HBoxContainer/BlackButton" unique_id=677322413]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "1"
+horizontal_alignment = 1
+
+[node name="RedButton" type="TextureButton" parent="DrawPhase/ColorOptions/HBoxContainer" unique_id=222350030]
+self_modulate = Color(1, 0, 0, 1)
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = ExtResource("6_uijo1")
+texture_pressed = ExtResource("6_uijo1")
+texture_hover = ExtResource("6_uijo1")
+texture_click_mask = ExtResource("5_kliah")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ColorOptions/HBoxContainer/RedButton" unique_id=1160494364]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "2"
+horizontal_alignment = 1
+
+[node name="InkBar" type="TextureProgressBar" parent="DrawPhase" unique_id=1247410813]
+texture_filter = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = 102.0
+offset_right = -28.0
+offset_bottom = 502.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+max_value = 1000.0
+fill_mode = 3
+texture_under = ExtResource("7_56bu0")
+texture_over = ExtResource("8_qs46b")
+texture_progress = ExtResource("9_jousw")
+
+[node name="ReadyButton" type="TextureButton" parent="DrawPhase" unique_id=2127312986]
+self_modulate = Color(0, 0.6745098, 0, 1)
+custom_minimum_size = Vector2(110, 110)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -110.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("10_0ddsw")
+texture_pressed = ExtResource("10_0ddsw")
+texture_hover = ExtResource("10_0ddsw")
+texture_click_mask = ExtResource("5_kliah")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="DrawPhase/ReadyButton" unique_id=841521162]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Go"
+horizontal_alignment = 1
+
+[connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
