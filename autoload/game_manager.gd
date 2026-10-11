@@ -12,8 +12,18 @@ var levels: Array[String] = [
 	"res://src/levels/level5.tscn",
 ]
 
+var is_paused: bool:
+	set(val):
+		is_paused = val
+		set_pause_state()
+var is_on_win_screen: bool:
+	set(val):
+		is_on_win_screen = val
+		set_pause_state()
+
 var current_level_index: int = 1
 var current_level: Node2D
+var is_in_draw_phase: bool
 
 var last_checkpoint_position: Vector2 = Vector2.ZERO
 
@@ -37,3 +47,6 @@ func restart_level() -> void:
 	last_checkpoint_position = Vector2.ZERO
 	GameTimer.reset_level_timer()
 	get_tree().reload_current_scene.call_deferred()
+
+func set_pause_state() -> void:
+	get_tree().paused = is_paused or is_on_win_screen

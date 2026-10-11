@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GameManager="*uid://06nth71lnv64"
 EventBus="*uid://cxsbhbyarx5wb"
 AudioManager="*uid://dtsygrd0oxa6w"
+InputManager="*uid://bpbcbaj40xntr"
 GameTimer="*uid://dbn02jjbhrr3e"
 
 [display]
@@ -27,7 +28,6 @@ GameTimer="*uid://dbn02jjbhrr3e"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-mouse_cursor/custom_image="uid://cvwwx5e3thlf5"
 
 [file_customization]
 

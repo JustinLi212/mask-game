@@ -12,7 +12,7 @@ extends CanvasLayer
 
 func _ready() -> void:
 	hide()
-	get_tree().paused = false
+	GameManager.is_paused = false
 	
 	resume_button.pressed.connect(_on_resume_pressed)
 	restart_button.pressed.connect(_on_restart_pressed)
@@ -32,9 +32,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle_pause()
 
 func toggle_pause() -> void:
-	var new_pause_state: bool = !get_tree().paused
-	get_tree().paused = new_pause_state
-	visible = new_pause_state
+	GameManager.is_paused = not GameManager.is_paused
+	visible = GameManager.is_paused
 	
 	if visible:
 		_show_pause_screen()
@@ -53,16 +52,16 @@ func _on_resume_pressed() -> void:
 	toggle_pause()
 
 func _on_restart_pressed() -> void:
-	get_tree().paused = false
+	GameManager.is_paused = false
 	GameManager.restart_level()
 
 func _on_settings_pressed() -> void:
 	_show_settings_screen()
 
 func _on_main_menu_pressed() -> void:
-	get_tree().paused = false
+	GameManager.is_paused = false
 	get_tree().change_scene_to_file("res://src/ui/main_menu/main_menu.tscn")
 
 func _on_quit_pressed() -> void:
-	get_tree().paused = false
+	GameManager.is_paused = false
 	get_tree().quit()

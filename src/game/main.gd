@@ -20,6 +20,7 @@ func _ready() -> void:
 	print("Started reveal phase")
 	if AudioManager.current_music != "game":
 		AudioManager.play_music("game")
+	GameManager.is_in_draw_phase = true
 	player.can_move = false
 	ready_button.pressed.connect(_on_ready_pressed)
 	reset_button.pressed.connect(_on_reset_pressed)
@@ -30,6 +31,7 @@ func _ready() -> void:
 
 func _on_ready_pressed() -> void:
 	toggle_visible_draw_ui()
+	GameManager.is_in_draw_phase = false
 	
 	print("Started platformer phase")
 	button_animation_player.play("show_reset")
@@ -47,6 +49,7 @@ func _on_ready_pressed() -> void:
 func _on_reset_pressed() -> void:
 	print("Resetting")
 	toggle_visible_draw_ui()
+	GameManager.is_in_draw_phase = true
 	
 	_3d_reset_button.press()
 	button_animation_player.play("show_ready")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvwwx5e3thlf5"
-path="res://.godot/imported/Mouse_Cursor.png-b7ffe126dfc446211de2cab129a6f700.ctex"
+uid="uid://cpuepat83sg7s"
+path="res://.godot/imported/mouse_cursor_sheet.png-442e670711f71a4a5d46f36ebd9848cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Mouse_Cursor.png"
-dest_files=["res://.godot/imported/Mouse_Cursor.png-b7ffe126dfc446211de2cab129a6f700.ctex"]
+source_file="res://art/cursor/mouse_cursor_sheet.png"
+dest_files=["res://.godot/imported/mouse_cursor_sheet.png-442e670711f71a4a5d46f36ebd9848cf.ctex"]
 
 [params]
 
