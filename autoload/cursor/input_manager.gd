@@ -3,7 +3,7 @@ extends CanvasLayer
 var cursor_size := Vector2i()
 var hotspots: Dictionary[String, Vector2] = {
 	"mouse": Vector2(20, 20),
-	"brush": Vector2(20, -20),
+	"brush": Vector2(0, 45),
 }
 
 var cursor_images: Dictionary[String, Image] = {
@@ -18,17 +18,17 @@ var regions: Array[Rect2] = [
 ]
 
 @onready var timer: Timer = $Timer
-var current_mouse: Image
+var current_mouse: Image = cursor_images.get("brush")
 var current_hotspot: Vector2
 var frame: int = 0
 
 func _ready() -> void:
 	timer.timeout.connect(_on_timer_timeout)
-	Input.set_custom_mouse_cursor(cursor_images.mouse.get_region(regions[frame]))
+	Input.set_custom_mouse_cursor(current_mouse.get_region(regions[frame]))
 
 
 func _process(_delta: float) -> void:
-	if GameManager.is_in_draw_phase:
+	if GameManager.is_in_draw_phase and not GameManager.is_paused:
 		current_mouse = cursor_images.get("brush")
 		current_hotspot = hotspots.get("brush")
 	else:
@@ -44,6 +44,6 @@ func _on_timer_timeout() -> void:
 func update_mouse_image() -> void:
 	Input.set_custom_mouse_cursor(
 		current_mouse.get_region(regions[frame]), 
-		0,
+		Input.CursorShape.CURSOR_ARROW,
 		current_hotspot
 	)

@@ -200,8 +200,6 @@ _data = {
 
 [node name="PauseMenu" parent="." unique_id=2018733302 instance=ExtResource("1_xl7ia")]
 
-[node name="GameTimer" parent="." unique_id=279986493 instance=ExtResource("2_08fqo")]
-
 [node name="Panel" type="Panel" parent="." unique_id=1415424333]
 anchors_preset = 1
 anchor_left = 1.0

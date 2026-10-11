@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqdhlxl477vtc" path="res://autoload/cursor/input_manager.gd" id="3_kkh08"]
 
 [node name="InputManager" type="CanvasLayer" unique_id=1245712960]
+process_mode = 3
 script = ExtResource("3_kkh08")
 
 [node name="Timer" type="Timer" parent="." unique_id=588775209]
