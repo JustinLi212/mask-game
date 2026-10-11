@@ -11,6 +11,8 @@ extends TextureRect
 		ink_remaining = clampi(value, 0, max_ink)
 		if ink_bar:
 			ink_bar.value = ink_remaining
+			
+@export var max_history := 10
 
 var colors: Dictionary[String, Color] = {
 	"black": Color.BLACK,
@@ -23,7 +25,7 @@ var last_draw_pos: Vector2
 var brush_size: int = 10
 var brush_icon = preload("uid://vwjkm045q7vc")
 var brush_color = colors.black
-
+var history: Array[Dictionary] = []
 
 func _ready() -> void:
 	setup_texture()
@@ -49,6 +51,7 @@ func _on_gui_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		# Mouse click/unclick - start/stop drawing.
 		if event.pressed and ink_remaining > 0:
+			save_line()
 			drawing = true
 			last_draw_pos = event.position
 		else: 
@@ -96,3 +99,31 @@ func _on_black_button_pressed() -> void:
 
 func _on_red_button_pressed() -> void:
 	brush_color = colors.red
+
+func save_line():
+	var line: Image = texture.get_image()
+	history.append({
+		"image": line,
+		"ink": ink_remaining
+	})
+	
+	if history.size() > max_history:
+		history.pop_front()
+	
+func undo_line():
+	if history.is_empty():
+		return
+	
+	drawing = false
+	erasing = false
+	
+	var state = history.pop_back()
+	var line: Image = state.image
+
+	ink_remaining = state.ink
+	
+	var restore := DrawableTexture2D.new()
+	restore.setup(line.get_width(), line.get_height(), DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT)
+	var brush := ImageTexture.create_from_image(line)
+	restore.blit_rect(Rect2i(0,0, line.get_width(), line.get_height()), brush)
+	texture = restore

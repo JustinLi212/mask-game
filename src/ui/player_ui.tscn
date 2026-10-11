@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://sams7elh0dan" path="res://art/ink_tube_full_ui.png" id="9_jousw"]
 [ext_resource type="Texture2D" uid="uid://cdse084po3eqi" path="res://art/GO.png" id="10_08fqo"]
 [ext_resource type="Texture2D" uid="uid://djcmdgb7eyr13" path="res://art/GO_pressed.png" id="11_718lc"]
+[ext_resource type="Texture2D" uid="uid://dnbyu718q0oqy" path="res://art/undo.png" id="11_igj54"]
 
 [node name="PlayerUi" type="CanvasLayer" unique_id=184771437]
 
@@ -155,19 +156,30 @@ texture_under = ExtResource("7_56bu0")
 texture_over = ExtResource("8_qs46b")
 texture_progress = ExtResource("9_jousw")
 
-[node name="ReadyButton" type="TextureButton" parent="DrawPhase" unique_id=2127312986]
-custom_minimum_size = Vector2(110, 110)
+[node name="HBoxContainer" type="HBoxContainer" parent="DrawPhase" unique_id=244715358]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -142.0
-offset_top = -134.0
-offset_right = -32.0
-offset_bottom = -24.0
+offset_left = -279.0
+offset_top = -128.0
+offset_right = -29.0
+offset_bottom = -18.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_constants/separation = 30
+
+[node name="UndoButton" type="TextureButton" parent="DrawPhase/HBoxContainer" unique_id=919071593]
+texture_filter = 1
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = ExtResource("11_igj54")
+stretch_mode = 4
+
+[node name="ReadyButton" type="TextureButton" parent="DrawPhase/HBoxContainer" unique_id=2127312986]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
 texture_normal = ExtResource("10_08fqo")
 texture_pressed = ExtResource("11_718lc")
 texture_hover = ExtResource("10_08fqo")
@@ -177,3 +189,4 @@ stretch_mode = 4
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlackButton" to="DrawPhase/DrawTexture" method="_on_black_button_pressed"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/RedButton" to="DrawPhase/DrawTexture" method="_on_red_button_pressed"]
+[connection signal="pressed" from="DrawPhase/HBoxContainer/UndoButton" to="DrawPhase/DrawTexture" method="undo_line"]
