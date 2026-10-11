@@ -24,6 +24,8 @@ var brush_size: int = 10
 var brush_icon = preload("uid://vwjkm045q7vc")
 var brush_color = colors.black
 
+var ink_bar_color_tween: Tween
+
 
 func _ready() -> void:
 	setup_texture()
@@ -97,4 +99,7 @@ func _on_blue_button_pressed() -> void:
 
 func change_to_color(color: Color) -> void:
 	brush_color = color
-	ink_bar.tint_progress = color
+	if ink_bar_color_tween and ink_bar_color_tween.is_running():
+		ink_bar_color_tween.kill()
+	ink_bar_color_tween = create_tween()
+	ink_bar_color_tween.tween_property(ink_bar, "tint_progress", color, 0.3)
