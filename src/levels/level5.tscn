@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_fhg7a"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="3_ynbao"]
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="4_m37tw"]
-[ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="4_ynbao"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_kchfs"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="6_fhu77"]
 [ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="7_fhg7a"]
@@ -244,8 +243,6 @@ z_index = 10
 position = Vector2(125.00003, 125.00006)
 scale = Vector2(0.7, 0.7)
 
-[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("4_ynbao")]
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
 position = Vector2(800, 450)
 zoom = Vector2(0.8, 0.8)
@@ -253,7 +250,7 @@ zoom = Vector2(0.8, 0.8)
 [node name="RevealPhase" type="Node2D" parent="." unique_id=1458175613]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="RevealPhase" unique_id=1873779861 groups=["tilemap"]]
-tile_map_data = PackedByteArray("AAACAAIAAAACAAIAAAAAAAIAAAAAAAIAAAABAAIAAAABAAIAAAACAAMAAAACAAMAAAACAAQAAAACAAMAAAABAAMAAAABAAMAAAABAAQAAAABAAMAAAAFAAIAAAACAAEAAQAJAAIAAAACAAEAAQAEAAIAAAAAAAEAAQAIAAIAAAAAAAEAAQAOAAIAAAACAAEAAQANAAIAAAABAAEAAQAMAAIAAAAAAAEAAQASAAEAAAAAAAEAAQATAAEAAAABAAEAAQAUAAEAAAABAAEAAQAVAAEAAAABAAEAAQAWAAEAAAACAAEAAQAAAAMAAAAAAAMAAAAAAAQAAAAAAAMAAAAAAAUAAAAAAAMAAAAAAAYAAAAAAAMAAAAAAAcAAAAEAAEAAAAAAAgAAAAEAAEAAAAAAAkAAAAAAAMAAAAAAAoAAAAAAAMAAAAAAAsAAAAAAAMAAAACAAoAAAACAAMAAAABAAoAAAABAAMAAAABAAYAAAABAAQAAAACAAYAAAACAAQAAAACAAUAAAACAAMAAAABAAUAAAABAAMAAAABAAgAAAAHAAQAAAABAAkAAAABAAIAAAACAAkAAAACAAIAAAACAAsAAAACAAMAAAABAAsAAAABAAMAAAAZAAUAAAACAAEAAAAdAPz/AAAEAAAAAAAdAP3/AAAEAAEAAAAdAP7/AAAEAAEAAAAdAP//AAAEAAEAAAAdAAAAAAAEAAEAAAAdAAEAAAAEAAEAAAAdAAIAAAAEAAEAAAAdAAMAAAAEAAEAAAAdAAQAAAAEAAEAAAAdAAUAAAAEAAEAAAAdAAYAAAAEAAEAAAAdAAcAAAAEAAEAAAAdAAgAAAAEAAEAAAAdAAkAAAAEAAEAAAAcAAoAAAABAAIAAAAbAAoAAAABAAIAAAAaAAoAAAAAAAIAAAAdAAoAAAACAAMAAAAaAAsAAAAAAAMAAAAaAAwAAAABAAMAAAAbAAsAAAABAAMAAAAbAAwAAAABAAMAAAAcAAwAAAABAAMAAAAcAAsAAAABAAMAAAAdAAsAAAACAAMAAAAdAAwAAAACAAMAAAAVAAoAAAACAAIAAAAUAAoAAAAAAAIAAAAUAAsAAAAAAAMAAAAUAAwAAAABAAMAAAAVAAsAAAACAAMAAAAVAAwAAAABAAMAAAADAAUAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAAHAAUAAAABAAEAAAAIAAUAAAABAAEAAAAJAAUAAAABAAEAAAAKAAUAAAABAAEAAAALAAUAAAABAAEAAAAMAAUAAAABAAEAAAANAAUAAAABAAEAAAAOAAUAAAABAAEAAAAPAAUAAAABAAEAAAAQAAUAAAABAAEAAAARAAUAAAACAAEAAAACAAwAAAABAAMAAAAAAAwAAAAAAAMAAAABAAwAAAABAAMAAAADAAwAAAABAAIAAAAEAAwAAAABAAIAAAAFAAwAAAABAAIAAAAGAAwAAAABAAIAAAAHAAwAAAABAAIAAAAIAAwAAAABAAIAAAAJAAwAAAABAAIAAAAKAAwAAAABAAIAAAALAAwAAAABAAIAAAAMAAwAAAABAAIAAAANAAwAAAABAAIAAAAOAAwAAAABAAIAAAAPAAwAAAABAAIAAAAQAAwAAAABAAIAAAARAAwAAAABAAIAAAASAAwAAAABAAIAAAATAAwAAAABAAIAAAAWAAwAAAABAAIAAAAXAAwAAAABAAIAAAAYAAwAAAABAAIAAAAZAAwAAAABAAIAAAAUAAkAAAAAAAAAAAAVAAIAAAAAAAIAAAAVAAMAAAAAAAMAAAAVAAQAAAAAAAMAAAAVAAUAAAAAAAQAAAAWAAUAAAABAAQAAAAXAAUAAAAEAAMAAAAYAAUAAAAEAAMAAAAWAAIAAAACAAIAAAAWAAMAAAACAAMAAAAWAAQAAAACAAMAAAAKAAkAAAAAAAEAAAALAAkAAAABAAEAAAAMAAkAAAACAAEAAAA=")
+tile_map_data = PackedByteArray("AAACAAIAAAACAAIAAAAAAAIAAAAAAAMAAAABAAIAAAABAAIAAAACAAMAAAACAAMAAAACAAQAAAACAAMAAAABAAMAAAABAAMAAAABAAQAAAABAAMAAAAFAAIAAAACAAEAAQAJAAIAAAACAAEAAQAEAAIAAAAAAAEAAQAIAAIAAAAAAAEAAQAOAAIAAAACAAEAAQANAAIAAAABAAEAAQAMAAIAAAAAAAEAAQAAAAMAAAAAAAMAAAAAAAQAAAAAAAMAAAAAAAUAAAAAAAMAAAAAAAYAAAAFAAEAAAAAAAcAAAAEAAEAAAAAAAgAAAAEAAEAAAAAAAkAAAAAAAMAAAAAAAoAAAAAAAMAAAAAAAsAAAAAAAMAAAACAAoAAAACAAMAAAABAAoAAAABAAMAAAABAAUAAAABAAQAAAABAAgAAAAHAAQAAAABAAkAAAABAAIAAAACAAkAAAACAAIAAAACAAsAAAABAAMAAAABAAsAAAABAAMAAAADAAUAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAAHAAUAAAABAAEAAAAIAAUAAAABAAEAAAAJAAUAAAABAAEAAAAKAAUAAAABAAEAAAALAAUAAAABAAEAAAAMAAUAAAABAAEAAAANAAUAAAABAAEAAAAOAAUAAAABAAEAAAAPAAUAAAABAAEAAAAQAAUAAAACAAEAAAALAAkAAAACAAIAAAAKAAkAAAAAAAIAAAAKAAoAAAAAAAMAAAALAAoAAAACAAMAAAADAAsAAAABAAIAAAAEAAsAAAABAAIAAAAFAAsAAAABAAIAAAAGAAsAAAABAAIAAAAHAAsAAAABAAIAAAAIAAsAAAABAAIAAAAJAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAABAAIAAAAQAAsAAAABAAIAAAARAAsAAAABAAIAAAASAAsAAAABAAMAAAATAAsAAAABAAMAAAAKAAsAAAABAAMAAAAKAAwAAAABAAMAAAALAAsAAAABAAMAAAALAAwAAAABAAMAAAAMAAsAAAABAAIAAAAAAAwAAAABAAMAAAABAAwAAAABAAMAAAACAAwAAAABAAMAAAADAAwAAAABAAMAAAAEAAwAAAABAAMAAAAFAAwAAAABAAMAAAAGAAwAAAABAAMAAAAHAAwAAAABAAMAAAAIAAwAAAABAAMAAAAJAAwAAAABAAMAAAAMAAwAAAABAAMAAAANAAwAAAABAAMAAAAOAAwAAAABAAMAAAAPAAwAAAABAAMAAAAQAAwAAAABAAMAAAARAAwAAAABAAMAAAASAAwAAAABAAMAAAATAAwAAAABAAMAAAAUAAwAAAABAAMAAAAUAAsAAAABAAMAAAAUAAoAAAABAAMAAAAUAAkAAAABAAMAAAAUAAgAAAABAAMAAAAUAAcAAAABAAMAAAAUAAYAAAABAAMAAAAUAAUAAAABAAMAAAAUAAQAAAABAAMAAAAUAAMAAAABAAMAAAAUAAIAAAABAAMAAAAUAAEAAAABAAMAAAAUAAAAAAABAAMAAAAUAP//AAABAAMAAAAUAP7/AAABAAMAAAAAAAEAAAAEAAEAAAAAAAAAAAAEAAEAAAAAAP//AAABAAMAAAABAP//AAABAAQAAAACAP//AAACAAQAAAACAAUAAAABAAQAAAACAP7/AAACAAMAAAABAP7/AAABAAMAAAAAAP7/AAABAAMAAAAAAP3/AAABAAMAAAABAP3/AAABAAMAAAACAP3/AAACAAMAAAAUAP3/AAABAAMAAAATAAoAAAABAAMAAAATAAkAAAABAAMAAAASAAkAAAAAAAIAAAASAAoAAAAAAAMAAAADAAoAAgAAAAAAAQAEAAoAAgAAAAAAAQAFAAoAAgAAAAAAAQAGAAoAAgAAAAAAAQAHAAoAAgAAAAAAAQAIAAoAAgAAAAAAAQAJAAoAAgAAAAAAAQAMAAoAAgAAAAAAAQANAAoAAgAAAAAAAQAOAAoAAgAAAAAAAQAPAAoAAgAAAAAAAQAQAAoAAgAAAAAAAQARAAoAAgAAAAAAAQADAAQAAgAAAAAAAQAEAAQAAgAAAAAAAQAFAAQAAgAAAAAAAQAGAAQAAgAAAAAAAQAHAAQAAgAAAAAAAQAIAAQAAgAAAAAAAQAJAAQAAgAAAAAAAQAKAAQAAgAAAAAAAQALAAQAAgAAAAAAAQAMAAQAAgAAAAAAAQANAAQAAgAAAAAAAQAOAAQAAgAAAAAAAQAPAAQAAgAAAAAAAQAQAAQAAgAAAAAAAQATAAgAAAAAAAMAAAATAAcAAAAAAAMAAAATAAYAAAAAAAMAAAATAAUAAAAAAAMAAAATAAQAAAAAAAMAAAATAAMAAAAAAAMAAAATAAIAAAAAAAMAAAATAP3/AAAAAAMAAAATAP7/AAAAAAMAAAATAP//AAAAAAMAAAATAAAAAAAAAAMAAAATAAEAAAAAAAMAAAA=")
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="Saw" type="Node2D" parent="RevealPhase" unique_id=1812597153]
@@ -365,7 +362,7 @@ libraries/ = SubResource("AnimationLibrary_bcewt")
 autoplay = &"platform_move"
 
 [node name="MovingPlatform2" type="Node2D" parent="RevealPhase" unique_id=794217251]
-position = Vector2(1200, 758)
+position = Vector2(1109, 756)
 scale = Vector2(0.5, 1)
 
 [node name="Path2D" type="Path2D" parent="RevealPhase/MovingPlatform2" unique_id=1122645335]
@@ -394,168 +391,6 @@ shape = SubResource("RectangleShape2D_3hgsd")
 libraries/ = SubResource("AnimationLibrary_bcewt")
 autoplay = &"platform_move"
 
-[node name="SPIKES" type="Node2D" parent="RevealPhase" unique_id=1967688062]
-
-[node name="Spike" parent="RevealPhase/SPIKES" unique_id=33286673 instance=ExtResource("6_fhu77")]
-position = Vector2(281, 365)
-
-[node name="Spike2" parent="RevealPhase/SPIKES" unique_id=324892217 instance=ExtResource("6_fhu77")]
-position = Vector2(360, 365)
-
-[node name="Spike3" parent="RevealPhase/SPIKES" unique_id=1460501264 instance=ExtResource("6_fhu77")]
-position = Vector2(438, 365)
-
-[node name="Spike4" parent="RevealPhase/SPIKES" unique_id=444484386 instance=ExtResource("6_fhu77")]
-position = Vector2(517, 365)
-
-[node name="Spike5" parent="RevealPhase/SPIKES" unique_id=1562516907 instance=ExtResource("6_fhu77")]
-position = Vector2(597, 365)
-
-[node name="Spike6" parent="RevealPhase/SPIKES" unique_id=666031095 instance=ExtResource("6_fhu77")]
-position = Vector2(676, 365)
-
-[node name="Spike7" parent="RevealPhase/SPIKES" unique_id=212659901 instance=ExtResource("6_fhu77")]
-position = Vector2(754, 365)
-
-[node name="Spike8" parent="RevealPhase/SPIKES" unique_id=1253351752 instance=ExtResource("6_fhu77")]
-position = Vector2(833, 365)
-
-[node name="Spike9" parent="RevealPhase/SPIKES" unique_id=2103760130 instance=ExtResource("6_fhu77")]
-position = Vector2(914, 365)
-
-[node name="Spike10" parent="RevealPhase/SPIKES" unique_id=767732921 instance=ExtResource("6_fhu77")]
-position = Vector2(993, 365)
-
-[node name="Spike11" parent="RevealPhase/SPIKES" unique_id=797307652 instance=ExtResource("6_fhu77")]
-position = Vector2(1071, 365)
-
-[node name="Spike12" parent="RevealPhase/SPIKES" unique_id=2132250178 instance=ExtResource("6_fhu77")]
-position = Vector2(1150, 365)
-
-[node name="Spike13" parent="RevealPhase/SPIKES" unique_id=57014131 instance=ExtResource("6_fhu77")]
-position = Vector2(1230, 365)
-
-[node name="Spike14" parent="RevealPhase/SPIKES" unique_id=694658346 instance=ExtResource("6_fhu77")]
-position = Vector2(1309, 365)
-
-[node name="Spike15" parent="RevealPhase/SPIKES" unique_id=780293938 instance=ExtResource("6_fhu77")]
-position = Vector2(1387, 365)
-
-[node name="Spike16" parent="RevealPhase/SPIKES" unique_id=1069440859 instance=ExtResource("6_fhu77")]
-position = Vector2(1803, 922)
-
-[node name="Spike17" parent="RevealPhase/SPIKES" unique_id=1879198590 instance=ExtResource("6_fhu77")]
-position = Vector2(1882, 922)
-
-[node name="Spike18" parent="RevealPhase/SPIKES" unique_id=1864345392 instance=ExtResource("6_fhu77")]
-position = Vector2(1960, 922)
-
-[node name="Spike19" parent="RevealPhase/SPIKES" unique_id=1614409781 instance=ExtResource("6_fhu77")]
-position = Vector2(2039, 922)
-
-[node name="Spike20" parent="RevealPhase/SPIKES" unique_id=2141536507 instance=ExtResource("6_fhu77")]
-position = Vector2(1485, 197)
-rotation = 3.1128128
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Spike21" parent="RevealPhase/SPIKES" unique_id=266437674 instance=ExtResource("6_fhu77")]
-position = Vector2(1563, 197)
-rotation = 3.1128128
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Spike22" parent="RevealPhase/SPIKES" unique_id=2088166523 instance=ExtResource("6_fhu77")]
-position = Vector2(1642, 197)
-rotation = 3.1128128
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Spike23" parent="RevealPhase/SPIKES" unique_id=2055643793 instance=ExtResource("6_fhu77")]
-position = Vector2(1642.0001, 261.00003)
-rotation = -1.5735573
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Spike24" parent="RevealPhase/SPIKES" unique_id=491730069 instance=ExtResource("6_fhu77")]
-position = Vector2(1642, 340)
-rotation = -1.5735573
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Spike25" parent="RevealPhase/SPIKES" unique_id=918991880 instance=ExtResource("6_fhu77")]
-position = Vector2(1640.9999, 418)
-rotation = -1.5735573
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Spike29" parent="RevealPhase/SPIKES" unique_id=2029910825 instance=ExtResource("6_fhu77")]
-position = Vector2(1879.0001, 226)
-rotation = 1.568893
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Spike30" parent="RevealPhase/SPIKES" unique_id=1446294109 instance=ExtResource("6_fhu77")]
-position = Vector2(1878, 304)
-rotation = 1.568893
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Spike26" parent="RevealPhase/SPIKES" unique_id=724493347 instance=ExtResource("6_fhu77")]
-position = Vector2(1882, 358)
-
-[node name="Spike27" parent="RevealPhase/SPIKES" unique_id=818580626 instance=ExtResource("6_fhu77")]
-position = Vector2(1960, 358)
-
-[node name="Spike28" parent="RevealPhase/SPIKES" unique_id=1643209584 instance=ExtResource("6_fhu77")]
-position = Vector2(2039, 358)
-
-[node name="Spike31" parent="RevealPhase/SPIKES" unique_id=1230080637 instance=ExtResource("6_fhu77")]
-position = Vector2(281, 915)
-
-[node name="Spike32" parent="RevealPhase/SPIKES" unique_id=177956189 instance=ExtResource("6_fhu77")]
-position = Vector2(360, 915)
-
-[node name="Spike33" parent="RevealPhase/SPIKES" unique_id=942519151 instance=ExtResource("6_fhu77")]
-position = Vector2(438, 915)
-
-[node name="Spike34" parent="RevealPhase/SPIKES" unique_id=317498503 instance=ExtResource("6_fhu77")]
-position = Vector2(517, 915)
-
-[node name="Spike35" parent="RevealPhase/SPIKES" unique_id=191084227 instance=ExtResource("6_fhu77")]
-position = Vector2(597, 915)
-
-[node name="Spike36" parent="RevealPhase/SPIKES" unique_id=1581147471 instance=ExtResource("6_fhu77")]
-position = Vector2(676, 915)
-
-[node name="Spike37" parent="RevealPhase/SPIKES" unique_id=1223479025 instance=ExtResource("6_fhu77")]
-position = Vector2(754, 915)
-
-[node name="Spike38" parent="RevealPhase/SPIKES" unique_id=801812708 instance=ExtResource("6_fhu77")]
-position = Vector2(833, 915)
-
-[node name="Spike39" parent="RevealPhase/SPIKES" unique_id=1886076452 instance=ExtResource("6_fhu77")]
-position = Vector2(914, 915)
-
-[node name="Spike40" parent="RevealPhase/SPIKES" unique_id=704027216 instance=ExtResource("6_fhu77")]
-position = Vector2(993, 915)
-
-[node name="Spike41" parent="RevealPhase/SPIKES" unique_id=1521742091 instance=ExtResource("6_fhu77")]
-position = Vector2(1071, 915)
-
-[node name="Spike42" parent="RevealPhase/SPIKES" unique_id=1646962796 instance=ExtResource("6_fhu77")]
-position = Vector2(1150, 915)
-
-[node name="Spike43" parent="RevealPhase/SPIKES" unique_id=537334677 instance=ExtResource("6_fhu77")]
-position = Vector2(1230, 915)
-
-[node name="Spike44" parent="RevealPhase/SPIKES" unique_id=1318531935 instance=ExtResource("6_fhu77")]
-position = Vector2(1309, 915)
-
-[node name="Spike45" parent="RevealPhase/SPIKES" unique_id=66502072 instance=ExtResource("6_fhu77")]
-position = Vector2(1387, 915)
-
-[node name="Spike46" parent="RevealPhase/SPIKES" unique_id=133851803 instance=ExtResource("6_fhu77")]
-position = Vector2(1467, 917)
-
-[node name="Spike47" parent="RevealPhase/SPIKES" unique_id=1954881251 instance=ExtResource("6_fhu77")]
-position = Vector2(1545, 917)
-
-[node name="Spike48" parent="RevealPhase/SPIKES" unique_id=1679458892 instance=ExtResource("6_fhu77")]
-position = Vector2(2283, 765)
-
 [node name="Checkpoints" type="Node2D" parent="RevealPhase" unique_id=104927671]
 position = Vector2(0, -4)
 
@@ -576,13 +411,13 @@ texture = ExtResource("2_fhg7a")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("10_ynbao")]
-
 [node name="Checkpoints" type="Node2D" parent="." unique_id=64550786]
 
-[node name="Checkpoint" parent="Checkpoints" unique_id=1283921166 instance=ExtResource("11_m37tw")]
+[node name="Checkpoint" parent="Checkpoints" unique_id=163331298 instance=ExtResource("11_m37tw")]
 visible = false
 position = Vector2(125, 125)
+
+[node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("10_ynbao")]
 
 [connection signal="area_entered" from="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
 [connection signal="area_entered" from="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw2/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
