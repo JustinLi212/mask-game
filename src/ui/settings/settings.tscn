@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d4noimdl3hdid"]
 
-[ext_resource type="Script" uid="uid://8jhhoqxyljpo" path="res://src/settings/settings.gd" id="1_38khj"]
-[ext_resource type="Script" uid="uid://cjorrpss7yvrm" path="res://src/settings/audio_options.gd" id="2_4kn22"]
+[ext_resource type="Script" uid="uid://8jhhoqxyljpo" path="res://src/ui/settings/settings.gd" id="1_38khj"]
+[ext_resource type="Script" uid="uid://cjorrpss7yvrm" path="res://src/ui/settings/audio_options.gd" id="2_4kn22"]
 
 [node name="Settings" type="CanvasLayer" unique_id=1902933633]
 process_mode = 3

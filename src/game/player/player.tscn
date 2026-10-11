@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://berhg7a7lu0e2"]
 
-[ext_resource type="Script" uid="uid://mok7wmy78362" path="res://src/player/player.gd" id="1_gmfve"]
-[ext_resource type="Script" uid="uid://ddgxcnsyhvpkf" path="res://src/player/health_component.gd" id="2_244u8"]
-[ext_resource type="Script" uid="uid://bqp55co6is8ak" path="res://src/player/hurtbox_component.gd" id="3_mf2ua"]
-[ext_resource type="Texture2D" uid="uid://cgl2g5kctpjja" path="res://art/player/descend_sheet.png" id="4_o822w"]
+[ext_resource type="Script" uid="uid://mok7wmy78362" path="res://src/game/player/player.gd" id="1_gmfve"]
+[ext_resource type="Script" uid="uid://ddgxcnsyhvpkf" path="res://src/game/player/health_component.gd" id="2_244u8"]
+[ext_resource type="Script" uid="uid://bqp55co6is8ak" path="res://src/game/player/hurtbox_component.gd" id="3_mf2ua"]
+[ext_resource type="Texture2D" uid="uid://cgl2g5kctpjja" path="res://art/player/descend_Sheet.png" id="4_o822w"]
 [ext_resource type="Texture2D" uid="uid://cmnb1g6u7mya3" path="res://art/player/idle_sheet.png" id="6_o822w"]
-[ext_resource type="Texture2D" uid="uid://cj6bw7bg4ygon" path="res://art/player/jump_sheet.png" id="6_x42xx"]
+[ext_resource type="Texture2D" uid="uid://cj6bw7bg4ygon" path="res://art/player/jump_Sheet.png" id="6_x42xx"]
 [ext_resource type="Texture2D" uid="uid://cc5vfsy6la8ti" path="res://art/player/walk_sheet.png" id="7_l271a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tsmfw"]

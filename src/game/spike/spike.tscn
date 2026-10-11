@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ce71m12qse6o8"]
 
-[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/spike/hitbox_component.gd" id="1_q46rq"]
+[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="1_q46rq"]
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="2_q46rq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_58cis"]

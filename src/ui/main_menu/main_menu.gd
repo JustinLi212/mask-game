@@ -37,7 +37,7 @@ func _on_start_pressed() -> void:
 	get_tree().change_scene_to_file("res://src/levels/level1.tscn")
 
 func _on_select_level_pressed() -> void:
-	get_tree().change_scene_to_file("res://src/level_select/level_select.tscn")
+	get_tree().change_scene_to_file("res://src/ui/level_select/level_select.tscn")
 
 func _on_settings_pressed() -> void:
 	_show_settings_screen()

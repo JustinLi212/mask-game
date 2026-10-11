@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://48fojybrip5t"]
 
-[ext_resource type="Script" uid="uid://c0g3dnag4mqg3" path="res://src/pause_menu/pause_menu.gd" id="1_5ceae"]
-[ext_resource type="PackedScene" uid="uid://d4noimdl3hdid" path="res://src/settings/settings.tscn" id="2_43r2n"]
+[ext_resource type="Script" uid="uid://c0g3dnag4mqg3" path="res://src/ui/pause_menu/pause_menu.gd" id="1_5ceae"]
+[ext_resource type="PackedScene" uid="uid://d4noimdl3hdid" path="res://src/ui/settings/settings.tscn" id="2_43r2n"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=2018733302]
 process_mode = 3

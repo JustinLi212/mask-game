@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cwqsntxko8rig"]
 
-[ext_resource type="Script" uid="uid://c65l13nmr1x0t" path="res://src/main_menu/main_menu.gd" id="1_tlnm8"]
-[ext_resource type="PackedScene" uid="uid://d4noimdl3hdid" path="res://src/settings/settings.tscn" id="2_e0prm"]
+[ext_resource type="Script" uid="uid://c65l13nmr1x0t" path="res://src/ui/main_menu/main_menu.gd" id="1_tlnm8"]
+[ext_resource type="PackedScene" uid="uid://d4noimdl3hdid" path="res://src/ui/settings/settings.tscn" id="2_e0prm"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=536730402]
 script = ExtResource("1_tlnm8")

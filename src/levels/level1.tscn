@@ -1,16 +1,16 @@
 [gd_scene format=4 uid="uid://cifyaqaxhxf1d"]
 
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="1_ghtb1"]
-[ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/main.gd" id="1_juu1d"]
+[ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_juu1d"]
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="2_bn18y"]
-[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/spike/spike.tscn" id="3_tyup7"]
-[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/player/player.tscn" id="4_ou3gi"]
-[ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/goal/goal.tscn" id="5_bn18y"]
+[ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="3_tyup7"]
+[ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="4_ou3gi"]
+[ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_bn18y"]
 [ext_resource type="Texture2D" uid="uid://vwjkm045q7vc" path="res://art/circle.svg" id="5_bsnmq"]
-[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/draw_texture.gd" id="5_juu1d"]
+[ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="5_juu1d"]
 [ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="6_vm2gj"]
-[ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/pause_menu/pause_menu.tscn" id="8_ipgu1"]
-[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/timer/countdown_timer.tscn" id="9_bsnmq"]
+[ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="8_ipgu1"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/countdown_timer.tscn" id="9_bsnmq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1

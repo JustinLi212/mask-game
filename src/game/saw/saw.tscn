@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ckqxm0pj1iix4"]
 
-[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/spike/hitbox_component.gd" id="1_7if7v"]
+[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="1_7if7v"]
 [ext_resource type="Texture2D" uid="uid://b4sahbrxax70q" path="res://art/SawTEMP.png" id="1_vs6aa"]
-[ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/saw/saw.gd" id="2_iglhu"]
+[ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="2_iglhu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3hgsd"]
 

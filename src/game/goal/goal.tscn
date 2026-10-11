@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bwojuqo3d1fru"]
 
 [ext_resource type="Texture2D" uid="uid://cd87dae6ckkkx" path="res://art/tilemap.png" id="1_srtrw"]
-[ext_resource type="Script" uid="uid://bjlqrxie23yio" path="res://src/goal/goal.gd" id="1_tv7sl"]
+[ext_resource type="Script" uid="uid://bjlqrxie23yio" path="res://src/game/goal/goal.gd" id="1_tv7sl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tv7sl"]
 atlas = ExtResource("1_srtrw")
