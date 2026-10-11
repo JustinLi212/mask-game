@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://bvf6f657uodmt" path="res://art/selection_tool_sheet.png" id="1_4e8s8"]
 [ext_resource type="Script" uid="uid://c3iaejn8rpx7r" path="res://src/game/clipping_mask/clipping_mask.gd" id="2_4e8s8"]
-[ext_resource type="Shader" uid="uid://4pw6htsh46l" path="res://src/game/clipping_mask/MaskShader.gdshader" id="3_4e8s8"]
 [ext_resource type="Texture2D" uid="uid://b7og5wytqhu56" path="res://art/selection_arrow_sheet.png" id="4_xm1qg"]
 
 [sub_resource type="Animation" id="Animation_b0qmb"]
@@ -67,9 +66,6 @@ _data = {
 &"scribble": SubResource("Animation_oilhy")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3hgsd"]
-shader = ExtResource("3_4e8s8")
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_xm1qg"]
 atlas = ExtResource("4_xm1qg")
 region = Rect2(0, 0, 50, 50)
@@ -105,12 +101,6 @@ theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
-
-[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=609064607]
-z_index = 8
-material = SubResource("ShaderMaterial_3hgsd")
-layout_mode = 2
-mouse_filter = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=1179450177]
 z_index = 9

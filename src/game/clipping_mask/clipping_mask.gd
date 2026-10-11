@@ -17,6 +17,7 @@ extends NinePatchRect
 
 @onready var original_movable = movable
 @onready var original_scalable = scalable
+@onready var reveal_phase: Node2D = $"../../../RevealPhase"
 
 var selection_arrow_tween: Tween
 
@@ -28,6 +29,10 @@ var resize_start: Vector2
 var start_size: Vector2
 
 var original_position: Vector2
+
+var clipping_mask_copy: ColorRect
+var is_copy: bool = false
+const MASK = preload("res://src/game/clipping_mask/mask.tscn")
 
 @export var max_area: float = 120 * 120
 
@@ -41,6 +46,34 @@ func _ready() -> void:
 	selection_arrow.visible = movable
 	move_handle.mouse_filter = Control.MOUSE_FILTER_STOP if movable else Control.MOUSE_FILTER_IGNORE
 	resize_handle.mouse_filter = Control.MOUSE_FILTER_STOP if scalable else Control.MOUSE_FILTER_IGNORE
+
+func make_copy():
+	clipping_mask_copy = MASK.instantiate()
+	reveal_phase.add_child(clipping_mask_copy)
+	
+	clipping_mask_copy.size = size
+
+	var camera := get_viewport().get_camera_2d()
+	if camera == null:
+		push_warning("No active Camera2D found")
+		return
+
+	# Center of the original UI mask in screen coordinates.
+	var screen_center = get_global_transform_with_canvas() * (size / 2.0)
+
+	# Convert screen coordinates into world coordinates.
+	var world_center = camera.get_global_mouse_position() # Replace below
+	world_center = camera.get_canvas_transform().affine_inverse() * screen_center
+
+	# Center the copy on that world position.
+	clipping_mask_copy.position = reveal_phase.to_local(world_center) - size / 2.0
+	
+	print("Mask instantiated: ", clipping_mask_copy)
+	print("Parent: ", clipping_mask_copy.get_parent())
+
+func reset() -> void:
+	if clipping_mask_copy:
+		clipping_mask_copy.queue_free()
 
 func _on_move_handle_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

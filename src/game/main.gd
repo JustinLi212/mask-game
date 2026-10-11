@@ -13,7 +13,7 @@ var reveal_tween: Tween
 @onready var player: Player = $Player
 @onready var button_animation_player: AnimationPlayer = $PlayerUi/DrawPhase/HBoxContainer/ButtonAnimationPlayer
 @onready var _3d_reset_button: Node3D = $"PlayerUi/DrawPhase/HBoxContainer/ResetButton/SubViewportContainer/ResetSubViewport/3DResetButton"
-
+@onready var back_buffer_copy: BackBufferCopy = $BackBufferCopy
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -38,7 +38,7 @@ func _on_ready_pressed() -> void:
 	if reveal_tween and reveal_tween.is_running():
 		reveal_tween.kill()
 	reveal_tween = create_tween()
-	reveal_tween.tween_property(reveal_phase, "modulate:a", 0.0, 1.0)
+	reveal_tween.tween_property(back_buffer_copy, "modulate:a", 1.0, 1.0)
 	await reveal_tween.finished
 	player.can_move = true
 	disable_all_mask_editing()
@@ -58,7 +58,7 @@ func _on_reset_pressed() -> void:
 	if reveal_tween and reveal_tween.is_running():
 		reveal_tween.kill()
 	reveal_tween = create_tween()
-	reveal_tween.tween_property(reveal_phase, "modulate:a", 1.0, 0.5)
+	reveal_tween.tween_property(back_buffer_copy, "modulate:a", 0, 0.5)
 
 
 func reset_objects() -> void:
@@ -80,12 +80,14 @@ func disable_all_mask_editing() -> void:
 	for mask: ClippingMask in clipping_masks.get_children():
 		mask.movable = false
 		mask.scalable = false
+		mask.make_copy()
 
 func reset_all_mask_editing() -> void:
 	if not clipping_masks: return
 	for mask: ClippingMask in clipping_masks.get_children():
 		mask.movable = mask.original_movable
 		mask.scalable = mask.original_scalable
+		mask.reset()
 
 func toggle_visible_draw_ui():
 	var vis: bool = $PlayerUi/DrawPhase/ColorOptions.visible

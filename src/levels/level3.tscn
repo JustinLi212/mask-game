@@ -260,10 +260,10 @@ metadata/_edit_lock_ = true
 [node name="ClippingMasks" type="Node" parent="PlayerUi" unique_id=2106346857]
 
 [node name="ClippingMask" parent="PlayerUi/ClippingMasks" unique_id=1954868315 instance=ExtResource("11_khw7q")]
-offset_left = 44.0
-offset_top = 91.0
-offset_right = 94.0
-offset_bottom = 141.0
+offset_left = 384.0
+offset_top = 616.0
+offset_right = 434.0
+offset_bottom = 666.0
 max_area = 10000.0
 
 [connection signal="area_entered" from="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
