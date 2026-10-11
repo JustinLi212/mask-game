@@ -66,6 +66,7 @@ func _on_died() -> void:
 	print("Player died")
 	GameManager.death_counter += 1
 	GameManager.current_level.update_ui()
+	GameManager.current_level.reset_objects()
 	set_physics_process(false)
 	animated_sprite_2d.play("death")
 	await animated_sprite_2d.animation_finished

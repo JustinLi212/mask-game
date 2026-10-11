@@ -53,10 +53,6 @@ func _on_reset_pressed() -> void:
 	button_animation_player.play("show_ready")
 	reset_button.release_focus()
 	
-	for obj: Node in reveal_phase.get_children():
-		if obj.has_method("reset"):
-			obj.reset()
-	
 	player._on_died()
 	player.can_move = false
 	reset_all_mask_editing()
@@ -64,6 +60,12 @@ func _on_reset_pressed() -> void:
 		reveal_tween.kill()
 	reveal_tween = create_tween()
 	reveal_tween.tween_property(reveal_phase, "modulate:a", 1.0, 0.5)
+
+
+func reset_objects() -> void:
+	for obj: Node in reveal_phase.get_children():
+		if obj.has_method("reset"):
+			obj.reset()
 
 
 func update_ui() -> void:

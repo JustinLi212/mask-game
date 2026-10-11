@@ -25,6 +25,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func reset() -> void:
+	print("Resetting key")
+	modulate.a = 1.0
 	position = original_position
 	following = false
 	top_level = false
