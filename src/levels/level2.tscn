@@ -165,6 +165,7 @@ texture = ExtResource("2_hxa2t")
 stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_f08ra")]
+z_index = 10
 position = Vector2(714, 678)
 scale = Vector2(0.7, 0.7)
 
@@ -305,7 +306,7 @@ follow_speed = 200.0
 curve = SubResource("Curve2D_qi72p")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Saw/Path2D" unique_id=750172567]
-position = Vector2(1, 46)
+position = Vector2(-1, 9)
 rotation = 3.1385252
 rotates = false
 
@@ -320,6 +321,19 @@ texture = ExtResource("14_0igpg")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=562379580]
 scale = Vector2(4.14, 4.14)
 shape = SubResource("CircleShape2D_3hgsd")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+copy_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="BackBufferCopy" unique_id=1774709286]
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 1618.0
+offset_bottom = 976.0
+texture = ExtResource("2_hxa2t")
+stretch_mode = 1
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
 [connection signal="area_entered" from="Saw/Path2D/PathFollow2D/HitboxComponent" to="Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]
