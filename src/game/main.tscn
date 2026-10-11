@@ -109,16 +109,21 @@ script = ExtResource("5_fyndt")
 ink_bar = NodePath("InkBar")
 
 [node name="InkBar" type="ProgressBar" parent="DrawPhase/DrawTexture" unique_id=820395291]
-custom_minimum_size = Vector2(400, 55)
+custom_minimum_size = Vector2(55, 400)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -200.0
-offset_top = 15.015684
-offset_right = 200.0
-offset_bottom = 70.015686
-grow_horizontal = 2
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -200.0
+offset_right = -25.0
+offset_bottom = 200.0
+grow_horizontal = 0
+grow_vertical = 2
+fill_mode = 3
+show_percentage = false
 
 [node name="ColorOptions" type="MarginContainer" parent="DrawPhase" unique_id=779200307]
 anchors_preset = 2
