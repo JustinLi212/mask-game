@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://52sd73lwxkr0"]
+
+[ext_resource type="Shader" uid="uid://4pw6htsh46l" path="res://src/clipping_mask/MaskShader.gdshader" id="1_573rw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_573rw"]
+shader = ExtResource("1_573rw")
+
+[sub_resource type="Gradient" id="Gradient_1y87n"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bsnmq"]
+gradient = SubResource("Gradient_1y87n")
+
+[node name="ClippingMask" type="Node2D" unique_id=624667783]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=437361986]
+z_index = 1000
+material = SubResource("ShaderMaterial_573rw")
+texture = SubResource("GradientTexture2D_bsnmq")

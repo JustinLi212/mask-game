@@ -320,4 +320,17 @@ theme_override_font_sizes/font_size = 32
 text = "Deaths: 0"
 horizontal_alignment = 1
 
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1943083456]
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+copy_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="BackBufferCopy" unique_id=701403166]
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 1618.0
+offset_bottom = 976.0
+texture = ExtResource("2_y7f8e")
+stretch_mode = 1
+
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
