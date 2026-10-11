@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bl2f6dt04npk7" path="res://art/ink_tube_ui.png" id="7_ql4hq"]
 [ext_resource type="Texture2D" uid="uid://sams7elh0dan" path="res://art/ink_tube_full_ui.png" id="8_5lu3u"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="8_ipgu1"]
-[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/countdown_timer.tscn" id="9_bsnmq"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/game_timer.tscn" id="9_bsnmq"]
 [ext_resource type="PackedScene" uid="uid://0gcay7rec54c" path="res://src/game/door_and_key/door.tscn" id="11_ql4hq"]
 [ext_resource type="PackedScene" uid="uid://cm211yhckl8r6" path="res://src/game/door_and_key/key.tscn" id="12_vm2gj"]
 

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dffybdr88ls8y" path="res://src/game/wall.tscn" id="1_gh0ne"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="2_5q4o7"]
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="3_5q4o7"]
-[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/countdown_timer.tscn" id="4_3cfgd"]
+[ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/game_timer.tscn" id="4_3cfgd"]
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="5_fyndt"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_rlaii"]
 [ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/game/fragile_floor/fragile_floor.tscn" id="6_5mrjc"]
@@ -98,7 +98,7 @@ position = Vector2(109, 532)
 
 [node name="DrawPhase" type="CanvasLayer" parent="." unique_id=547875431]
 
-[node name="DrawTexture" type="TextureRect" parent="DrawPhase" unique_id=1421446197 node_paths=PackedStringArray("ink_bar")]
+[node name="DrawTexture" type="TextureRect" parent="DrawPhase" unique_id=1421446197]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -106,7 +106,6 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1, 0.99895555)
 script = ExtResource("5_fyndt")
-ink_bar = NodePath("InkBar")
 
 [node name="InkBar" type="ProgressBar" parent="DrawPhase/DrawTexture" unique_id=820395291]
 custom_minimum_size = Vector2(55, 400)
