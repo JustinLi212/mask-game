@@ -5,9 +5,9 @@
 
 [node name="Settings" type="CanvasLayer" unique_id=1902933633]
 process_mode = 3
+layer = 10
 
 [node name="SettingsMenu" type="Control" parent="." unique_id=949082075]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
