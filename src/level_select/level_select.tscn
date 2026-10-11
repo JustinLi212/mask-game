@@ -35,6 +35,8 @@ grow_horizontal = 2
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 50
 text = "[MASK GAME]"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=510423267]
 layout_mode = 1

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwqsntxko8rig"]
 
 [ext_resource type="Script" uid="uid://c65l13nmr1x0t" path="res://src/main_menu/main_menu.gd" id="1_tlnm8"]
+[ext_resource type="PackedScene" uid="uid://d4noimdl3hdid" path="res://src/settings/settings.tscn" id="2_e0prm"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=536730402]
 script = ExtResource("1_tlnm8")
@@ -35,6 +36,7 @@ grow_horizontal = 2
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 50
 text = "[MASK GAME]"
+vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=374640408]
 layout_mode = 1
@@ -63,8 +65,16 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Select Level"
 
+[node name="SettingsButton" type="Button" parent="Control/VBoxContainer" unique_id=1846563359]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Settings"
+
 [node name="QuitButton" type="Button" parent="Control/VBoxContainer" unique_id=688707254]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Quit"
+
+[node name="Settings" parent="Control" unique_id=1902933633 instance=ExtResource("2_e0prm")]
