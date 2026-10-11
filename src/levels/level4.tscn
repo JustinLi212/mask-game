@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://4sap1cjhtt8a"]
+[gd_scene format=4 uid="uid://ddhma2rigj0bm"]
 
 [ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_ikb1q"]
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_6wpsn"]
