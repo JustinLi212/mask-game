@@ -124,7 +124,6 @@ func undo_line():
 		return
 	
 	drawing = false
-	erasing = false
 	
 	var state = history.pop_back()
 	var line: Image = state.image
