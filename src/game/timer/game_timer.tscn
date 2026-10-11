@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbn02jjbhrr3e"]
 
 [ext_resource type="Script" uid="uid://byxwitxmhs7q3" path="res://src/game/timer/game_timer.gd" id="1_yqo6l"]
+[ext_resource type="FontFile" uid="uid://dm2b18xewu8q" path="res://art/COMIC.TTF" id="2_1klqe"]
 
 [node name="GameTimer" type="Node2D" unique_id=279986493]
 script = ExtResource("1_yqo6l")
@@ -27,6 +28,7 @@ theme_override_constants/margin_right = 8
 
 [node name="TimerLabel" type="Label" parent="CanvasLayer/Panel/MarginContainer" unique_id=126531537]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1klqe")
 theme_override_font_sizes/font_size = 27
 text = "99:99"
 horizontal_alignment = 1

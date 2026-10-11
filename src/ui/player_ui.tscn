@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="3_718lc"]
 [ext_resource type="Texture2D" uid="uid://niar50iiq0on" path="res://art/black_color.png" id="4_igj54"]
 [ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="5_kliah"]
+[ext_resource type="FontFile" uid="uid://dm2b18xewu8q" path="res://art/COMIC.TTF" id="6_718lc"]
 [ext_resource type="Texture2D" uid="uid://8dnowi2r31tl" path="res://art/red_color.png" id="6_uijo1"]
 [ext_resource type="Texture2D" uid="uid://dns3puwtnm5t4" path="res://art/ink_tube_empty_ui.png" id="7_56bu0"]
 [ext_resource type="Texture2D" uid="uid://bl2f6dt04npk7" path="res://art/ink_tube_ui.png" id="8_qs46b"]
@@ -63,8 +64,10 @@ max_ink = 1000
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -120.0
-offset_right = 230.0
+offset_left = 27.0
+offset_top = -140.0
+offset_right = 257.0
+offset_bottom = -20.0
 grow_vertical = 0
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
@@ -99,6 +102,7 @@ offset_right = 50.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_718lc")
 theme_override_font_sizes/font_size = 48
 text = "1"
 horizontal_alignment = 1
@@ -126,6 +130,7 @@ offset_right = 50.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_718lc")
 theme_override_font_sizes/font_size = 48
 text = "2"
 horizontal_alignment = 1
@@ -167,23 +172,5 @@ texture_pressed = ExtResource("11_718lc")
 texture_hover = ExtResource("10_08fqo")
 texture_click_mask = ExtResource("5_kliah")
 stretch_mode = 4
-
-[node name="Label" type="Label" parent="DrawPhase/ReadyButton" unique_id=841521162]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -11.5
-offset_right = 50.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 48
-text = "Go"
-horizontal_alignment = 1
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
