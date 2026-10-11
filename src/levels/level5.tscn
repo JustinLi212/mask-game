@@ -10,10 +10,7 @@
 [ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="7_fhg7a"]
 [ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="8_ynbao"]
 [ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="9_m37tw"]
-<<<<<<< Updated upstream
-=======
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="10_ynbao"]
->>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="11_m37tw"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
@@ -244,11 +241,7 @@ stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_ynbao")]
 z_index = 10
-<<<<<<< Updated upstream
-position = Vector2(117.99999, 135)
-=======
 position = Vector2(125.00003, 125.00006)
->>>>>>> Stashed changes
 scale = Vector2(0.7, 0.7)
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("4_ynbao")]
