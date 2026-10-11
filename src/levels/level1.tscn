@@ -6,10 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://ce71m12qse6o8" path="res://src/game/spike/spike.tscn" id="3_tyup7"]
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="4_ou3gi"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_bn18y"]
-[ext_resource type="Texture2D" uid="uid://vwjkm045q7vc" path="res://art/circle.svg" id="5_bsnmq"]
+[ext_resource type="Texture2D" uid="uid://niar50iiq0on" path="res://art/black_color.png" id="5_f2nd4"]
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="5_juu1d"]
 [ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="6_vm2gj"]
 [ext_resource type="Texture2D" uid="uid://dns3puwtnm5t4" path="res://art/ink_tube_empty_ui.png" id="7_5lu3u"]
+[ext_resource type="Texture2D" uid="uid://8dnowi2r31tl" path="res://art/red_color.png" id="7_hrlh0"]
 [ext_resource type="Texture2D" uid="uid://bl2f6dt04npk7" path="res://art/ink_tube_ui.png" id="7_ql4hq"]
 [ext_resource type="Texture2D" uid="uid://sams7elh0dan" path="res://art/ink_tube_full_ui.png" id="8_5lu3u"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="8_ipgu1"]
@@ -191,15 +192,17 @@ theme_override_constants/separation = 0
 
 [node name="BlackButton" type="TextureButton" parent="DrawPhase/ColorOptions/HBoxContainer" unique_id=1845387832]
 self_modulate = Color(0, 0, 0, 1)
+texture_filter = 1
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
-texture_normal = ExtResource("5_bsnmq")
-texture_pressed = ExtResource("5_bsnmq")
-texture_hover = ExtResource("5_bsnmq")
+texture_normal = ExtResource("5_f2nd4")
+texture_pressed = ExtResource("5_f2nd4")
+texture_hover = ExtResource("5_f2nd4")
 texture_click_mask = ExtResource("6_vm2gj")
 stretch_mode = 4
 
 [node name="Label" type="Label" parent="DrawPhase/ColorOptions/HBoxContainer/BlackButton" unique_id=1766431229]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -220,13 +223,14 @@ horizontal_alignment = 1
 self_modulate = Color(1, 0, 0, 1)
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
-texture_normal = ExtResource("5_bsnmq")
-texture_pressed = ExtResource("5_bsnmq")
-texture_hover = ExtResource("5_bsnmq")
+texture_normal = ExtResource("7_hrlh0")
+texture_pressed = ExtResource("7_hrlh0")
+texture_hover = ExtResource("7_hrlh0")
 texture_click_mask = ExtResource("6_vm2gj")
 stretch_mode = 4
 
 [node name="Label" type="Label" parent="DrawPhase/ColorOptions/HBoxContainer/RedButton" unique_id=681676621]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
