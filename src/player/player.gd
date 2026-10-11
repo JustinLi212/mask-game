@@ -28,7 +28,6 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.play("descend")
 	else:
 		jumps_left = MAX_JUMPS
-		animated_sprite_2d.play("idle")
 
 	if Input.is_action_just_pressed("jump") and jumps_left > 0:
 		velocity.y = JUMP_VELOCITY
@@ -37,9 +36,16 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * SPEED
+		animated_sprite_2d.flip_h = velocity.x < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, FRICTION * _get_tile_friction() * delta)
 
+	if is_on_floor():
+		if velocity.x:
+			animated_sprite_2d.play("walk")
+		else:
+			animated_sprite_2d.play("idle")
+	
 	move_and_slide()
 
 
