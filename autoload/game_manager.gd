@@ -11,9 +11,15 @@ var levels: Array[String] = [
 
 var current_level_index: int = 0
 
+var last_checkpoint_position: Vector2 = Vector2.ZERO
+
+func set_checkpoint(pos: Vector2) -> void:
+	last_checkpoint_position = pos
+
 func load_level(index: int) -> void:
 	if index >= 0 and index < levels.size():
 		current_level_index = index
+		last_checkpoint_position = Vector2.ZERO
 		get_tree().change_scene_to_file(levels[current_level_index])
 	else:
 		print("All levels completed!")
@@ -22,4 +28,5 @@ func next_level() -> void:
 	load_level(current_level_index + 1)
 
 func restart_level() -> void:
+	last_checkpoint_position = Vector2.ZERO
 	get_tree().reload_current_scene()
