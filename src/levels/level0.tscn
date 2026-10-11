@@ -175,5 +175,6 @@ offset_right = 1618.0
 offset_bottom = 976.0
 texture = ExtResource("2_y7f8e")
 stretch_mode = 1
+metadata/_edit_lock_ = true
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("7_00uos")]
