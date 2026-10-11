@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://nqrvttlataqs" path="res://art/mask_sheet.png" id="1_8b6fs"]
 [ext_resource type="Script" uid="uid://c3iaejn8rpx7r" path="res://src/game/clipping_mask/clipping_mask.gd" id="2_4e8s8"]
+[ext_resource type="Shader" uid="uid://4pw6htsh46l" path="res://src/game/clipping_mask/MaskShader.gdshader" id="3_4e8s8"]
 
 [sub_resource type="Animation" id="Animation_b0qmb"]
 length = 0.001
@@ -41,7 +42,11 @@ _data = {
 &"scribble": SubResource("Animation_oilhy")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3hgsd"]
+shader = ExtResource("3_4e8s8")
+
 [node name="ClippingMask" type="NinePatchRect" unique_id=1954868315]
+z_index = 9
 offset_right = 48.0
 offset_bottom = 48.0
 texture = ExtResource("1_8b6fs")
@@ -74,6 +79,11 @@ theme_override_constants/margin_bottom = 5
 [node name="MoveHandle" type="Control" parent="MarginContainer" unique_id=251536714]
 layout_mode = 2
 mouse_default_cursor_shape = 13
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=609064607]
+z_index = 8
+material = SubResource("ShaderMaterial_3hgsd")
+layout_mode = 2
 
 [node name="Handles" type="Control" parent="." unique_id=162356701]
 layout_mode = 1
