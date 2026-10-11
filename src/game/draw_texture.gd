@@ -1,7 +1,17 @@
 extends TextureRect
 
-@export var max_ink := 10000
-@export var ink_remaining := 10000
+@export var ink_bar: ProgressBar
+@export var max_ink := 10000:
+	set(value):
+		max_ink = value
+		if ink_bar:
+			ink_bar.max_value = max_ink
+
+@export var ink_remaining := 10000:
+	set(value):
+		ink_remaining = clampi(value, 0, max_ink)
+		if ink_bar:
+			ink_bar.value = ink_remaining
 
 var colors: Dictionary[String, Color] = {
 	"black": Color.BLACK,
@@ -14,9 +24,13 @@ var brush_size: int = 10
 var brush_icon = preload("uid://vwjkm045q7vc")
 var brush_color = colors.black
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	setup_texture()
+	if ink_bar:
+		ink_bar.max_value = max_ink
+		ink_bar.value = ink_remaining
+		print("InkBar debug: visible_in_tree=", ink_bar.is_visible_in_tree(), " position=", ink_bar.global_position, " size=", ink_bar.size)
 
 
 func _input(event: InputEvent) -> void:
@@ -29,6 +43,7 @@ func _input(event: InputEvent) -> void:
 func setup_texture() -> void:
 	texture = DrawableTexture2D.new()
 	texture.setup(1280, 1280, DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT)
+
 
 func _on_gui_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -50,7 +65,7 @@ func _on_gui_input(event):
 				drawing = false
 				break
 			
-			@warning_ignore("integer_division")	# can it not do that
+			@warning_ignore("integer_division")
 			var rect = Rect2(
 					pixel.x - brush_size / 2, 
 					pixel.y - brush_size / 2, 
