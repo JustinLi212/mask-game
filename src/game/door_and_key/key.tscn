@@ -6,15 +6,46 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_atgub"]
 radius = 100.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_atgub"]
+atlas = ExtResource("2_atgub")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjxnc"]
+atlas = ExtResource("2_atgub")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sde0"]
+atlas = ExtResource("2_atgub")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atgub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjxnc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1sde0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Key" type="Area2D" unique_id=60477801]
 script = ExtResource("1_atgub")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1498153745]
 shape = SubResource("CircleShape2D_atgub")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1200881371]
+[node name="Icon" type="AnimatedSprite2D" parent="." unique_id=1564055529]
 texture_filter = 1
-texture = ExtResource("2_atgub")
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.27991682
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
