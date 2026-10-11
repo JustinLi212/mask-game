@@ -4,9 +4,9 @@ extends CanvasLayer
 @onready var select_level_button: Button = $Control/VBoxContainer/SelectLevelButton
 @onready var settings_button: Button = $Control/VBoxContainer/SettingsButton
 @onready var quit_button: Button = $Control/VBoxContainer/QuitButton
-
 @onready var main_menu_screen: VBoxContainer = $Control/VBoxContainer
 @onready var settings_screen: Control = $Control/Settings/SettingsMenu
+@onready var title: TextureRect = $Control/Title
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -22,6 +22,8 @@ func _ready() -> void:
 	settings_screen.back_pressed.connect(_show_main_menu)
 	
 	_show_main_menu()
+	
+	pulse(title)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and settings_screen.visible:
@@ -39,6 +41,8 @@ func _show_settings_screen() -> void:
 func _on_start_pressed() -> void:
 	GameTimer.start_timer()
 	GameTimer.set_hud_visible(true)
+	spin(start_button)
+	await get_tree().create_timer(1).timeout
 	GameManager.load_level(1)
 
 func _on_select_level_pressed() -> void:
@@ -49,3 +53,12 @@ func _on_settings_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+	
+func pulse(item):
+	var tween = create_tween().set_loops()
+	tween.tween_property(item, "scale", Vector2(1.1, 1.1), 0.4).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(item, "scale", Vector2(1.0, 1.0), 0.4).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
+
+func spin(item):
+	var tween = create_tween().set_loops()
+	tween.tween_property(item, "offset_transform_rotation", 360.0, 20.0).as_relative()

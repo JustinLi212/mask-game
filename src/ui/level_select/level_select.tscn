@@ -1,8 +1,28 @@
 [gd_scene format=3 uid="uid://gtupy6x2f8bx"]
 
+[ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="1_7su6f"]
 [ext_resource type="Script" uid="uid://d24p4p3l3qtml" path="res://src/ui/level_select/level_select.gd" id="1_qhivo"]
+[ext_resource type="Texture2D" uid="uid://cs35xlswiniiy" path="res://art/level-select-level.png" id="3_n32l8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n32l8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6yl3t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2edvj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rfvau"]
 
 [node name="LevelSelect" type="CanvasLayer" unique_id=2076036430]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1214100775]
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 1618.0
+offset_bottom = 931.0
+texture = ExtResource("1_7su6f")
+stretch_mode = 1
 
 [node name="Control" type="Control" parent="." unique_id=887870876]
 layout_mode = 3
@@ -12,29 +32,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qhivo")
-
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1822244311]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.39215687)
+texture = ExtResource("3_n32l8")
 
 [node name="Label" type="Label" parent="Control" unique_id=1091768819]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -164.0
-offset_top = 29.0
-offset_right = 164.0
-offset_bottom = 98.0
+offset_left = -172.0
+offset_top = 111.0
+offset_right = 173.0
+offset_bottom = 182.0
 grow_horizontal = 2
 offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
-text = "[MASK GAME]"
+text = "Level Select"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -67,3 +80,32 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 30
 text = "Back"
+
+[node name="Label" type="Button" parent="." unique_id=740515648]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -415.0
+offset_top = -115.0
+offset_right = -53.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.9490196, 0.03137255, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.9490196, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0.02745098, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.09411765, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_n32l8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6yl3t")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2edvj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rfvau")
+text = "Brandon is so coOL"
+
+[connection signal="pressed" from="Label" to="Control" method="_on_label_pressed"]
