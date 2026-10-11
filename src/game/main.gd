@@ -1,14 +1,20 @@
 extends Node2D
 
 @export var level_number: int
+@export var clipping_masks: Node
+
+var reveal_tween: Tween
 
 @onready var game_timer = $PlayerUi/GameTimer
 @onready var reveal_phase = $RevealPhase
 @onready var draw_phase: CanvasLayer = $PlayerUi/DrawPhase
 @onready var death_counter: Label = $PlayerUi/Panel/MarginContainer/DeathCounter
 @onready var ready_button: TextureButton = $PlayerUi/DrawPhase/HBoxContainer/ReadyButton
+@onready var reset_button: TextureButton = $PlayerUi/DrawPhase/HBoxContainer/ResetButton
 @onready var player: Player = $Player
-@export var clipping_masks: Node
+@onready var button_animation_player: AnimationPlayer = $PlayerUi/DrawPhase/HBoxContainer/ButtonAnimationPlayer
+@onready var _3d_reset_button: Node3D = $"PlayerUi/DrawPhase/HBoxContainer/ResetButton/SubViewportContainer/ResetSubViewport/3DResetButton"
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +22,7 @@ func _ready() -> void:
 	AudioManager.play_music("game")
 	player.can_move = false
 	ready_button.pressed.connect(_on_ready_pressed)
+	reset_button.pressed.connect(_on_reset_pressed)
 	reset_all_mask_editing()
 	GameManager.current_level = self
 	GameManager.current_level_index = level_number
@@ -25,16 +32,36 @@ func _on_ready_pressed() -> void:
 	toggle_visible_draw_ui()
 	
 	print("Started platformer phase")
+	button_animation_player.play("show_reset")
 	ready_button.release_focus()
-	var tween = create_tween()
-	tween.tween_property(reveal_phase, "modulate:a", 0.0, 1.5)
 	update_ui()
-	await tween.finished
+	if reveal_tween and reveal_tween.is_running():
+		reveal_tween.kill()
+	reveal_tween = create_tween()
+	reveal_tween.tween_property(reveal_phase, "modulate:a", 0.0, 1.0)
+	await reveal_tween.finished
 	player.can_move = true
 	disable_all_mask_editing()
 
+
+func _on_reset_pressed() -> void:
+	print("Resetting")
+	_3d_reset_button.press()
+	button_animation_player.play("show_ready")
+	reset_button.release_focus()
+	
+	player._on_died()
+	player.can_move = false
+	reset_all_mask_editing()
+	if reveal_tween and reveal_tween.is_running():
+		reveal_tween.kill()
+	reveal_tween = create_tween()
+	reveal_tween.tween_property(reveal_phase, "modulate:a", 1.0, 0.5)
+
+
 func update_ui() -> void:
 	death_counter.text = "Deaths: %d" % GameManager.death_counter
+
 
 func disable_all_mask_editing() -> void:
 	if not clipping_masks: return

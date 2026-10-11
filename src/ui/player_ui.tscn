@@ -18,6 +18,182 @@
 [ext_resource type="Texture2D" uid="uid://cdse084po3eqi" path="res://art/GO.png" id="10_08fqo"]
 [ext_resource type="Texture2D" uid="uid://djcmdgb7eyr13" path="res://art/GO_pressed.png" id="11_718lc"]
 [ext_resource type="Texture2D" uid="uid://dnbyu718q0oqy" path="res://art/undo.png" id="11_igj54"]
+[ext_resource type="PackedScene" uid="uid://28oj3jsl361j" path="res://src/ui/3d_reset_button.tscn" id="19_0ddsw"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vy2df"]
+viewport_path = NodePath("DrawPhase/HBoxContainer/ResetButton/SubViewportContainer/ResetSubViewport")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0ddsw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_o05a2"]
+sky_material = SubResource("ProceduralSkyMaterial_0ddsw")
+
+[sub_resource type="Environment" id="Environment_ivfdt"]
+background_mode = 2
+sky = SubResource("Sky_o05a2")
+glow_enabled = true
+
+[sub_resource type="Animation" id="Animation_0ddsw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ResetButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ReadyButton:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ReadyButton:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ResetButton:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ivfdt"]
+resource_name = "show_ready"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ReadyButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ReadyButton:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ResetButton:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ResetButton:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_o05a2"]
+resource_name = "show_reset"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ResetButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ReadyButton:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ReadyButton:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ResetButton:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ivfdt"]
+_data = {
+&"RESET": SubResource("Animation_0ddsw"),
+&"show_ready": SubResource("Animation_ivfdt"),
+&"show_reset": SubResource("Animation_o05a2")
+}
 
 [node name="PlayerUi" type="CanvasLayer" unique_id=184771437]
 
@@ -221,6 +397,46 @@ texture_pressed = ExtResource("11_718lc")
 texture_hover = ExtResource("10_08fqo")
 texture_click_mask = ExtResource("5_kliah")
 stretch_mode = 4
+
+[node name="ResetButton" type="TextureButton" parent="DrawPhase/HBoxContainer" unique_id=1828403673]
+visible = false
+custom_minimum_size = Vector2(110, 110)
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = SubResource("ViewportTexture_vy2df")
+texture_pressed = SubResource("ViewportTexture_vy2df")
+texture_hover = SubResource("ViewportTexture_vy2df")
+texture_click_mask = ExtResource("5_kliah")
+stretch_mode = 4
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="DrawPhase/HBoxContainer/ResetButton" unique_id=729731901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResetSubViewport" type="SubViewport" parent="DrawPhase/HBoxContainer/ResetButton/SubViewportContainer" unique_id=1705510271]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(110, 110)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="DrawPhase/HBoxContainer/ResetButton/SubViewportContainer/ResetSubViewport" unique_id=2062246051]
+transform = Transform3D(1, 0, 0, 0, 0.15605298, 0.9877487, 0, -0.9877487, 0.15605298, 0, 1.4009886, 0.34012628)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="DrawPhase/HBoxContainer/ResetButton/SubViewportContainer/ResetSubViewport" unique_id=695113418]
+environment = SubResource("Environment_ivfdt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="DrawPhase/HBoxContainer/ResetButton/SubViewportContainer/ResetSubViewport" unique_id=718477992]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="3DResetButton" parent="DrawPhase/HBoxContainer/ResetButton/SubViewportContainer/ResetSubViewport" unique_id=392081251 instance=ExtResource("19_0ddsw")]
+
+[node name="ButtonAnimationPlayer" type="AnimationPlayer" parent="DrawPhase/HBoxContainer" unique_id=1128057029]
+libraries/ = SubResource("AnimationLibrary_ivfdt")
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlackButton" to="DrawPhase/DrawTexture" method="_on_black_button_pressed"]
