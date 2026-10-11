@@ -22,7 +22,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/CenterContainer/TextureRect:texture:region")
+tracks/1/path = NodePath("MarginContainer/CenterContainer/SelectionArrow:texture:region")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -51,7 +51,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/CenterContainer/TextureRect:texture:region")
+tracks/1/path = NodePath("MarginContainer/CenterContainer/SelectionArrow:texture:region")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -116,7 +116,7 @@ mouse_filter = 2
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/CenterContainer" unique_id=1245420444]
+[node name="SelectionArrow" type="TextureRect" parent="MarginContainer/CenterContainer" unique_id=1245420444]
 layout_mode = 2
 mouse_filter = 2
 texture = SubResource("AtlasTexture_xm1qg")
@@ -125,16 +125,7 @@ texture = SubResource("AtlasTexture_xm1qg")
 layout_mode = 2
 mouse_default_cursor_shape = 13
 
-[node name="Handles" type="Control" parent="." unique_id=162356701]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="ResizeHandle" type="Control" parent="Handles" unique_id=1274201977]
+[node name="ResizeHandle" type="Control" parent="." unique_id=1274201977]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -148,4 +139,4 @@ grow_vertical = 0
 mouse_default_cursor_shape = 12
 
 [connection signal="gui_input" from="MarginContainer/MoveHandle" to="." method="_on_move_handle_gui_input"]
-[connection signal="gui_input" from="Handles/ResizeHandle" to="." method="_on_resize_handle_gui_input"]
+[connection signal="gui_input" from="ResizeHandle" to="." method="_on_resize_handle_gui_input"]

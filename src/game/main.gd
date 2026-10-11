@@ -6,6 +6,7 @@ extends Node2D
 @onready var death_counter: Label = $PlayerUi/Panel/MarginContainer/DeathCounter
 @onready var ready_button: TextureButton = $PlayerUi/DrawPhase/HBoxContainer/ReadyButton
 @onready var player: Player = $Player
+@export var clipping_masks: Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,6 +14,7 @@ func _ready() -> void:
 	AudioManager.play_music("game")
 	player.can_move = false
 	ready_button.pressed.connect(_on_ready_pressed)
+	reset_all_mask_editing()
 
 func _on_ready_pressed() -> void:
 	print("Started platformer phase")
@@ -22,6 +24,19 @@ func _on_ready_pressed() -> void:
 	update_ui()
 	await tween.finished
 	player.can_move = true
+	disable_all_mask_editing()
 
 func update_ui() -> void:
 	death_counter.text = "Deaths: %d" % GameManager.death_counter
+
+func disable_all_mask_editing() -> void:
+	if not clipping_masks: return
+	for mask: ClippingMask in clipping_masks.get_children():
+		mask.movable = false
+		mask.scalable = false
+
+func reset_all_mask_editing() -> void:
+	if not clipping_masks: return
+	for mask: ClippingMask in clipping_masks.get_children():
+		mask.movable = mask.original_movable
+		mask.scalable = mask.original_scalable
