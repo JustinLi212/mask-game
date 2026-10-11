@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://vwjkm045q7vc" path="res://art/circle.svg" id="5_bsnmq"]
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="5_juu1d"]
 [ext_resource type="BitMap" uid="uid://cmgpd535brmym" path="res://art/circle_mask.svg" id="6_vm2gj"]
+[ext_resource type="Texture2D" uid="uid://dns3puwtnm5t4" path="res://art/ink_tube_empty_ui.png" id="7_5lu3u"]
+[ext_resource type="Texture2D" uid="uid://bl2f6dt04npk7" path="res://art/ink_tube_ui.png" id="7_ql4hq"]
+[ext_resource type="Texture2D" uid="uid://sams7elh0dan" path="res://art/ink_tube_full_ui.png" id="8_5lu3u"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="8_ipgu1"]
 [ext_resource type="PackedScene" uid="uid://dbn02jjbhrr3e" path="res://src/game/timer/countdown_timer.tscn" id="9_bsnmq"]
 
@@ -167,6 +170,7 @@ anchor_bottom = 0.99999994
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_juu1d")
+max_ink = 1000
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorOptions" type="MarginContainer" parent="DrawPhase" unique_id=168044060]
@@ -238,6 +242,25 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 48
 text = "2"
 horizontal_alignment = 1
+
+[node name="InkBar" type="TextureProgressBar" parent="DrawPhase" unique_id=2032574024]
+texture_filter = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = 102.0
+offset_right = -28.0
+offset_bottom = 502.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+max_value = 1000.0
+fill_mode = 3
+texture_under = ExtResource("7_5lu3u")
+texture_over = ExtResource("7_ql4hq")
+texture_progress = ExtResource("8_5lu3u")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646503894]
 position = Vector2(800, 450)

@@ -1,7 +1,7 @@
 extends TextureRect
 
-@export var max_ink := 100
-@export var ink_remaining := 100
+@export var max_ink := 10000
+@export var ink_remaining := 10000
 
 var drawing: bool = false
 var last_draw_pos: Vector2
