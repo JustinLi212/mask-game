@@ -6,7 +6,8 @@
 script = ExtResource("1_j8qhh")
 text = "Hello and welcome to Brandon's Mask!
 Click the colors and draw the level!
-Careful, you have limited amount of ink.
+Careful, you have limited amount of ink, so draw as much
+information about the world as you can.
 Get to the flag!"
 voice_line = "uid://bc4wsriwjaxtv"
 metadata/_custom_type_script = "uid://bbndweh76o51l"
