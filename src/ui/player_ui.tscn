@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://djcmdgb7eyr13" path="res://art/GO_pressed.png" id="11_718lc"]
 [ext_resource type="Texture2D" uid="uid://dnbyu718q0oqy" path="res://art/undo.png" id="11_igj54"]
 [ext_resource type="PackedScene" uid="uid://28oj3jsl361j" path="res://src/ui/3d_reset_button.tscn" id="19_0ddsw"]
+[ext_resource type="PackedScene" uid="uid://c80682emskcku" path="res://src/game/tutorial_text.tscn" id="19_o05a2"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_vy2df"]
 viewport_path = NodePath("DrawPhase/HBoxContainer/ResetButton/SubViewportContainer/ResetSubViewport")
@@ -434,6 +435,8 @@ shadow_enabled = true
 
 [node name="ButtonAnimationPlayer" type="AnimationPlayer" parent="DrawPhase/HBoxContainer" unique_id=1128057029]
 libraries/ = SubResource("AnimationLibrary_ivfdt")
+
+[node name="TutorialText" parent="." unique_id=78228686 instance=ExtResource("19_o05a2")]
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlackButton" to="DrawPhase/DrawTexture" method="_on_black_button_pressed"]

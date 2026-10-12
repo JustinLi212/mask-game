@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c80682emskcku"]
+
+[ext_resource type="Script" uid="uid://dm2oawe0u48k0" path="res://src/game/tutorial_text.gd" id="1_mj3x7"]
+
+[node name="TutorialText" type="Control" unique_id=78228686]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_mj3x7")
+
+[node name="TutorialLabel" type="Label" parent="." unique_id=1151272728]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -295.0
+offset_right = 295.0
+offset_bottom = 193.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "Hello and welcome to Brandon's Mask!
+Click the colors and draw the level!
+Careful, you have limited amount of ink.
+Get to the flag!"
+horizontal_alignment = 1

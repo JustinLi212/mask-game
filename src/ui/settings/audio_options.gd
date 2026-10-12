@@ -38,3 +38,8 @@ func _on_sfx_value_changed(value: float) -> void:
 
 func _on_ambience_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(ambience_bus, linear_to_db(value))
+
+
+
+func _on_squish_check_box_toggled(toggled_on: bool) -> void:
+	AudioManager.squish = not toggled_on

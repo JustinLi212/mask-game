@@ -17,3 +17,6 @@ bus = &"Ambience"
 
 [node name="SFXPlayer" type="AudioStreamPlayer" parent="." unique_id=927014563]
 bus = &"SFX"
+
+[node name="VoicelinePlayer" type="AudioStreamPlayer" parent="." unique_id=597713177]
+bus = &"SFX"

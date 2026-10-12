@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TutorialText" format=3 uid="uid://bvwhqtvjva21u"]
+
+[ext_resource type="Script" uid="uid://bbndweh76o51l" path="res://data/tutorial_text.gd" id="1_woej6"]
+
+[resource]
+script = ExtResource("1_woej6")
+text = "Oh, no! These platforms disappear after a while.
+Don't fall or trip!"
+voice_line = "uid://blonpiexngbj0"
+metadata/_custom_type_script = "uid://bbndweh76o51l"

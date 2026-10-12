@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TutorialText" format=3 uid="uid://ctld848hk3nv7"]
+
+[ext_resource type="Script" uid="uid://bbndweh76o51l" path="res://data/tutorial_text.gd" id="1_28yka"]
+
+[resource]
+script = ExtResource("1_28yka")
+text = "What did Canaan do here?
+Oh well, uh good luck!"
+voice_line = "uid://b4y6vvufynbtt"
+metadata/_custom_type_script = "uid://bbndweh76o51l"

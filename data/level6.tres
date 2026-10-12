@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialText" format=3 uid="uid://quf31mcpak5"]
+
+[ext_resource type="Script" uid="uid://bbndweh76o51l" path="res://data/tutorial_text.gd" id="1_yris2"]
+
+[resource]
+script = ExtResource("1_yris2")
+text = "OK um it is literally um 5 PM...
+and we haven't playtested this level um...
+Sorry, have fun!"
+voice_line = "uid://b10pjln2qdvpf"
+metadata/_custom_type_script = "uid://bbndweh76o51l"
