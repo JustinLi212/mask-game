@@ -10,6 +10,7 @@ region = Rect2(560, 320, 80, 80)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
 [node name="Goal" type="Node2D" unique_id=1702234125]
+z_index = 10
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1960930308]
 texture_filter = 1

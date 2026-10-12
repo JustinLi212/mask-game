@@ -21,7 +21,7 @@ func _on_body_entered(body: Node2D) -> void:
 		player = body
 		player.has_key = true
 		following = true
-		top_level = true
+		z_index = 10
 
 
 func reset() -> void:
@@ -29,5 +29,5 @@ func reset() -> void:
 	modulate.a = 1.0
 	position = original_position
 	following = false
-	top_level = false
+	z_index = 0
 	if player: player.has_key = false
