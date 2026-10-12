@@ -229,7 +229,7 @@ _data = {
 
 [node name="Level5" type="Node2D" unique_id=893022476 node_paths=PackedStringArray("clipping_masks")]
 script = ExtResource("1_wdvky")
-level_number = 4
+level_number = 5
 clipping_masks = NodePath("PlayerUi/ClippingMasks")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
@@ -241,7 +241,6 @@ texture = ExtResource("2_wg18a")
 stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_0acge")]
-z_index = 10
 position = Vector2(130, 130)
 scale = Vector2(0.7, 0.7)
 

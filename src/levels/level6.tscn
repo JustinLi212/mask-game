@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://3n7jmmeewywt"]
+[gd_scene format=4 uid="uid://b1rad735nlupv"]
 
 [ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_wdvky"]
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_wg18a"]
@@ -316,7 +316,7 @@ animations = [{
 
 [node name="Level6" type="Node2D" unique_id=893022476 node_paths=PackedStringArray("clipping_masks")]
 script = ExtResource("1_wdvky")
-level_number = 4
+level_number = 6
 clipping_masks = NodePath("PlayerUi/ClippingMasks")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
@@ -328,7 +328,6 @@ texture = ExtResource("2_wg18a")
 stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_0acge")]
-z_index = 10
 position = Vector2(188.99998, 125)
 scale = Vector2(0.7, 0.7)
 
