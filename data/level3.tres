@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TutorialText" format=3 uid="uid://dx1yec57fqpyx"]
+
+[ext_resource type="Script" uid="uid://bbndweh76o51l" path="res://data/tutorial_text.gd" id="1_3353t"]
+
+[resource]
+script = ExtResource("1_3353t")
+text = "Click and drag to resize and move the clipping mask.
+It will let you see parts of the level."
+voice_line = "uid://gybdijnfi6e1"
+metadata/_custom_type_script = "uid://bbndweh76o51l"
