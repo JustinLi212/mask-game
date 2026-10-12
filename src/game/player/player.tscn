@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bqp55co6is8ak" path="res://src/game/player/hurtbox_component.gd" id="3_mf2ua"]
 [ext_resource type="Texture2D" uid="uid://cgl2g5kctpjja" path="res://art/player/descend_Sheet.png" id="4_o822w"]
 [ext_resource type="Texture2D" uid="uid://denbx5b4fj4kw" path="res://art/player/death_sheet.png" id="4_yxoci"]
-[ext_resource type="Texture2D" uid="uid://cmnb1g6u7mya3" path="res://art/player/idle_sheet.png" id="6_o822w"]
+[ext_resource type="Texture2D" uid="uid://cmnb1g6u7mya3" path="res://art/player/idle_Sheet.png" id="6_o822w"]
 [ext_resource type="Texture2D" uid="uid://cj6bw7bg4ygon" path="res://art/player/jump_Sheet.png" id="6_x42xx"]
 [ext_resource type="Texture2D" uid="uid://cc5vfsy6la8ti" path="res://art/player/walk_sheet.png" id="7_l271a"]
 [ext_resource type="Texture2D" uid="uid://53tr6lexmxr2" path="res://art/player/win_start_sheet.png" id="8_t8tym"]
@@ -364,6 +364,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1530872731 groups=["player"]]
+z_index = 10
 script = ExtResource("1_gmfve")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1003398043]
