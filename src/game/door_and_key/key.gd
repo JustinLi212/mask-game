@@ -22,6 +22,7 @@ func _on_body_entered(body: Node2D) -> void:
 		player.has_key = true
 		following = true
 		z_index = 10
+		AudioManager.play_squish()
 
 
 func reset() -> void:
