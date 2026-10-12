@@ -106,7 +106,7 @@ layout_mode = 2
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
-text = "Squish Noise"
+text = "SFX"
 horizontal_alignment = 1
 
 [node name="SFXSlider" type="HSlider" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=1671523535]
@@ -131,6 +131,13 @@ max_value = 1.0
 step = 0.05
 value = 0.5
 
+[node name="SquishCheckBox" type="CheckBox" parent="SettingsMenu/AudioOptions/VBoxContainer" unique_id=32420724]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+text = "TURN OFF SQUISH NOISES"
+
 [node name="BackButton" type="Button" parent="SettingsMenu/AudioOptions" unique_id=1914755048]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
@@ -151,3 +158,4 @@ text = "Back"
 [connection signal="mouse_exited" from="SettingsMenu/AudioOptions/VBoxContainer/MasterSlider" to="." method="_on_master_slider_mouse_exited"]
 [connection signal="mouse_exited" from="SettingsMenu/AudioOptions/VBoxContainer/MusicSlider" to="." method="_on_music_slider_mouse_exited"]
 [connection signal="mouse_exited" from="SettingsMenu/AudioOptions/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_mouse_exited"]
+[connection signal="toggled" from="SettingsMenu/AudioOptions/VBoxContainer/SquishCheckBox" to="SettingsMenu/AudioOptions" method="_on_squish_check_box_toggled"]

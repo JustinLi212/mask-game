@@ -11,6 +11,8 @@ var music: Dictionary[String, AudioStreamOggVorbis] = {
 	"game": preload("uid://dr34vc8jnpvu"),
 }
 
+var squish: bool = true
+
 
 var squishes: Array[AudioStreamWAV] = [
 	preload("uid://ddfd0kh7hnae4"),
@@ -33,6 +35,8 @@ func play_music(music_name: String) -> void:
 	current_music = music_name
 
 func play_squish() -> void:
+	if not squish:
+		return
 	sfx_player.stream = squishes.pick_random()
 	sfx_player.play()
 
