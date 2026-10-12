@@ -145,6 +145,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_1wwld")
 text = "Quit :("
 
 [node name="Settings" parent="Control" unique_id=1902933633 instance=ExtResource("2_e0prm")]
+layer = 10
 
 [node name="Title" type="TextureRect" parent="Control" unique_id=1284521108]
 layout_mode = 1
@@ -172,6 +173,23 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "Thank you Brandon"
+
+[node name="Squish" type="Label" parent="." unique_id=1427063101]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 112.0
+offset_top = 243.0
+offset_right = 583.0
+offset_bottom = 360.0
+grow_horizontal = 2
+rotation = 0.16231562
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "There is SQUISHY NOISES
+Turn off in settings"
+horizontal_alignment = 1
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=36522870]
 offset_left = 1142.9999
