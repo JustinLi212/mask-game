@@ -32,7 +32,7 @@ func set_checkpoint(pos: Vector2) -> void:
 	last_checkpoint_position = pos
 
 func load_level(index: int) -> void:
-	if index >= 1 and index < levels.size() + 1:
+	if index >= 1 and index <= levels.size():
 		current_level_index = index
 		last_checkpoint_position = Vector2.ZERO
 		get_tree().change_scene_to_file.call_deferred(levels[current_level_index - 1])
