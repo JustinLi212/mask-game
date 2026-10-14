@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dctvuavyr5qhh"]
+[gd_scene format=4 uid="uid://dl5pfrfq2nfxr"]
 
 [ext_resource type="Script" uid="uid://3kbdqxtolclg" path="res://src/game/main.gd" id="1_wdvky"]
 [ext_resource type="Texture2D" uid="uid://kiap8dlfkqha" path="res://art/background.png" id="2_wg18a"]
@@ -255,10 +255,10 @@ tile_map_data = PackedByteArray("AAACAAIAAAACAAIAAAAAAAIAAAAAAAMAAAABAAIAAAABAAI
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="Saw" type="Node2D" parent="RevealPhase" unique_id=1812597153]
-position = Vector2(330, 603)
+position = Vector2(330, 589)
 script = ExtResource("7_20men")
 rot_speed = 360.0
-follow_speed = 100.0
+follow_speed = 500.0
 
 [node name="Path2D" type="Path2D" parent="RevealPhase/Saw" unique_id=1022284996]
 curve = SubResource("Curve2D_kchfs")
@@ -281,10 +281,10 @@ scale = Vector2(4.14, 4.14)
 shape = SubResource("CircleShape2D_3hgsd")
 
 [node name="Saw2" type="Node2D" parent="RevealPhase" unique_id=1990977233]
-position = Vector2(723, 602)
+position = Vector2(723, 588)
 script = ExtResource("7_20men")
 rot_speed = 360.0
-follow_speed = 100.0
+follow_speed = 500.0
 
 [node name="Path2D" type="Path2D" parent="RevealPhase/Saw2" unique_id=1137053578]
 curve = SubResource("Curve2D_kchfs")
@@ -307,10 +307,10 @@ scale = Vector2(4.14, 4.14)
 shape = SubResource("CircleShape2D_3hgsd")
 
 [node name="Saw3" type="Node2D" parent="RevealPhase" unique_id=567171985]
-position = Vector2(1147, 600)
+position = Vector2(1147, 586)
 script = ExtResource("7_20men")
 rot_speed = 360.0
-follow_speed = 100.0
+follow_speed = 500.0
 
 [node name="Path2D" type="Path2D" parent="RevealPhase/Saw3" unique_id=34248156]
 curve = SubResource("Curve2D_kchfs")
@@ -429,13 +429,6 @@ max_area = 10000.0
 offset_left = 448.0
 offset_top = 616.0
 offset_right = 498.0
-offset_bottom = 666.0
-max_area = 10000.0
-
-[node name="ClippingMask3" parent="PlayerUi/ClippingMasks" unique_id=551743587 instance=ExtResource("12_kchfs")]
-offset_left = 511.0
-offset_top = 616.0
-offset_right = 561.0
 offset_bottom = 666.0
 max_area = 10000.0
 

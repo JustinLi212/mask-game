@@ -187,7 +187,7 @@ animations = [{
 
 [sub_resource type="Curve2D" id="Curve2D_qi72p"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 5, 87, 0, 0, 0, 0, -500, 87, 0, 0, 0, 0, 5, 87)
+"points": PackedVector2Array(0, 0, 0, 0, 5, 87, 0, 0, 0, 0, -300, 87, 0, 0, 0, 0, 5, 87)
 }
 point_count = 3
 
@@ -260,7 +260,7 @@ shape = SubResource("CircleShape2D_3hgsd")
 position = Vector2(1395, 395)
 script = ExtResource("7_nh5an")
 rot_speed = 360.0
-follow_speed = 200.0
+follow_speed = 700.0
 
 [node name="Path2D" type="Path2D" parent="RevealPhase/Saw2" unique_id=1082253983]
 curve = SubResource("Curve2D_qi72p")

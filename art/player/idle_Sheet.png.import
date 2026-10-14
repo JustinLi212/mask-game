@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmnb1g6u7mya3"
-path="res://.godot/imported/idle_Sheet.png-bee70eadad4f0daa7a192b02cf2b3ec6.ctex"
+path="res://.godot/imported/idle_sheet.png-1b1936ab182c0f8f865b85da5b44b90e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/player/idle_Sheet.png"
-dest_files=["res://.godot/imported/idle_Sheet.png-bee70eadad4f0daa7a192b02cf2b3ec6.ctex"]
+source_file="res://art/player/idle_sheet.png"
+dest_files=["res://.godot/imported/idle_sheet.png-1b1936ab182c0f8f865b85da5b44b90e.ctex"]
 
 [params]
 
