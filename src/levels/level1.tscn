@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://berhg7a7lu0e2" path="res://src/game/player/player.tscn" id="4_ou3gi"]
 [ext_resource type="PackedScene" uid="uid://bwojuqo3d1fru" path="res://src/game/goal/goal.tscn" id="5_bn18y"]
 [ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="7_ou3gi"]
+[ext_resource type="PackedScene" uid="uid://cffghudwxib1q" path="res://src/game/clipping_mask/clipping_mask.tscn" id="9_ipgu1"]
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="9_juu1d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -142,9 +143,10 @@ sources/0 = SubResource("TileSetAtlasSource_1oidb")
 sources/2 = SubResource("TileSetScenesCollectionSource_kxofx")
 sources/1 = SubResource("TileSetScenesCollectionSource_tyup7")
 
-[node name="Level1" type="Node2D" unique_id=893022476]
+[node name="Level1" type="Node2D" unique_id=893022476 node_paths=PackedStringArray("clipping_masks")]
 script = ExtResource("1_juu1d")
 level_number = 1
+clipping_masks = NodePath("PlayerUi/ClippingMasks")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
 offset_left = -9.0
@@ -167,7 +169,6 @@ position = Vector2(1648, 344)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("4_ou3gi")]
-z_index = 10
 position = Vector2(147, 372)
 scale = Vector2(0.7, 0.7)
 
@@ -203,3 +204,15 @@ stretch_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("9_juu1d")]
+max_ink = 800
+
+[node name="ClippingMasks" type="Node" parent="PlayerUi" unique_id=1055605884]
+
+[node name="ClippingMask" parent="PlayerUi/ClippingMasks" unique_id=1954868315 instance=ExtResource("9_ipgu1")]
+offset_left = 1065.0
+offset_top = 232.0
+offset_right = 1158.0
+offset_bottom = 347.0
+movable = false
+scalable = false
+max_area = 10000.0

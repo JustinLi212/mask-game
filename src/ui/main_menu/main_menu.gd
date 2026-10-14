@@ -7,8 +7,8 @@ extends CanvasLayer
 @onready var main_menu_screen: VBoxContainer = $Control/VBoxContainer
 @onready var settings_screen: Control = $Control/Settings/SettingsMenu
 @onready var title: TextureRect = $Control/Title
-@onready var thankyou_brandon: Label = $ThankyouBrandon
-@onready var squish: Label = $Squish
+@onready var thankyou_brandon: Label = $Notes/ThankyouBrandon
+@onready var squish: Label = $Notes/Squish
 
 func _ready() -> void:
 	GameManager.is_in_draw_phase = false
@@ -23,7 +23,9 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 	
 	settings_screen.back_pressed.connect(_show_main_menu)
-	
+	if AudioManager.current_music != "main_menu":
+		AudioManager.play_music("main_menu")
+	AudioManager.stop_voiceline()
 	_show_main_menu()
 	
 	pulse(title)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwxeo6y8sb5qb"]
 
 [ext_resource type="PackedScene" uid="uid://dt442htctx3wo" path="res://src/ui/win_screen/win_screen.tscn" id="1_jousw"]
+[ext_resource type="Script" uid="uid://camb85450d6yd" path="res://src/ui/player_ui.gd" id="1_o05a2"]
 [ext_resource type="PackedScene" uid="uid://48fojybrip5t" path="res://src/ui/pause_menu/pause_menu.tscn" id="1_xl7ia"]
 [ext_resource type="Script" uid="uid://ddndc28gt60g" path="res://src/game/draw_texture.gd" id="3_718lc"]
 [ext_resource type="Texture2D" uid="uid://niar50iiq0on" path="res://art/black_color.png" id="4_igj54"]
@@ -8,11 +9,11 @@
 [ext_resource type="FontFile" uid="uid://dm2b18xewu8q" path="res://art/COMIC.TTF" id="6_718lc"]
 [ext_resource type="Texture2D" uid="uid://ntrtfxrgnd51" path="res://art/black_color-pressed.png" id="6_qs46b"]
 [ext_resource type="Texture2D" uid="uid://8dnowi2r31tl" path="res://art/red_color.png" id="6_uijo1"]
-[ext_resource type="Texture2D" uid="uid://dns3puwtnm5t4" path="res://art/ink_tube_empty_ui.png" id="7_56bu0"]
+[ext_resource type="Texture2D" uid="uid://dns3puwtnm5t4" path="res://art/ink/ink_tube_empty_ui.png" id="7_56bu0"]
 [ext_resource type="Texture2D" uid="uid://1nfe3grbiqeg" path="res://art/blue_color.png" id="8_kliah"]
-[ext_resource type="Texture2D" uid="uid://bl2f6dt04npk7" path="res://art/ink_tube_ui.png" id="8_qs46b"]
+[ext_resource type="Texture2D" uid="uid://bl2f6dt04npk7" path="res://art/ink/ink_tube_ui.png" id="8_qs46b"]
 [ext_resource type="Texture2D" uid="uid://bqqykb3i4rj2v" path="res://art/red_color_pressed.png" id="9_0ddsw"]
-[ext_resource type="Texture2D" uid="uid://sams7elh0dan" path="res://art/ink_tube_full_ui.png" id="9_jousw"]
+[ext_resource type="Texture2D" uid="uid://sams7elh0dan" path="res://art/ink/ink_tube_full_ui.png" id="9_jousw"]
 [ext_resource type="Texture2D" uid="uid://dou0vsxrowqls" path="res://art/blue_color-pressed.png" id="9_uijo1"]
 [ext_resource type="Texture2D" uid="uid://cdse084po3eqi" path="res://art/GO.png" id="10_08fqo"]
 [ext_resource type="Texture2D" uid="uid://djcmdgb7eyr13" path="res://art/GO_pressed.png" id="11_718lc"]
@@ -196,6 +197,7 @@ _data = {
 }
 
 [node name="PlayerUi" type="CanvasLayer" unique_id=184771437]
+script = ExtResource("1_o05a2")
 
 [node name="WinScreen" parent="." unique_id=41064621 instance=ExtResource("1_jousw")]
 
@@ -240,7 +242,6 @@ anchor_bottom = 0.99999994
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_718lc")
-max_ink = 1000
 
 [node name="ColorOptions" type="MarginContainer" parent="DrawPhase" unique_id=121345902]
 anchors_preset = 2
@@ -354,15 +355,18 @@ anchor_bottom = 1.0
 offset_left = -138.0
 offset_top = 94.00001
 offset_right = -58.0
-offset_bottom = 494.0
+offset_bottom = -226.0
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(1.2, 1.2)
+mouse_filter = 2
 max_value = 1000.0
+value = 1000.0
 fill_mode = 3
 texture_under = ExtResource("7_56bu0")
 texture_over = ExtResource("8_qs46b")
 texture_progress = ExtResource("9_jousw")
+texture_progress_offset = Vector2(16, 49)
 tint_progress = Color(0, 0, 0, 1)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DrawPhase" unique_id=244715358]
@@ -437,8 +441,11 @@ shadow_enabled = true
 libraries/ = SubResource("AnimationLibrary_ivfdt")
 
 [node name="TutorialText" parent="." unique_id=78228686 instance=ExtResource("19_o05a2")]
+metadata/_edit_lock_ = true
 
 [connection signal="gui_input" from="DrawPhase/DrawTexture" to="DrawPhase/DrawTexture" method="_on_gui_input"]
+[connection signal="mouse_entered" from="DrawPhase/ColorOptions" to="DrawPhase" method="_on_color_options_mouse_entered"]
+[connection signal="mouse_exited" from="DrawPhase/ColorOptions" to="DrawPhase" method="_on_color_options_mouse_exited"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlackButton" to="DrawPhase/DrawTexture" method="_on_black_button_pressed"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/RedButton" to="DrawPhase/DrawTexture" method="_on_red_button_pressed"]
 [connection signal="pressed" from="DrawPhase/ColorOptions/HBoxContainer/BlueButton" to="DrawPhase/DrawTexture" method="_on_blue_button_pressed"]

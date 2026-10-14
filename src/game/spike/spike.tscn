@@ -7,6 +7,9 @@
 atlas = ExtResource("2_q46rq")
 region = Rect2(160, 0, 80, 80)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2h45r"]
+size = Vector2(64, 40)
+
 [node name="Spike" type="Node2D" unique_id=33286673]
 
 [node name="HitboxComponent" type="Area2D" parent="." unique_id=188057521]
@@ -16,7 +19,8 @@ script = ExtResource("1_q46rq")
 texture_filter = 1
 texture = SubResource("AtlasTexture_58cis")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HitboxComponent" unique_id=751068746]
-polygon = PackedVector2Array(7, 18, -4, -6, -14, 18, -21, -2, -29, 18, -37, 24, -39, 34, -34, 40, 37, 40, 40, 32.9, 35, 24, 27, 21, 16.599998, 0.099998474)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1763807681]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_2h45r")
 
 [connection signal="area_entered" from="HitboxComponent" to="HitboxComponent" method="_on_area_entered"]

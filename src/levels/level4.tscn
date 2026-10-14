@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://bnrgaiqmbkux2" path="res://src/game/fragile_floor/fragile_floor.tscn" id="7_n5ra1"]
 [ext_resource type="PackedScene" uid="uid://b2sl0mnfs4lo1" path="res://src/game/checkpoint/checkpoint.tscn" id="8_6wpsn"]
 [ext_resource type="PackedScene" uid="uid://cwxeo6y8sb5qb" path="res://src/ui/player_ui.tscn" id="8_ofmyr"]
+[ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="9_ji7uo"]
+[ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="10_0w4fv"]
+[ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="11_n5ra1"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
@@ -140,6 +143,43 @@ sources/0 = SubResource("TileSetAtlasSource_1oidb")
 sources/2 = SubResource("TileSetScenesCollectionSource_kxofx")
 sources/1 = SubResource("TileSetScenesCollectionSource_tyup7")
 
+[sub_resource type="Curve2D" id="Curve2D_ofmyr"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 5, 87, 0, 0, 0, 0, -206, 583, 0, 0, 0, 0, 5, 87)
+}
+point_count = 3
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84a2j"]
+atlas = ExtResource("11_n5ra1")
+region = Rect2(0, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxa2t"]
+atlas = ExtResource("11_n5ra1")
+region = Rect2(135, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f08ra"]
+atlas = ExtResource("11_n5ra1")
+region = Rect2(270, 0, 135, 135)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wrdsy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84a2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxa2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f08ra")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o0im1"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6wpsn"]
 size = Vector2(146, 1046)
 
@@ -156,7 +196,6 @@ texture = ExtResource("2_6wpsn")
 stretch_mode = 1
 
 [node name="Player" parent="." unique_id=1530872731 instance=ExtResource("3_fvq2s")]
-z_index = 10
 position = Vector2(132, 691)
 scale = Vector2(0.7, 0.7)
 
@@ -204,6 +243,36 @@ position = Vector2(0, -4)
 visible = false
 position = Vector2(132, 691)
 
+[node name="Spike" parent="RevealPhase/Checkpoints" unique_id=33286673 instance=ExtResource("6_0w4fv")]
+position = Vector2(1239, 581)
+rotation = -3.1415927
+
+[node name="Saw" type="Node2D" parent="RevealPhase" unique_id=1058718540]
+position = Vector2(959, 156)
+script = ExtResource("9_ji7uo")
+rot_speed = 360.0
+follow_speed = 200.0
+
+[node name="Path2D" type="Path2D" parent="RevealPhase/Saw" unique_id=1104231310]
+curve = SubResource("Curve2D_ofmyr")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="RevealPhase/Saw/Path2D" unique_id=1678577700]
+position = Vector2(5, 87)
+rotation = 3.1385252
+rotates = false
+
+[node name="HitboxComponent" type="Area2D" parent="RevealPhase/Saw/Path2D/PathFollow2D" unique_id=1378623535]
+script = ExtResource("10_0w4fv")
+metadata/_custom_type_script = "uid://dawrvsynb35q0"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=3956788]
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_wrdsy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" unique_id=1295196165]
+scale = Vector2(4.14, 4.14)
+shape = SubResource("CircleShape2D_o0im1")
+
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=782246847]
 modulate = Color(1, 1, 1, 0)
 z_index = 5
@@ -231,3 +300,5 @@ shape = SubResource("RectangleShape2D_6wpsn")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldBounds" unique_id=598466232]
 position = Vector2(1648, 433)
 shape = SubResource("RectangleShape2D_6wpsn")
+
+[connection signal="area_entered" from="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]

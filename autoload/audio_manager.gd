@@ -8,7 +8,8 @@ var current_music: String
 @onready var voiceline_player: AudioStreamPlayer = $VoicelinePlayer
 
 var music: Dictionary[String, AudioStreamOggVorbis] = {
-	"game": preload("uid://dr34vc8jnpvu"),
+	"main_menu": preload("uid://cddwpnj3qh7gp"),
+	"game": preload("uid://bmlhl85fmey2h"),
 }
 
 var squish: bool = true
@@ -46,3 +47,7 @@ func play_voiceline(voiceline: String) -> void:
 	voiceline_player.play()
 	await voiceline_player.finished
 	EventBus.voiceline_finished.emit()
+
+
+func stop_voiceline() -> void:
+	voiceline_player.stop()

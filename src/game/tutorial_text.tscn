@@ -17,15 +17,22 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -295.0
-offset_right = 295.0
-offset_bottom = 193.0
+offset_left = -462.0
+offset_right = 462.0
+offset_bottom = 230.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_constants/outline_size = 6
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3882353)
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 5
 theme_override_font_sizes/font_size = 32
 text = "Hello and welcome to Brandon's Mask!
-Click the colors and draw the level!
-Careful, you have limited amount of ink.
+Click the colors and drag your mouse 
+around to draw the level!
+Careful, you have a limited amount of ink, so draw 
+as much information about the world as you can.
 Get to the flag!"
 horizontal_alignment = 1

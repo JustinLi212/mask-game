@@ -100,6 +100,7 @@ custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0.30588236, 0.7372549, 0.015686275, 1)
+theme_override_colors/font_hover_color = Color(1, 0.6688127, 0.9678311, 1)
 theme_override_font_sizes/font_size = 60
 theme_override_styles/normal = SubResource("StyleBoxEmpty_3oi2e")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_vivct")
@@ -112,6 +113,7 @@ text = "Start"
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0.6688127, 0.9678311, 1)
 theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = SubResource("StyleBoxEmpty_776kc")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_ctewx")
@@ -124,6 +126,7 @@ text = "Select Level"
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.07860234, 0.50660634, 0.68237424, 1)
+theme_override_colors/font_hover_color = Color(1, 0.6688127, 0.9678311, 1)
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wkw2o")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_iibc5")
@@ -136,6 +139,7 @@ text = "Settings"
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0.6688127, 0.9678311, 1)
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxEmpty_yxsn0")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_7yl0f")
@@ -160,7 +164,18 @@ grow_horizontal = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("4_vivct")
 
-[node name="ThankyouBrandon" type="Label" parent="." unique_id=1791056043]
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=36522870]
+offset_left = 1142.9999
+offset_top = 20.999998
+offset_right = 1642.9999
+offset_bottom = 521.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_vivct")
+
+[node name="Notes" type="CanvasLayer" parent="." unique_id=2127473828]
+layer = 100
+
+[node name="ThankyouBrandon" type="Label" parent="Notes" unique_id=1791056043]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -174,7 +189,7 @@ theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "Thank you Brandon"
 
-[node name="Squish" type="Label" parent="." unique_id=1427063101]
+[node name="Squish" type="Label" parent="Notes" unique_id=1427063101]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -190,11 +205,3 @@ theme_override_font_sizes/font_size = 30
 text = "There is SQUISHY NOISES
 Turn off in settings"
 horizontal_alignment = 1
-
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=36522870]
-offset_left = 1142.9999
-offset_top = 20.999998
-offset_right = 1642.9999
-offset_bottom = 521.0
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("5_vivct")

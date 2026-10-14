@@ -1,19 +1,19 @@
 extends TextureRect
 
 
-@export var max_ink := 10000:
+@export var max_ink := 1000:
 	set(value):
 		max_ink = value
 		if ink_bar:
 			ink_bar.max_value = max_ink
 
-@export var ink_remaining := 10000:
+@onready var ink_remaining:
 	set(value):
 		ink_remaining = clampi(value, 0, max_ink)
 		if ink_bar:
 			ink_bar.value = ink_remaining
 			
-@export var max_history := 10
+@export var max_history := 50
 
 var colors: Dictionary[String, Color] = {
 	"black": Color.BLACK,
@@ -38,6 +38,7 @@ func _ready() -> void:
 	setup_texture()
 	if ink_bar:
 		ink_bar.max_value = max_ink
+		ink_remaining = max_ink
 		ink_bar.value = ink_remaining
 		print("InkBar debug: visible_in_tree=", ink_bar.is_visible_in_tree(), " position=", ink_bar.global_position, " size=", ink_bar.size)
 
@@ -49,6 +50,8 @@ func _input(event: InputEvent) -> void:
 		change_to_color(colors.red)
 	if event.is_action_pressed("blue"):
 		change_to_color(colors.blue)
+	if event.is_action_pressed("undo"):
+		undo_line()
 
 
 func setup_texture() -> void:

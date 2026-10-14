@@ -9,6 +9,9 @@ func _ready() -> void:
 	GameTimer.stop_timer()
 	GameTimer.reset_timer()
 	GameTimer.set_hud_visible(false)
+	if AudioManager.current_music != "main_menu":
+		AudioManager.play_music("main_menu")
+	AudioManager.stop_voiceline()
 	populate_level_buttons()
 	spin(label)
 

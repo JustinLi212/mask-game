@@ -4,16 +4,20 @@ extends NinePatchRect
 @export var movable: bool = true:
 	set(val):
 		movable = val
+		if not selection_arrow:
+			return
 		if selection_arrow_tween and selection_arrow_tween.is_running():
 			selection_arrow_tween.kill()
 		selection_arrow_tween = create_tween()
 		var a_val: float = 1.0 if movable else 0.0
 		selection_arrow_tween.tween_property(selection_arrow, "modulate:a", a_val, 0.2)
-		move_handle.mouse_filter = Control.MOUSE_FILTER_STOP if movable else Control.MOUSE_FILTER_IGNORE
+		if move_handle:
+			move_handle.mouse_filter = Control.MOUSE_FILTER_STOP if movable else Control.MOUSE_FILTER_IGNORE
 @export var scalable: bool = true:
 	set(val):
 		scalable = val
-		resize_handle.mouse_filter = Control.MOUSE_FILTER_STOP if scalable else Control.MOUSE_FILTER_IGNORE
+		if resize_handle:
+			resize_handle.mouse_filter = Control.MOUSE_FILTER_STOP if scalable else Control.MOUSE_FILTER_IGNORE
 
 @onready var original_movable = movable
 @onready var original_scalable = scalable
