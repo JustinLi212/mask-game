@@ -414,6 +414,7 @@ stretch_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("7_at61i")]
+max_ink = 1200
 
 [node name="ClippingMasks" type="Node" parent="PlayerUi" unique_id=2086495921]
 
@@ -429,6 +430,22 @@ offset_left = 448.0
 offset_top = 616.0
 offset_right = 498.0
 offset_bottom = 666.0
+max_area = 10000.0
+
+[node name="ClippingMask3" parent="PlayerUi/ClippingMasks" unique_id=551743587 instance=ExtResource("12_kchfs")]
+offset_left = 511.0
+offset_top = 616.0
+offset_right = 561.0
+offset_bottom = 666.0
+max_area = 10000.0
+
+[node name="ClippingMask5" parent="PlayerUi/ClippingMasks" unique_id=574407070 instance=ExtResource("12_kchfs")]
+offset_left = 40.0
+offset_top = 489.0
+offset_right = 141.0
+offset_bottom = 606.0
+movable = false
+scalable = false
 max_area = 10000.0
 
 [connection signal="area_entered" from="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" to="RevealPhase/Saw/Path2D/PathFollow2D/HitboxComponent" method="_on_area_entered"]

@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dfegj6q26nu1o" path="res://src/game/saw/saw.gd" id="9_ji7uo"]
 [ext_resource type="Script" uid="uid://dawrvsynb35q0" path="res://src/game/spike/hitbox_component.gd" id="10_0w4fv"]
 [ext_resource type="Texture2D" uid="uid://xpwv4q0jylia" path="res://art/saw_trap_sheet.png" id="11_n5ra1"]
+[ext_resource type="PackedScene" uid="uid://cffghudwxib1q" path="res://src/game/clipping_mask/clipping_mask.tscn" id="13_0w4fv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kxofx"]
 friction = 0.1
@@ -183,9 +184,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6wpsn"]
 size = Vector2(146, 1046)
 
-[node name="Level4" type="Node2D" unique_id=893022476]
+[node name="Level4" type="Node2D" unique_id=893022476 node_paths=PackedStringArray("clipping_masks")]
 script = ExtResource("1_ikb1q")
 level_number = 4
+clipping_masks = NodePath("PlayerUi/ClippingMasks")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008639991]
 offset_left = -9.0
@@ -288,6 +290,24 @@ stretch_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="PlayerUi" parent="." unique_id=184771437 instance=ExtResource("8_ofmyr")]
+
+[node name="ClippingMasks" type="Node" parent="PlayerUi" unique_id=1439636379]
+
+[node name="ClippingMask" parent="PlayerUi/ClippingMasks" unique_id=1954868315 instance=ExtResource("13_0w4fv")]
+offset_left = 384.0
+offset_top = 616.0
+offset_right = 434.0
+offset_bottom = 666.0
+max_area = 10000.0
+
+[node name="ClippingMask3" parent="PlayerUi/ClippingMasks" unique_id=1316449581 instance=ExtResource("13_0w4fv")]
+offset_left = -18.0
+offset_top = 104.0
+offset_right = 82.0
+offset_bottom = 219.0
+movable = false
+scalable = false
+max_area = 10000.0
 
 [node name="WorldBounds" type="RigidBody2D" parent="." unique_id=2008669128]
 collision_layer = 3
